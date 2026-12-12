@@ -1,0 +1,234 @@
+/* 오늘의 핫클릭 / Today's HotClick — style.css
+   단일 스타일시트. 외부 폰트/프레임워크 없음(로딩 속도·색인 우선). */
+
+:root {
+  --bg: #fbfaf7;
+  --surface: #ffffff;
+  --ink: #1a1a1a;
+  --ink-soft: #4a4a4a;
+  --ink-muted: #6f6f6f;
+  --line: #e6e2da;
+  --accent: #b23a2f;      /* 붉은 인장색 */
+  --accent-soft: #f6ece9;
+  --link: #1f5b8f;
+  --shadow: 0 1px 2px rgba(20, 20, 20, .05), 0 8px 24px rgba(20, 20, 20, .05);
+  --radius: 14px;
+  --wrap: 720px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #12110f;
+    --surface: #1a1917;
+    --ink: #eeeae3;
+    --ink-soft: #cdc7bd;
+    --ink-muted: #9c968c;
+    --line: #2e2b27;
+    --accent: #e0685a;
+    --accent-soft: #2a1f1d;
+    --link: #8bb9e0;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 8px 24px rgba(0, 0, 0, .3);
+  }
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard",
+               "Malgun Gothic", "Noto Sans KR", "Helvetica Neue", Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.75;
+  word-break: keep-all;         /* 한국어 어절 단위 줄바꿈 */
+  overflow-wrap: anywhere;
+}
+
+.wrap { width: 100%; max-width: var(--wrap); margin: 0 auto; padding: 0 20px; }
+
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.skip {
+  position: absolute; left: -9999px; top: 0; background: var(--surface);
+  padding: 8px 12px; z-index: 99;
+}
+.skip:focus { left: 8px; top: 8px; }
+
+/* ── 헤더 ─────────────────────────────────────────────── */
+.site-header {
+  position: sticky; top: 0; z-index: 20;
+  background: var(--bg);
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: saturate(140%) blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+.header-in {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; min-height: 60px; flex-wrap: wrap;
+}
+.brand { display: inline-flex; align-items: center; gap: 9px; color: var(--ink); font-weight: 800; letter-spacing: -.01em; }
+.brand:hover { text-decoration: none; }
+.mark {
+  display: inline-grid; place-items: center;
+  width: 28px; height: 28px; border-radius: 8px;
+  background: var(--accent); color: #fff; font-size: 15px; font-weight: 900;
+  font-family: Georgia, "Times New Roman", serif;
+}
+.brand-text { font-size: 17px; }
+.nav { display: flex; gap: 16px; font-size: 14.5px; flex-wrap: wrap; }
+.nav a { color: var(--ink-soft); }
+.nav a:hover { color: var(--accent); text-decoration: none; }
+
+/* ── 히어로 ───────────────────────────────────────────── */
+main { padding-top: 28px; padding-bottom: 56px; }
+
+.hero { padding: 14px 0 26px; border-bottom: 1px solid var(--line); }
+.hero h1 {
+  font-size: clamp(28px, 6vw, 40px); line-height: 1.25; margin: 0 0 14px;
+  letter-spacing: -.02em; font-weight: 800;
+}
+.hero .slash { color: var(--accent); font-weight: 400; }
+.hero-line { margin: 0 0 6px; color: var(--ink-soft); font-size: 17px; }
+.hero-line.en { color: var(--ink-muted); font-size: 15.5px; }
+.hero-cta { margin: 20px 0 0; display: flex; gap: 10px; flex-wrap: wrap; }
+
+.btn {
+  display: inline-block; padding: 10px 18px; border-radius: 999px;
+  background: var(--accent); color: #fff; font-weight: 700; font-size: 15px;
+  border: 1px solid var(--accent);
+}
+.btn:hover { text-decoration: none; filter: brightness(1.06); }
+.btn.ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+.btn.ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+/* ── 섹션·카드 ─────────────────────────────────────────── */
+.block { padding: 30px 0 6px; }
+.block-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.block-head h2 { font-size: 20px; margin: 0; letter-spacing: -.01em; }
+.more { font-size: 14px; color: var(--ink-muted); }
+.more:hover { color: var(--accent); }
+
+.cards { display: grid; gap: 14px; }
+@media (min-width: 640px) { .cards { grid-template-columns: repeat(2, 1fr); } }
+
+.card {
+  display: block; background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow);
+    color: inherit; transition: transform .12s ease, border-color .12s ease;
+}
+.card:hover { text-decoration: none; transform: translateY(-2px); border-color: var(--accent); }
+.card img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; background: var(--accent-soft); }
+.card-body { display: block; padding: 13px 15px 16px; }
+.card-date { display: block; font-size: 12.5px; color: var(--ink-muted); margin-bottom: 5px; letter-spacing: .02em; }
+.card-title { display: block; font-weight: 700; font-size: 16.5px; line-height: 1.45; letter-spacing: -.01em; }
+.card-desc {
+  display: block; margin-top: 6px; font-size: 14px; color: var(--ink-muted); line-height: 1.6;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+
+/* ── 운영 소개 블록 ───────────────────────────────────── */
+.how { border-top: 1px solid var(--line); margin-top: 26px; padding-top: 26px; }
+.how h2 { font-size: 20px; margin: 0 0 12px; }
+.how-list { margin: 0; padding-left: 20px; color: var(--ink-soft); font-size: 15.5px; }
+.how-list li { margin-bottom: 9px; }
+.how-more { margin: 14px 0 0; font-size: 15px; }
+
+/* ── 목록 페이지 ──────────────────────────────────────── */
+.page-title { font-size: clamp(26px, 5.5vw, 34px); line-height: 1.25; margin: 6px 0 10px; letter-spacing: -.02em; }
+.lede { color: var(--ink-soft); font-size: 16.5px; margin: 0 0 26px; }
+
+.post-list { list-style: none; margin: 0; padding: 0; }
+.post-list li { border-top: 1px solid var(--line); }
+.post-list li:last-child { border-bottom: 1px solid var(--line); }
+.post-list a { display: block; padding: 18px 2px; color: inherit; }
+.post-list a:hover { text-decoration: none; }
+.post-list a:hover .row-title { color: var(--accent); }
+.row-date { display: block; font-size: 12.5px; color: var(--ink-muted); margin-bottom: 4px; }
+.row-title { display: block; font-size: 18px; font-weight: 700; line-height: 1.45; letter-spacing: -.01em; }
+.row-desc { display: block; margin-top: 6px; font-size: 14.5px; color: var(--ink-muted); line-height: 1.6; }
+
+/* ── 글 페이지 ────────────────────────────────────────── */
+.crumb { font-size: 13.5px; color: var(--ink-muted); margin-bottom: 12px; }
+.crumb a { color: var(--ink-muted); }
+
+.post h1 {
+  font-size: clamp(25px, 5vw, 33px); line-height: 1.32; margin: 0 0 12px;
+  letter-spacing: -.02em; font-weight: 800;
+}
+.post .meta { font-size: 13.5px; color: var(--ink-muted); margin: 0 0 8px; }
+.post .tags { margin: 0 0 22px; display: flex; gap: 6px; flex-wrap: wrap; }
+.post .tags span {
+  font-size: 12.5px; color: var(--accent); background: var(--accent-soft);
+  padding: 3px 10px; border-radius: 999px;
+}
+
+.post-body { font-size: 17px; }
+.post-body > p:first-of-type { font-size: 18.5px; color: var(--ink); }
+.post-body p { margin: 0 0 1.1em; }
+.post-body strong { font-weight: 700; }
+.post-body h2 {
+  font-size: 22px; line-height: 1.4; margin: 2.1em 0 .7em; padding-left: 12px;
+  border-left: 4px solid var(--accent); letter-spacing: -.01em;
+}
+.post-body h3 { font-size: 18px; margin: 1.7em 0 .5em; letter-spacing: -.01em; }
+.post-body ul, .post-body ol { padding-left: 22px; margin: 0 0 1.1em; }
+.post-body li { margin-bottom: .45em; }
+.post-body img {
+  display: block; width: 100%; height: auto; margin: 1.6em 0 .6em;
+  border-radius: 12px; border: 1px solid var(--line); background: var(--surface);
+}
+.post-body table {
+  width: 100%; border-collapse: collapse; margin: 1.4em 0; font-size: 15px;
+  border: 1px solid var(--line); border-radius: 10px; overflow: hidden;
+  display: block; overflow-x: auto; white-space: nowrap;
+}
+.post-body thead th { background: var(--accent-soft); }
+.post-body th, .post-body td { border: 1px solid var(--line); padding: 9px 12px; text-align: left; }
+.post-body th { font-weight: 700; }
+.post-body em { color: var(--ink-muted); }
+/* 본문 인라인 색상(#666 출처 고지 등)이 다크 모드에서 묻히지 않도록 */
+.post-body p[style*="color:#666"] { color: var(--ink-muted) !important; }
+.post-body blockquote {
+  margin: 1.4em 0; padding: 12px 16px; border-left: 3px solid var(--line);
+  color: var(--ink-soft); background: var(--surface); border-radius: 0 10px 10px 0;
+}
+.post-body hr { border: 0; border-top: 1px solid var(--line); margin: 2em 0; }
+
+.pair-link { margin: 30px 0 0; padding: 12px 16px; background: var(--surface);
+  border: 1px solid var(--line); border-radius: 10px; font-size: 14.5px; }
+
+.related { margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--line); }
+.related h2 { font-size: 18px; margin: 0 0 10px; }
+.related ul { padding-left: 20px; margin: 0; font-size: 15.5px; }
+.related li { margin-bottom: 8px; }
+
+/* ── 소개·문의·정책 페이지 ─────────────────────────────── */
+main > h2 { font-size: 20px; margin: 1.9em 0 .6em; letter-spacing: -.01em; }
+main > ul { padding-left: 22px; color: var(--ink-soft); }
+main > p { color: var(--ink-soft); }
+.back { margin-top: 34px; font-size: 15px; }
+
+.contact-box {
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 20px; margin: 0 0 26px; box-shadow: var(--shadow);
+}
+.contact-mail { margin: 0 0 8px; font-size: 20px; font-weight: 800; letter-spacing: -.01em; }
+.contact-note { margin: 0; font-size: 14.5px; color: var(--ink-muted); }
+
+.notfound { text-align: center; padding: 60px 0; }
+.notfound h1 { font-size: 26px; margin: 0 0 10px; }
+.muted { color: var(--ink-muted); font-size: 14.5px; }
+
+/* ── 푸터 ─────────────────────────────────────────────── */
+.site-footer {
+  border-top: 1px solid var(--line); background: var(--surface);
+  padding: 28px 0 40px; margin-top: 20px; font-size: 14px; color: var(--ink-muted);
+}
+.f-brand { font-weight: 800; color: var(--ink); margin: 0 0 8px; }
+.f-links { display: flex; flex-wrap: wrap; gap: 14px; margin: 0 0 10px; }
+.f-links a { color: var(--ink-soft); }
+.f-note, .f-copy { margin: 0 0 6px; font-size: 13px; }
