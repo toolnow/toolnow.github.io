@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+<channel>
+  <title>오늘의 핫클릭 / Today&#x27;s HotClick</title>
+  <link>https://hotclick-daily.github.io/</link>
+  <description>돈이 걸린 뉴스를 숫자로 읽어 드립니다.</description>
+  <language>ko</language>
+  <item>
+    <title>엔화 820원, 19년 만에 최저 — 100만 원 바꾸면 8,600엔이 더 나옵니다</title>
+    <link>https://hotclick-daily.github.io/kr/posts/2026-12-12-won-yen-820/</link>
+    <guid isPermaLink="true">https://hotclick-daily.github.io/kr/posts/2026-12-12-won-yen-820/</guid>
+    <pubDate>2026-12-12T08:00:00+09:00</pubDate>
+    <description>원·엔 재정환율이 100엔당 820.83원으로 2007년 이후 최저입니다. 100만 원을 바꾸면 9월보다 8,600엔이 더 나오는 계산, 은행·카드 채널별 차이, 엔테크의 환차손 위험까지 숫자로 정리했습니다.</description>
+  </item>
+  <item>
+    <title>820 Won per 100 Yen: a 19-Year Low, and What 1,000,000 Won Buys Now</title>
+    <link>https://hotclick-daily.github.io/en/posts/2026-12-12-won-yen-820/</link>
+    <guid isPermaLink="true">https://hotclick-daily.github.io/en/posts/2026-12-12-won-yen-820/</guid>
+    <pubDate>2026-12-12T08:00:00+09:00</pubDate>
+    <description>The won-yen cross rate closed at 820.83 won per 100 yen on December 10, the lowest since 2007. What the same 1,000,000 won buys now, which exchange channel is actually cheaper, and what the &#x27;yen trade&#x27; costs while the rate keeps falling.</description>
+  </item>
+  <item>
+    <title>월세 세액공제 1,400만 원 — 2027년 1월 연말정산엔 아직 안 됩니다</title>
+    <link>https://hotclick-daily.github.io/kr/posts/2026-12-11-rent-tax-credit-1400/</link>
+    <guid isPermaLink="true">https://hotclick-daily.github.io/kr/posts/2026-12-11-rent-tax-credit-1400/</guid>
+    <pubDate>2026-12-11T08:00:00+09:00</pubDate>
+    <description>2026년 12월 통과한 한도 상향은 2027년 1월 1일 이후 내는 월세부터 적용됩니다. 2026년 귀속 연말정산 한도는 그대로 1,000만 원, 최대 공제 170만 원입니다. 월세별 환급액과 청년 17% 조건을 표로 정리했습니다.</description>
+  </item>
+  <item>
+    <title>Korea&#x27;s Rent Tax Credit Rises to 14 Million Won in 2027 — but Not for Your January 2027 Filing</title>
+    <link>https://hotclick-daily.github.io/en/posts/2026-12-11-rent-tax-credit-1400/</link>
+    <guid isPermaLink="true">https://hotclick-daily.github.io/en/posts/2026-12-11-rent-tax-credit-1400/</guid>
+    <pubDate>2026-12-11T08:00:00+09:00</pubDate>
+    <description>Korea&#x27;s new 14 million won rent ceiling applies to rent paid from January 1, 2027. The January 2027 filing still uses the 10 million won ceiling and a 1.7 million won cap. What changes, what it is worth at different rents, and who gets the youth rate.</description>
+  </item>
+</channel>
+</rss>
