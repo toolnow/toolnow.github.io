@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>자동차세 연납 할인 계산기 2027 — 1월 연납하면 얼마 아낄까?</title>
+<meta name="description" content="2027년 자동차세 연납 할인액을 바로 계산해 보세요. 1월 연납 시 연세액의 약 4.58% 공제(공제 이자율 5%), 3월·6월·9월 시기별 공제액 비교, 배기량·차령으로 연세액 추정, 위택스 신청 방법까지 정리했습니다.">
+<link rel="canonical" href="https://toolnow.github.io/tools/car-tax.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="자동차세 연납 할인 계산기 2027">
+<meta property="og:description" content="1월 연납하면 연세액의 약 4.58%를 아낍니다. 시기별 공제액과 신청 방법을 확인하세요.">
+<meta property="og:url" content="https://toolnow.github.io/tools/car-tax.html">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"자동차세 연납 할인율은 몇 %인가요?","acceptedAnswer":{"@type":"Answer","text":"공제 이자율은 연 5%이지만, 이미 지난 기간을 제외한 남은 기간의 세액에만 적용됩니다. 그래서 1월 연납의 실제 공제는 연세액의 약 4.58%, 3월 약 3.77%, 6월 2.5%, 9월 1.25% 수준입니다."}},
+{"@type":"Question","name":"2027년 1월 자동차세 연납 신청 기간은 언제인가요?","acceptedAnswer":{"@type":"Answer","text":"법정 기간은 2027년 1월 16일부터 1월 31일까지입니다. 2027년 1월 31일이 일요일이라 지방세기본법 제24조에 따라 납부기한은 다음 날인 2월 1일(월)까지로 넘어갑니다. 다만 실제 운영 기간은 위택스와 관할 지자체 공지를 확인하세요."}},
+{"@type":"Question","name":"자동차세 연납은 어디서 신청하나요?","acceptedAnswer":{"@type":"Answer","text":"위택스(wetax.go.kr) 또는 스마트위택스 앱에서 신청 → 연세액 납부 → 자동차세 → 연세액납부 신청 순서로 신청하고 바로 납부하면 됩니다. 서울 등록 차량은 서울시 이택스(etax.seoul.go.kr)나 STAX 앱을 이용할 수 있고, 차량 등록지 시·군·구청 세무부서 전화·방문 신청도 가능합니다."}}
+]}
+</script>
+<style>
+:root{--ink:#17202b;--muted:#5b6b7c;--line:#dfe6ee;--accent:#0b6bcb;--accent-soft:#e8f2fc;--warn:#fff7e6;--warn-line:#f0d9a8;--bg:#f7f9fc;--card:#fff}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Malgun Gothic","Apple SD Gothic Neo",sans-serif;color:var(--ink);background:var(--bg);line-height:1.65}
+.wrap{max-width:860px;margin:0 auto;padding:24px 16px 64px}
+header.site{font-size:14px;color:var(--muted);margin-bottom:18px}header.site a{color:var(--accent);text-decoration:none;font-weight:600}
+h1{font-size:30px;line-height:1.3;margin:0 0 10px}h2{font-size:21px;margin:38px 0 12px}h3{font-size:16px;margin:22px 0 8px}
+p{margin:10px 0}.lead{font-size:17px;color:#2c3a48}
+.meta{font-size:13px;color:var(--muted);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:8px 0;margin:16px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 1px 3px rgba(20,40,70,.05)}
+.tabs{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.tab{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font-size:14px;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:700}
+label{display:block;font-size:14px;font-weight:600;margin:14px 0 6px}
+input,select{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font-size:16px;background:#fff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:560px){.grid{grid-template-columns:1fr}}
+.result{background:var(--accent-soft);border-radius:12px;padding:18px;margin-top:18px}
+.result .big{font-size:28px;font-weight:800;color:var(--accent)}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px;background:#fff}
+th,td{border:1px solid var(--line);padding:10px;text-align:right}th{background:#eef3f9;text-align:center}
+td:first-child,th:first-child{text-align:left}tr.hl td{background:var(--accent-soft);font-weight:700}
+.note{background:var(--warn);border:1px solid var(--warn-line);border-radius:12px;padding:14px 18px;margin:18px 0;font-size:15px}
+ul,ol{padding-left:22px}li{margin:6px 0}
+details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:10px 0}
+summary{font-weight:700;cursor:pointer}
+.src{font-size:14px;color:var(--muted)}.src a{color:var(--accent)}
+footer{margin-top:44px;font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+.kbd{font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="site"><a href="https://toolnow.github.io/">toolnow</a> · <a href="https://toolnow.github.io/tools/">도구 모음</a> · 자동차세 연납 계산기</header>
+
+<h1>자동차세 연납 할인 계산기 <span class="kbd">2027</span></h1>
+<p class="lead">자동차세를 1월에 한 번에 미리 내면(연납) 1년 치 세금의 <strong>약 4.58%</strong>를 아낄 수 있습니다. 내 차 연세액을 넣으면 1월·3월·6월·9월 시기별로 얼마가 공제되고 실제로 얼마를 내는지 바로 계산해 드립니다. 연세액을 모르면 배기량과 차령으로 추정할 수도 있습니다.</p>
+<p class="meta">기준: 2027년 연납 · 공제 이자율 연 5%(지방세법 시행령 제125조제6항) · 최종 갱신일 2026-12-18 · 이 계산 결과는 <strong>참고용</strong>이며 실제 공제액은 위택스·관할 지자체 신고 화면의 금액이 기준입니다.</p>
+
+<section class="card" aria-label="자동차세 연납 계산기">
+  <div class="tabs" role="tablist">
+    <button class="tab" id="tab-annual" role="tab" aria-selected="true">연세액으로 계산</button>
+    <button class="tab" id="tab-cc" role="tab" aria-selected="false">배기량으로 연세액 추정</button>
+  </div>
+
+  <div id="panel-annual">
+    <label for="annualTax">연세액 (지방교육세 포함, 원)</label>
+    <input id="annualTax" type="number" inputmode="numeric" min="0" step="1000" value="520000">
+    <p class="src">지난해 6월·12월 고지서 두 장의 합계, 또는 위택스에서 조회한 연세액을 넣으세요. 지방교육세가 포함된 총액 기준으로 계산합니다.</p>
+  </div>
+
+  <div id="panel-cc" hidden>
+    <div class="grid">
+      <div>
+        <label for="cc">배기량 (cc)</label>
+        <input id="cc" type="number" inputmode="numeric" min="0" step="1" value="1999">
+      </div>
+      <div>
+        <label for="carAge">차령 (년차)</label>
+        <select id="carAge">
+          <option value="1">1~2년차 (경감 없음)</option>
+          <option value="3">3년차 (5% 경감)</option>
+          <option value="4">4년차 (10% 경감)</option>
+          <option value="5">5년차 (15% 경감)</option>
+          <option value="6">6년차 (20% 경감)</option>
+          <option value="7">7년차 (25% 경감)</option>
+          <option value="8">8년차 (30% 경감)</option>
+          <option value="9">9년차 (35% 경감)</option>
+          <option value="10">10년차 (40% 경감)</option>
+          <option value="11">11년차 (45% 경감)</option>
+          <option value="12">12년차 이상 (50% 경감)</option>
+        </select>
+      </div>
+    </div>
+    <label><input type="checkbox" id="ev" style="width:auto"> 전기·수소 승용차 (연 10만 원 정액)</label>
+    <p class="src">비영업용 승용차 기준 추정입니다. cc당 세액 80원(1,000cc 이하)·140원(1,600cc 이하)·200원(1,600cc 초과)에 차령 경감과 지방교육세 30%를 적용합니다(지방세법 제127조·제151조). 감면 대상 차량, 영업용·승합·화물차는 실제 세액과 다를 수 있습니다.</p>
+  </div>
+
+  <label for="when">연납 시기</label>
+  <select id="when">
+    <option value="jan" selected>1월 연납 (1월 16일~31일, 2027년은 2월 1일까지)</option>
+    <option value="mar">3월 연납 (3월 16일~31일)</option>
+    <option value="jun">6월 연납 (6월 16일~30일)</option>
+    <option value="sep">9월 연납 (9월 16일~30일)</option>
+  </select>
+
+  <div class="result" aria-live="polite">
+    <div>연세액 <strong class="kbd" id="rAnnual">-</strong> 기준</div>
+    <div class="big kbd" id="rPay">-</div>
+    <div id="rDetail">-</div>
+  </div>
+
+  <h3>시기별 비교 (같은 연세액 기준)</h3>
+  <table>
+    <thead><tr><th>연납 시기</th><th>신청·납부 기간</th><th>공제액</th><th>그때 내는 금액</th><th>연세액 대비 공제</th></tr></thead>
+    <tbody id="compareBody"></tbody>
+  </table>
+  <p class="src">6월·9월 연납은 상반기분(제1기분)을 이미 낸 뒤 하반기분(제2기분)만 미리 내는 것이라, 그때 내는 금액은 연세액의 절반에서 공제액을 뺀 값입니다.</p>
+</section>
+
+<h2>왜 5%가 아니라 4.58%인가요?</h2>
+<p>연납 공제의 이자율은 연 5%로 정해져 있지만(지방세법 시행령 제125조제6항, &ldquo;100분의 5&rdquo;), 이 5%는 1년 치 전체가 아니라 <strong>납부기한 다음 날부터 12월 31일까지, 아직 오지 않은 기간에 해당하는 세액</strong>에만 붙습니다(지방세법 제128조제3항). 1월에 내면 이미 지난 1월분은 빼고 2월 1일부터 12월 31일까지 334일분에만 5%가 적용되므로, 연세액 기준으로는 334÷365×5% ≈ <strong>4.58%</strong>가 됩니다.</p>
+<p>같은 방식으로 3월 연납은 4월~12월 275일분이라 약 3.77%, 6월 연납은 하반기분 전체에 5%가 붙어 연세액의 2.5%, 9월 연납은 하반기분 중 10월~12월분이라 연세액의 1.25%가 공제됩니다. 일찍 낼수록 공제가 커지니, 목돈 부담이 없다면 1월 연납이 가장 유리합니다.</p>
+<p>참고로 예전에는 공제율이 2025년 이후 3%로 낮아질 예정이었지만, 2024년 12월 31일 시행령 개정으로 그 인하 계획이 없어지고 5%가 유지됐습니다. &ldquo;연납 할인이 3%로 줄었다&rdquo;는 글은 옛 기준이니 주의하세요. 다만 시행령은 연말에 바뀔 수 있으므로, 신청 전에는 위택스 공지와 신고 화면의 공제액을 최종 기준으로 확인하는 것이 안전합니다.</p>
+
+<h2>2027년 신청 기간과 방법</h2>
+<table>
+  <thead><tr><th>구분</th><th>법정 신청·납부 기간</th><th>공제 대상 기간</th></tr></thead>
+  <tbody>
+    <tr><td>1월 연납</td><td>1월 16일 ~ 1월 31일 (2027년은 1월 31일이 일요일이라 2월 1일까지)</td><td>2월 ~ 12월</td></tr>
+    <tr><td>3월 연납</td><td>3월 16일 ~ 3월 31일</td><td>4월 ~ 12월</td></tr>
+    <tr><td>6월 연납</td><td>6월 16일 ~ 6월 30일</td><td>7월 ~ 12월 (제2기분)</td></tr>
+    <tr><td>9월 연납</td><td>9월 16일 ~ 9월 30일</td><td>10월 ~ 12월</td></tr>
+  </tbody>
+</table>
+<ol>
+  <li><strong>위택스</strong>(wetax.go.kr) 또는 스마트위택스 앱에 본인 인증으로 로그인합니다.</li>
+  <li><strong>신청 → 연세액 납부 → 자동차세 → 연세액납부 신청</strong> 순서로 들어갑니다.</li>
+  <li>조회된 금액을 확인하고 <strong>같은 기간 안에 납부까지</strong> 마칩니다. 신청만 하고 내지 않으면 연납이 취소되고 6월·12월 정기분으로 고지됩니다.</li>
+</ol>
+<p>서울에 등록된 차량은 서울시 이택스(etax.seoul.go.kr)나 STAX 앱에서도 신청할 수 있습니다. 온라인이 어렵다면 차량 등록지 시·군·구청 세무부서에 전화·방문해 신청할 수도 있습니다. 지난해 연납한 차량은 소유권 변동이 없으면 별도 신청 없이 1월 중 연납 고지서가 발송될 수 있으니, 고지서를 받았다면 그 금액으로 바로 납부하면 됩니다.</p>
+
+<div class="note">
+<strong>꼭 알아둘 점</strong>
+<ul>
+  <li>연납은 <strong>자동이체가 적용되지 않습니다.</strong> 정기분 자동이체를 걸어 두었어도 연납은 기간 안에 직접 신고하고 납부해야 합니다.</li>
+  <li>연납 후 차를 팔거나 폐차하면, 양도·폐차일 이후 기간의 세액은 일할 계산해 <strong>환급</strong>받을 수 있습니다.</li>
+  <li>연납 후 다른 시·군·구로 이사해도 그해 자동차세를 다시 내지 않습니다.</li>
+  <li>연세액이 10만 원 이하인 차량은 제1기분 부과 때 전액이 한꺼번에 부과될 수 있습니다(지방세법 제128조제4항).</li>
+  <li>시스템 사정 등으로 실제 운영 기간이 법정 기간과 달라지는 해가 있습니다(2026년 1월 연납은 2월 4일까지 연장됐습니다). 그해 위택스 공지를 확인하세요.</li>
+</ul>
+</div>
+
+<h2>자주 묻는 질문</h2>
+<details><summary>1월 연납을 놓쳤어요. 기회가 또 있나요?</summary>
+<p>네. 3월·6월·9월에도 연납을 신청할 수 있습니다. 다만 공제 대상 기간이 짧아져 공제액이 줄어듭니다. 1월을 놓쳤다면 3월 연납(약 3.77%)이 그다음으로 유리합니다.</p></details>
+<details><summary>연납 신청만 하고 납부를 못 하면 어떻게 되나요?</summary>
+<p>연납이 취소되고 원래대로 6월과 12월에 정기분 고지서가 발송됩니다. 가산세 같은 불이익은 없지만 공제 혜택도 사라지므로, 신청했다면 기간 안에 납부까지 마치는 것이 중요합니다.</p></details>
+<details><summary>카드로 내도 공제가 똑같이 적용되나요?</summary>
+<p>네, 납부 수단과 공제는 별개입니다. 다만 카드 납부 시 카드사·지자체 정책에 따라 수수료나 무이자 할부 조건이 다를 수 있으니, 공제액보다 수수료가 크지 않은지 확인하세요.</p></details>
+<details><summary>전기차도 연납 할인을 받을 수 있나요?</summary>
+<p>네. 전기·수소 승용차는 연 10만 원 정액(지방교육세 포함 13만 원)에 같은 연납 공제가 적용됩니다. 1월 연납이면 약 5,900원 안팎을 아낄 수 있습니다.</p></details>
+<details><summary>지난해와 연세액이 달라졌어요. 계산기에 뭘 넣어야 하나요?</summary>
+<p>차령이 한 해 늘면 경감률이 5%포인트 올라 연세액이 줄어들 수 있습니다. 가장 정확한 방법은 위택스 연납 신청 화면에서 조회되는 연세액을 넣는 것이고, 조회 전이라면 배기량 추정 탭으로 대략의 금액을 확인해 보세요.</p></details>
+<details><summary>연납이 항상 이득인가요?</summary>
+<p>공제 이자율 연 5%는 예금 금리보다 높은 편이라 대체로 이득입니다. 다만 1월에 목돈을 한 번에 내야 하므로, 그 돈을 다른 곳에 써야 하거나 대출 이자가 공제액보다 크다면 정기분으로 나눠 내는 편이 나을 수 있습니다.</p></details>
+
+<h2>출처와 기준</h2>
+<ul class="src">
+  <li>지방세법 제128조(납기와 징수방법) — 연납 기간·공제 계산식: <a href="https://law.go.kr/LSW/lsLawLinkInfo.do?lsJoLnkSeq=1000226842&amp;chrClsCd=010202" rel="noopener">국가법령정보센터</a></li>
+  <li>지방세법 시행령 제125조제6항 — 공제 이자율 100분의 5: <a href="https://www.law.go.kr/LSW/lsLawLinkInfo.do?lsJoLnkSeq=1000213372&amp;chrClsCd=010202" rel="noopener">국가법령정보센터</a></li>
+  <li>행정안전부 보도자료 &ldquo;자동차세 연납 2월 4일 마감, 5% 공제 혜택 챙기세요!&rdquo;(2026-01-29): <a href="https://www.mois.go.kr/frt/bbs/type010/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000008&amp;nttId=123496" rel="noopener">행정안전부</a></li>
+  <li>정부24 &ldquo;자동차세 연납 및 분납 안내&rdquo; — 신청 기간·유의사항: <a href="https://www.gov.kr/portal/service/serviceInfo/PTR000050446" rel="noopener">정부24</a></li>
+</ul>
+<p class="src">이 페이지는 공개된 법령과 정부 안내를 정리한 참고용 계산기입니다. 개별 차량의 실제 세액·공제액·납부기한은 관할 지자체 고지와 위택스 신고 화면을 따릅니다. 기준 연도 2027년, 최종 갱신일 2026-12-18.</p>
+
+<footer>
+  <p><a href="https://toolnow.github.io/tools/">다른 도구 보기</a> · <a href="https://toolnow.github.io/tools/qr.html">QR코드 생성기</a></p>
+</footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var RATE = 0.05; // 지방세법 시행령 제125조제6항: 100분의 5
+  // 2027년(평년) 기준 공제 대상 일수. 6월은 제2기분 전액, 9월은 제2기분 중 92/184.
+  var PERIODS = {
+    jan: {label:"1월 연납", range:"1월 16일~2월 1일", factor: 334/365, payBase: 1},
+    mar: {label:"3월 연납", range:"3월 16일~31일", factor: 275/365, payBase: 1},
+    jun: {label:"6월 연납", range:"6월 16일~30일", factor: 0.5, payBase: 0.5},
+    sep: {label:"9월 연납", range:"9월 16일~30일", factor: 0.5*92/184, payBase: 0.5}
+  };
+  var mode = "annual";
+  var $ = function(id){ return document.getElementById(id); };
+  function fmt(n){ return Math.round(n).toLocaleString("ko-KR") + "원"; }
+  function floor10(n){ return Math.floor(n/10)*10; }
+
+  function annualTax(){
+    if (mode === "annual") {
+      var v = parseFloat($("annualTax").value);
+      return isFinite(v) && v > 0 ? v : 0;
+    }
+    var base;
+    if ($("ev").checked) {
+      base = 100000;
+    } else {
+      var cc = parseFloat($("cc").value);
+      if (!isFinite(cc) || cc <= 0) return 0;
+      var per = cc <= 1000 ? 80 : (cc <= 1600 ? 140 : 200);
+      base = cc * per;
+      var age = parseInt($("carAge").value, 10);
+      var cut = age >= 3 ? Math.min((age - 2) * 0.05, 0.5) : 0;
+      base = base * (1 - cut);
+    }
+    var tax = floor10(base);
+    return tax + floor10(tax * 0.3); // 지방교육세 30%
+  }
+
+  function calc(annual, key){
+    var p = PERIODS[key];
+    var discount = floor10(annual * p.factor * RATE);
+    return {discount: discount, pay: annual * p.payBase - discount, pct: annual ? discount / annual * 100 : 0};
+  }
+
+  function render(){
+    var annual = annualTax();
+    var key = $("when").value;
+    var r = calc(annual, key);
+    $("rAnnual").textContent = fmt(annual);
+    $("rPay").textContent = fmt(r.pay);
+    $("rDetail").innerHTML = PERIODS[key].label + " 공제액 <strong class=\"kbd\">" + fmt(r.discount) +
+      "</strong> (연세액의 약 " + r.pct.toFixed(2) + "%)" +
+      (PERIODS[key].payBase === 0.5 ? " · 상반기분은 이미 납부한 것으로 보고 하반기분만 계산했습니다." : " · 1년 치를 한 번에 내는 금액입니다.");
+    var html = "";
+    ["jan","mar","jun","sep"].forEach(function(k){
+      var c = calc(annual, k);
+      html += "<tr" + (k === key ? " class=\"hl\"" : "") + "><td>" + PERIODS[k].label + "</td><td>" +
+        PERIODS[k].range + "</td><td class=\"kbd\">" + fmt(c.discount) + "</td><td class=\"kbd\">" +
+        fmt(c.pay) + "</td><td class=\"kbd\">약 " + c.pct.toFixed(2) + "%</td></tr>";
+    });
+    $("compareBody").innerHTML = html;
+  }
+
+  function setMode(next){
+    mode = next;
+    $("tab-annual").setAttribute("aria-selected", next === "annual");
+    $("tab-cc").setAttribute("aria-selected", next === "cc");
+    $("panel-annual").hidden = next !== "annual";
+    $("panel-cc").hidden = next !== "cc";
+    render();
+  }
+  $("tab-annual").addEventListener("click", function(){ setMode("annual"); });
+  $("tab-cc").addEventListener("click", function(){ setMode("cc"); });
+  ["annualTax","cc","carAge","ev","when"].forEach(function(id){
+    $(id).addEventListener("input", render);
+    $(id).addEventListener("change", render);
+  });
+  render();
+})();
+</script>
+</body>
+</html>
