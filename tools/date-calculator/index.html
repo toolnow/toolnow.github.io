@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>날짜 계산기 - 두 날짜 사이 며칠, D-day 계산</title>
+<meta name="description" content="두 날짜 사이가 며칠인지, 특정 날짜부터 며칠 뒤가 언제인지 바로 계산합니다. 기념일, 마감일, D-day 확인에 사용하세요.">
+<link rel="canonical" href="https://toolnow.github.io/tools/date-calculator/">
+<meta property="og:title" content="날짜 계산기 - 두 날짜 사이 며칠, D-day 계산">
+<meta property="og:description" content="두 날짜 사이 일수와 며칠 뒤 날짜를 바로 계산합니다.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://toolnow.github.io/tools/date-calculator/">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"날짜 계산기","url":"https://toolnow.github.io/tools/date-calculator/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"inLanguage":"ko"}
+</script>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;background:#f6f7f9;color:#191f28}
+header{background:#fff;border-bottom:1px solid #e5e8eb}
+.nav{max-width:720px;margin:0 auto;padding:14px 16px;display:flex;align-items:center;gap:18px}
+.logo{font-weight:800;font-size:18px;color:#191f28;text-decoration:none}.logo span{color:#3182f6}
+.nav a.menu{color:#4e5968;text-decoration:none;font-size:14px;font-weight:600}
+.nav a.menu.on{color:#3182f6}
+.wrap{max-width:560px;margin:0 auto;padding:28px 16px 56px}
+h1{font-size:26px;margin:0 0 6px;letter-spacing:-.02em}.sub{color:#6b7684;font-size:14px;margin-bottom:20px;line-height:1.6}
+.card{background:#fff;border-radius:16px;padding:20px;box-shadow:0 1px 4px rgba(0,0,0,.05);border:1px solid #eef0f2;margin-bottom:14px}
+.card h2{font-size:16px;margin:0 0 4px}
+label{display:block;font-size:14px;font-weight:600;margin:14px 0 6px}
+input{width:100%;padding:12px;border:1px solid #e5e8eb;border-radius:10px;font-size:16px;background:#fff}
+input:focus{outline:2px solid #c9ddfb;border-color:#3182f6}
+.row{display:flex;gap:10px}.row>div{flex:1}
+button{width:100%;margin-top:18px;padding:13px;border:0;border-radius:12px;background:#3182f6;color:#fff;font-size:15px;font-weight:700;cursor:pointer}
+button:active{background:#1b64da}
+.result{display:none;margin-top:16px;background:#eef5ff;border-radius:12px;padding:16px;text-align:center}
+.result .big{font-size:24px;font-weight:800;color:#1b64da}
+.result .detail{font-size:13px;color:#4e5968;line-height:1.6;margin-top:4px}
+h2.sec{font-size:18px;margin:30px 0 8px}p{font-size:14px;line-height:1.75;color:#333d4b;margin:0 0 10px}
+.more{margin-top:34px;background:#fff;border-radius:16px;padding:18px 20px;border:1px solid #eef0f2}
+.more a{color:#1b64da;text-decoration:none;font-weight:600;font-size:14px}
+footer{max-width:560px;margin:0 auto;padding:0 16px 40px;font-size:13px;color:#8b95a1}
+footer a{color:#6b7684}
+</style>
+</head>
+<body>
+<header><div class="nav">
+<a class="logo" href="/">tool<span>now</span></a>
+<a class="menu" href="/kr/">블로그</a>
+<a class="menu on" href="/tools/">도구</a>
+</div></header>
+<div class="wrap">
+<h1>날짜 계산기</h1>
+<div class="sub">두 날짜 사이가 며칠인지, 며칠 뒤가 언제인지 바로 계산합니다.</div>
+
+<div class="card">
+<h2>두 날짜 사이 일수</h2>
+<div class="row">
+<div><label for="from">시작일</label><input id="from" type="date"></div>
+<div><label for="to">종료일</label><input id="to" type="date"></div>
+</div>
+<button onclick="diff()">며칠인지 계산</button>
+<div class="result" id="diffResult"><div class="big" id="diffBig"></div><div class="detail" id="diffDetail"></div></div>
+</div>
+
+<div class="card">
+<h2>며칠 뒤 / 며칠 전 날짜</h2>
+<label for="base">기준일</label>
+<input id="base" type="date">
+<label for="offset">일수 (뒤는 양수, 전은 음수)</label>
+<input id="offset" type="number" inputmode="numeric" placeholder="예: 100">
+<button onclick="shift()">날짜 계산</button>
+<div class="result" id="shiftResult"><div class="big" id="shiftBig"></div><div class="detail" id="shiftDetail"></div></div>
+</div>
+
+<h2 class="sec">계산 방식</h2>
+<p>두 날짜 사이 일수는 종료일에서 시작일을 뺀 값입니다. 예를 들어 1월 1일에서 1월 2일까지는 1일입니다. 시작일과 종료일을 모두 포함해서 세는 방식(기념일 100일 계산 등)에서는 결과에 1일을 더하면 됩니다.</p>
+<p>윤년(2월 29일)은 자동으로 반영됩니다. 시간대가 다른 나라 날짜와 비교할 때는 하루 차이가 날 수 있습니다.</p>
+
+<div class="more">
+<div style="font-size:13px;color:#8b95a1;margin-bottom:6px">다른 도구</div>
+<a href="/tools/severance-pay-calculator/">💼 퇴직금 계산기 - 예상 퇴직금 바로 계산</a>
+</div>
+</div>
+<footer><a href="/tools/">도구 모음</a> · <a href="/">toolnow 홈</a> · <a href="/privacy.html">개인정보처리방침</a></footer>
+<script>
+var WEEK=['일','월','화','수','목','금','토'];
+function parseDate(id){
+  var v=document.getElementById(id).value;
+  if(!v)return null;
+  var p=v.split('-');
+  return new Date(Date.UTC(+p[0],+p[1]-1,+p[2]));
+}
+function fmt(d){
+  return d.getUTCFullYear()+'년 '+(d.getUTCMonth()+1)+'월 '+d.getUTCDate()+'일 ('+WEEK[d.getUTCDay()]+'요일)';
+}
+function diff(){
+  var a=parseDate('from'), b=parseDate('to');
+  var box=document.getElementById('diffResult');
+  if(!a||!b){document.getElementById('diffBig').textContent='날짜를 모두 선택해 주세요';document.getElementById('diffDetail').textContent='';box.style.display='block';return;}
+  var days=Math.round((b-a)/86400000);
+  document.getElementById('diffBig').textContent=Math.abs(days).toLocaleString('ko-KR')+'일';
+  var detail=fmt(a)+'부터 '+fmt(b)+'까지';
+  if(days<0)detail+=' (종료일이 시작일보다 앞입니다)';
+  detail+=' · 양쪽 날짜 포함 시 '+(Math.abs(days)+1).toLocaleString('ko-KR')+'일';
+  document.getElementById('diffDetail').textContent=detail;
+  box.style.display='block';
+}
+function shift(){
+  var base=parseDate('base');
+  var n=parseInt(document.getElementById('offset').value,10);
+  var box=document.getElementById('shiftResult');
+  if(!base||isNaN(n)){document.getElementById('shiftBig').textContent='기준일과 일수를 입력해 주세요';document.getElementById('shiftDetail').textContent='';box.style.display='block';return;}
+  var d=new Date(base.getTime()+n*86400000);
+  document.getElementById('shiftBig').textContent=fmt(d);
+  document.getElementById('shiftDetail').textContent=fmt(base)+' 기준 '+(n>=0?n+'일 뒤':Math.abs(n)+'일 전')+'입니다.';
+  box.style.display='block';
+}
+(function(){
+  var today=new Date();
+  var iso=today.getFullYear()+'-'+String(today.getMonth()+1).padStart(2,'0')+'-'+String(today.getDate()).padStart(2,'0');
+  document.getElementById('from').value=iso;
+  document.getElementById('base').value=iso;
+})();
+</script>
+</body>
+</html>
