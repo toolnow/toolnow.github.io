@@ -216,8 +216,18 @@ main > p { color: var(--ink-soft); }
   background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
   padding: 20px; margin: 0 0 26px; box-shadow: var(--shadow);
 }
-.contact-mail { margin: 0 0 8px; font-size: 20px; font-weight: 800; letter-spacing: -.01em; }
-.contact-note { margin: 0; font-size: 14.5px; color: var(--ink-muted); }
+.contact-note { margin: 10px 0 0; font-size: 14.5px; color: var(--ink-muted); }
+#contact-form label { display: block; margin: 0 0 14px; font-size: 14.5px; font-weight: 700; color: var(--ink); }
+#contact-form select, #contact-form input, #contact-form textarea {
+  display: block; width: 100%; box-sizing: border-box; margin-top: 6px; padding: 10px 12px;
+  font: inherit; font-weight: 400; color: var(--ink); background: var(--bg, #fff);
+  border: 1px solid var(--line); border-radius: 8px;
+}
+#contact-form textarea { resize: vertical; }
+.contact-submit {
+  padding: 11px 22px; font: inherit; font-size: 15px; font-weight: 800; cursor: pointer;
+  color: #fff; background: var(--accent, #2563eb); border: 0; border-radius: 8px;
+}
 
 .notfound { text-align: center; padding: 60px 0; }
 .notfound h1 { font-size: 26px; margin: 0 0 10px; }
