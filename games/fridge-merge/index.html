@@ -48,7 +48,103 @@ window.requestIdleCallback(loadGtag, { timeout: 2500 });
 setTimeout(loadGtag, 1500);
 }
 }, { once: true });</script>
-<style>:root{--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--radius-lg:20px;--radius:18px;--radius-md:14px;--radius-sm:12px;--radius-xs:9px;--bg:#f6f8f3;--bg-grad:radial-gradient(circle at 50% -10%,rgba(16,185,129,0.14),transparent 55%),linear-gradient(180deg,#ecfdf5 0%,#f8fafc 50%,#fefce8 100%);--card:#ffffff;--card-sub:#f8fafc;--card-highlight:rgba(255,255,255,0.8);--surface-glass:rgba(255,255,255,0.92);--board-bg:#e2e8f0;--cell-bg:#f8fafc;--border:#dce3d6;--text:#1f2937;--text-muted:#64748b;--primary:#10b981;--primary-hover:#059669;--primary-soft:#d1fae5;--coin:#d97706;--coin-bg:#fef3c7;--energy:#0284c7;--energy-bg:#e0f2fe;--danger:#dc2626;--danger-bg:#fee2e2;--accent:#f97316;--shadow:0 10px 28px rgba(15,23,42,0.09),0 2px 6px rgba(15,23,42,0.04);--shadow-sm:0 3px 10px rgba(15,23,42,0.05),0 1px 2px rgba(15,23,42,0.03)}body.dark{--bg:#0f172a;--bg-grad:radial-gradient(circle at 50% -10%,rgba(16,185,129,0.14),transparent 55%),linear-gradient(180deg,#0b1614 0%,#0f172a 55%,#171522 100%);--card:#1e293b;--card-sub:#0f172a;--card-highlight:rgba(255,255,255,0.06);--surface-glass:rgba(30,41,59,0.92);--board-bg:#0f172a;--cell-bg:#263349;--border:#334155;--text:#f1f5f9;--text-muted:#94a3b8;--primary:#34d399;--primary-hover:#10b981;--primary-soft:rgba(16,185,129,0.18);--coin:#fbbf24;--coin-bg:rgba(245,158,11,0.18);--energy:#38bdf8;--energy-bg:rgba(14,165,233,0.18);--danger:#f87171;--danger-bg:rgba(239,68,68,0.18);--shadow:0 12px 30px rgba(0,0,0,0.42),0 2px 8px rgba(0,0,0,0.28);--shadow-sm:0 4px 12px rgba(0,0,0,0.28)}*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;padding:0;min-height:100%;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic",sans-serif;background:var(--bg-grad);color:var(--text);line-height:1.45;touch-action:manipulation}.app{max-width:480px;margin:0 auto;padding:calc(var(--space-3) + env(safe-area-inset-top,0px)) 14px calc(28px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:var(--space-3);min-height:100vh}button{user-select:none;-webkit-user-select:none;touch-action:manipulation}.header{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:14px;box-shadow:inset 0 1px 0 var(--card-highlight),var(--shadow-sm);display:flex;flex-direction:column;gap:10px}.header-top{display:flex;align-items:center;justify-content:space-between;gap:var(--space-2)}.brand{display:flex;align-items:center;gap:10px;min-width:0}.brand-icon{width:38px;height:38px;border-radius:var(--radius-sm);background:var(--primary-soft);border:1px solid var(--border);display:inline-flex;align-items:center;justify-content:center;font-size:20px;line-height:1;flex-shrink:0;box-shadow:inset 0 1px 0 var(--card-highlight)}.brand h1{margin:0;font-size:17px;font-weight:800;letter-spacing:-0.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.brand-sub{font-size:11px;color:var(--text-muted);font-weight:600}.header-actions{display:flex;gap:6px;flex-shrink:0}.icon-btn{min-width:44px;min-height:44px;padding:0 9px;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--card-sub);color:var(--text);font-size:16px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:transform 0.12s,background 0.15s,border-color 0.15s}@media (hover: hover) and (pointer: fine){.icon-btn:hover{border-color:var(--primary);background:var(--primary-soft)}}.icon-btn:active{transform:scale(0.95)}.resource-bar{display:grid;grid-template-columns:1.25fr 0.9fr 0.85fr;gap:var(--space-2)}.res-pill{background:var(--card-sub);border:1px solid var(--border);border-radius:var(--radius-sm);padding:8px 10px;display:flex;flex-direction:column;gap:2px;min-width:0;box-shadow:inset 0 1px 0 var(--card-highlight)}.res-label{font-size:10px;font-weight:700;color:var(--text-muted);white-space:nowrap}.res-val{font-size:14px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.res-val.energy{color:var(--energy)}.res-val.coin{color:var(--coin)}.res-val.dex{color:var(--primary)}.res-val.val-bump{animation:valBump 0.28s cubic-bezier(0.22,1.4,0.36,1)}@keyframes valBump{0%{transform:scale(1)}45%{transform:scale(1.16)}100%{transform:scale(1)}}.tutorial-card{background:linear-gradient(135deg,var(--primary-soft),var(--card));border:1.5px solid var(--primary);border-radius:var(--radius);padding:12px 14px;box-shadow:inset 0 1px 0 var(--card-highlight),var(--shadow-sm);display:flex;flex-direction:column;gap:var(--space-2)}.tutorial-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.tutorial-title{font-size:12.5px;font-weight:900;color:var(--primary-hover)}.tutorial-close{min-height:44px;min-width:48px;margin:-8px -6px -8px 0;padding:0 10px;border:none;background:transparent;color:var(--text-muted);font-size:12px;font-weight:800;cursor:pointer;border-radius:10px;flex-shrink:0}.tutorial-desc{font-size:12px;font-weight:600;color:var(--text);line-height:1.38}.tutorial-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.tutorial-chip{min-height:44px;padding:5px 6px;border-radius:var(--radius-xs);border:1px solid var(--border);background:var(--card);color:var(--text);font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.25;cursor:pointer;box-shadow:var(--shadow-sm);transition:transform 0.12s,border-color 0.15s,background 0.15s}@media (hover: hover) and (pointer: fine){.tutorial-chip:hover:not(.done){border-color:var(--primary);background:var(--primary-soft)}}.tutorial-chip.done{border-color:var(--primary);background:var(--primary-soft);color:var(--primary-hover)}.goal-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.goal-chip{min-height:46px;padding:6px 6px;border-radius:var(--radius-sm);border:1.5px solid var(--border);background:var(--card-sub);color:var(--text);font-size:11px;font-weight:800;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;text-align:center;transition:transform 0.1s,border-color 0.15s,background 0.15s}.goal-chip:active{transform:scale(0.96)}.goal-chip.ready{border-color:var(--primary);background:var(--primary-soft);color:var(--primary-hover);animation:pulseHint 1.2s infinite ease-in-out}.goal-chip.done{opacity:0.55;border-style:dashed}.goal-chip.bonus-all{grid-column:1 / -1;flex-direction:row;gap:6px;border-color:var(--accent);background:var(--coin-bg);color:var(--coin);font-size:12.5px}.goal-chip-top{display:flex;align-items:center;gap:3px;line-height:1.1}.goal-chip-sub{font-size:10px;font-weight:700;color:var(--text-muted);line-height:1.1}.goal-chip.ready .goal-chip-sub{color:var(--primary-hover);font-weight:900}.mascot-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:11px 14px;box-shadow:inset 0 1px 0 var(--card-highlight),var(--shadow-sm);display:flex;align-items:center;gap:var(--space-3);position:relative;overflow:hidden;--yl-aura:#fb923c;--yl-aura-opacity:0.14}.mascot-card::before{content:"";position:absolute;left:-18px;top:50%;width:140px;height:140px;transform:translateY(-50%);border-radius:50%;background:radial-gradient(circle,var(--yl-aura) 0%,transparent 68%);opacity:var(--yl-aura-opacity);pointer-events:none;transition:background 0.3s ease,opacity 0.3s ease;z-index:0}.mascot-card>*{position:relative;z-index:1}.mascot-card.mood-merge,.mascot-card.mood-fresh{--yl-aura:#10b981;--yl-aura-opacity:0.24}.mascot-card.mood-combo,.mascot-card.mood-complete{--yl-aura:#f59e0b;--yl-aura-opacity:0.28}.mascot-card.mood-full{--yl-aura:#ef4444;--yl-aura-opacity:0.2}.mascot-card.mood-low_energy{--yl-aura:#38bdf8;--yl-aura-opacity:0.2}.yeoloo-wrap{width:76px;height:76px;flex-shrink:0;display:flex;align-items:center;justify-content:center;position:relative}.yeoloo-wrap::after{content:"";position:absolute;left:50%;bottom:2px;width:68%;height:10px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(ellipse at center,rgba(15,23,42,0.14) 0%,transparent 72%);pointer-events:none;z-index:0}.yeoloo-wrap svg{width:100%;height:100%;overflow:visible;position:relative;z-index:1}.yeoloo-wrap.anim-hop{animation:hop 0.38s cubic-bezier(0.22,1.35,0.36,1)}.yeoloo-wrap.anim-celebrate{animation:yeolooCelebrate 0.62s cubic-bezier(0.22,1.35,0.36,1)}.yeoloo-wrap.anim-wobble{animation:yeolooWobble 0.46s ease-out}.yeoloo-wrap.anim-sleepy{animation:yeolooSleepy 0.85s ease-in-out}.yeoloo-svg .yl-breathe{transform-box:fill-box;transform-origin:center bottom;animation:ylBreathe 3.2s ease-in-out infinite}.yeoloo-svg .yl-blink{transform-box:fill-box;transform-origin:center;animation:ylBlink 4s ease-in-out infinite}.yeoloo-svg .yl-sprout{transform-box:fill-box;transform-origin:50% 100%;animation:ylSproutSway 2.8s ease-in-out infinite}.yeoloo-svg.mood-merge .yl-sprout,.yeoloo-svg.mood-combo .yl-sprout,.yeoloo-svg.mood-complete .yl-sprout,.yeoloo-svg.mood-fresh .yl-sprout{animation:ylSproutBounce 0.72s ease-in-out infinite alternate}.yeoloo-svg .yl-tail{transform-box:fill-box;transform-origin:18% 82%;animation:ylTailWag 2.6s ease-in-out infinite}.yeoloo-svg .yl-tail-fast{transform-box:fill-box;transform-origin:18% 82%;animation:ylTailWagFast 0.45s ease-in-out infinite alternate}.yeoloo-svg .yl-ear-l{transform-box:fill-box;transform-origin:80% 90%;animation:ylEarTwitchL 5.2s ease-in-out infinite}.yeoloo-svg .yl-ear-r{transform-box:fill-box;transform-origin:20% 90%;animation:ylEarTwitchR 6.1s ease-in-out infinite}.yeoloo-svg .yl-sparkle{transform-box:fill-box;transform-origin:center;animation:ylSparkle 1.25s ease-in-out infinite}.yeoloo-svg .yl-sparkle.delay{animation-delay:0.42s}.yeoloo-svg .yl-flower{transform-box:fill-box;transform-origin:center;animation:ylFlowerPop 1.1s ease-in-out infinite alternate}.yeoloo-svg .yl-sweat{transform-box:fill-box;transform-origin:center top;animation:ylSweat 1.15s ease-in-out infinite}.yeoloo-svg .yl-zzz{animation:ylZzz 2.4s ease-in-out infinite}.yeoloo-svg .yl-zzz.delay{animation-delay:0.85s}@keyframes ylBreathe{0%,100%{transform:translateY(0) scale(1,1)}50%{transform:translateY(-1.5px) scale(1.015,0.99)}}@keyframes ylBlink{0%,46%,52%,100%{transform:scaleY(1)}49%{transform:scaleY(0.1)}}@keyframes ylSproutSway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(5deg)}}@keyframes ylSproutBounce{0%{transform:rotate(-7deg) scale(1)}100%{transform:rotate(8deg) scale(1.08)}}@keyframes ylTailWag{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(6deg)}}@keyframes ylTailWagFast{0%{transform:rotate(-10deg)}100%{transform:rotate(12deg)}}@keyframes ylEarTwitchL{0%,88%,94%,100%{transform:rotate(0deg)}91%{transform:rotate(-7deg)}}@keyframes ylEarTwitchR{0%,90%,96%,100%{transform:rotate(0deg)}93%{transform:rotate(7deg)}}@keyframes ylSparkle{0%,100%{transform:scale(0.7) rotate(0deg);opacity:0.6}50%{transform:scale(1.2) rotate(14deg);opacity:1}}@keyframes ylFlowerPop{0%{transform:scale(0.9) rotate(-8deg)}100%{transform:scale(1.12) rotate(8deg)}}@keyframes ylSweat{0%,100%{transform:translateY(0);opacity:0.95}55%{transform:translateY(4px);opacity:1}}@keyframes ylZzz{0%{opacity:0;transform:translate(0,3px) scale(0.8)}35%{opacity:0.95}100%{opacity:0;transform:translate(4px,-9px) scale(1.12)}}@keyframes hop{0%{transform:translateY(0) scale(1)}45%{transform:translateY(-7px) scale(1.06)}100%{transform:translateY(0) scale(1)}}@keyframes yeolooCelebrate{0%{transform:translateY(0) scale(0.95) rotate(0deg)}28%{transform:translateY(-10px) scale(1.08) rotate(-5deg)}55%{transform:translateY(-3px) scale(1.02) rotate(5deg)}80%{transform:translateY(-6px) scale(1.05) rotate(-2deg)}100%{transform:translateY(0) scale(1) rotate(0deg)}}@keyframes yeolooWobble{0%,100%{transform:translateX(0) rotate(0deg)}20%{transform:translateX(-5px) rotate(-5deg)}45%{transform:translateX(5px) rotate(5deg)}72%{transform:translateX(-3px) rotate(-2deg)}}@keyframes yeolooSleepy{0%,100%{transform:rotate(0deg)}35%{transform:rotate(-5deg) translateY(2px)}70%{transform:rotate(4deg) translateY(1px)}}.speech-area{flex:1;min-width:0;background:var(--card-sub);border:1.5px solid var(--border);border-radius:var(--radius-md);padding:8px 12px;position:relative;display:flex;flex-direction:column;gap:2px;box-shadow:var(--shadow-sm);transition:border-color 0.2s,background 0.2s}.speech-area::before{content:"";position:absolute;left:-6px;top:50%;width:10px;height:10px;background:var(--card-sub);border-left:1.5px solid var(--border);border-bottom:1.5px solid var(--border);transform:translateY(-50%) rotate(45deg);transition:border-color 0.2s,background 0.2s}.mascot-card.mood-merge .speech-area,.mascot-card.mood-fresh .speech-area{border-color:var(--primary);background:var(--primary-soft)}.mascot-card.mood-merge .speech-area::before,.mascot-card.mood-fresh .speech-area::before{border-color:var(--primary);background:var(--primary-soft)}.mascot-card.mood-combo .speech-area,.mascot-card.mood-complete .speech-area{border-color:var(--accent);background:var(--coin-bg)}.mascot-card.mood-combo .speech-area::before,.mascot-card.mood-complete .speech-area::before{border-color:var(--accent);background:var(--coin-bg)}.mascot-card.mood-full .speech-area{border-color:var(--danger);background:var(--danger-bg)}.mascot-card.mood-full .speech-area::before{border-color:var(--danger);background:var(--danger-bg)}.mascot-card.mood-low_energy .speech-area{border-color:var(--energy);background:var(--energy-bg)}.mascot-card.mood-low_energy .speech-area::before{border-color:var(--energy);background:var(--energy-bg)}.mascot-name{font-size:11px;font-weight:800;color:var(--accent)}.speech-text{font-size:13px;font-weight:700;color:var(--text);line-height:1.38}.board-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:14px;box-shadow:inset 0 1px 0 var(--card-highlight),var(--shadow);display:flex;flex-direction:column;gap:11px;contain:layout style}.board-head{display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:800;color:var(--text-muted);padding:0 2px}.board-stage{position:relative;width:100%}.board-fx-layer{position:absolute;inset:0;pointer-events:none;overflow:visible;contain:layout style;z-index:20}.merge-ring{position:absolute;width:56px;height:56px;border-radius:16px;border:3px solid #10b981;box-shadow:inset 0 0 14px rgba(16,185,129,0.25);transform:translate(-50%,-50%) scale(0.5);opacity:0;will-change:transform,opacity;animation:mergeShock 0.48s cubic-bezier(0.16,0.88,0.34,1) forwards}.merge-ring.gold{border-color:#f59e0b;border-width:4px;box-shadow:inset 0 0 18px rgba(245,158,11,0.32),0 0 16px rgba(245,158,11,0.35)}.board-particle{position:absolute;width:8px;height:8px;border-radius:2px;transform:translate(-50%,-50%);opacity:0;will-change:transform,opacity;animation:boardParticleBurst 0.65s cubic-bezier(0.16,0.88,0.34,1) forwards}.board-particle.circle{border-radius:50%;width:7px;height:7px}@keyframes boardParticleBurst{0%{opacity:1;transform:translate(-50%,-50%) scale(0.7) rotate(0deg)}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.05) rotate(var(--rot))}}@keyframes mergeShock{0%{opacity:0.95;transform:translate(-50%,-50%) scale(0.55)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.65)}}.board-float{position:absolute;transform:translate(-50%,-50%);padding:3px 9px;border-radius:999px;font-size:12.5px;font-weight:900;white-space:nowrap;background:rgba(15,23,42,0.86);color:#fff;box-shadow:0 4px 12px rgba(0,0,0,0.25);will-change:transform,opacity;animation:boardFloatUp 0.85s cubic-bezier(0.22,1,0.36,1) forwards}.board-float.merge{background:#059669}.board-float.discover{background:linear-gradient(135deg,#2563eb,#7c3aed);font-size:13.5px}.board-float.combo{background:linear-gradient(135deg,#f97316,#ea580c)}.board-float.complete{background:linear-gradient(135deg,#d97706,#eab308);font-size:14px}.board-float.coin{background:#d97706}@keyframes boardFloatUp{0%{opacity:0;transform:translate(-50%,-10%) scale(0.75)}20%{opacity:1;transform:translate(-50%,-60%) scale(1.08)}75%{opacity:1;transform:translate(-50%,-135%) scale(1)}100%{opacity:0;transform:translate(-50%,-175%) scale(0.95)}}.board-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;background:var(--board-bg);padding:8px;border-radius:16px;border:1px solid var(--border);box-shadow:inset 0 2px 6px rgba(15,23,42,0.08);touch-action:none;user-select:none;-webkit-user-select:none;position:relative}.cell{aspect-ratio:1 / 1;background:var(--cell-bg);border-radius:var(--radius-sm);border:2px solid transparent;display:flex;align-items:center;justify-content:center;position:relative;cursor:pointer;transition:transform 0.12s,border-color 0.15s,box-shadow 0.15s;overflow:hidden}.cell.empty{background:rgba(148,163,184,0.16);border:1.5px dashed rgba(148,163,184,0.45)}.cell.filled{box-shadow:inset 0 -2px 0 rgba(15,23,42,0.1),inset 0 1px 0 rgba(255,255,255,0.65),0 2px 6px rgba(15,23,42,0.08)}body.dark .cell.filled{box-shadow:inset 0 0 0 100px rgba(15,23,42,0.1),inset 0 -2px 0 rgba(0,0,0,0.25),0 3px 8px rgba(0,0,0,0.3)}.cell.selected{border-color:#2563eb !important;box-shadow:0 0 0 3px rgba(37,99,235,0.28);transform:scale(0.96);z-index:2}.cell.merge-hint{border-color:#10b981 !important;animation:pulseHint 0.9s infinite ease-in-out}.cell.coach-pair{border-color:#10b981 !important;animation:pulseCoach 1.15s infinite ease-in-out}@keyframes pulseCoach{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}.cell.drop-target{border-color:#f59e0b !important;background:rgba(245,158,11,0.22)}.cell.drop-merge{border-color:#10b981 !important;background:rgba(16,185,129,0.28) !important;transform:scale(1.05);box-shadow:0 0 0 4px rgba(16,185,129,0.35);z-index:3}.cell.drag-origin{opacity:0.35}.cell.anim-pop{animation:mergePop 0.35s cubic-bezier(0.22,1.4,0.36,1)}.cell.anim-fresh-pop{animation:freshPop 0.48s cubic-bezier(0.22,1.5,0.36,1);box-shadow:0 0 0 3px rgba(16,185,129,0.45)}@keyframes freshPop{0%{transform:scale(0.5)}55%{transform:scale(1.16)}100%{transform:scale(1)}}@keyframes pulseHint{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.03);opacity:0.88}}@keyframes mergePop{0%{transform:scale(0.65)}60%{transform:scale(1.12)}100%{transform:scale(1)}}.tile-emoji{font-size:clamp(24px,7.5vw,34px);line-height:1;pointer-events:none}.tile-lv{position:absolute;top:3px;left:4px;font-size:9.5px;font-weight:900;font-variant-numeric:tabular-nums;padding:1px 4px;border-radius:6px;background:rgba(15,23,42,0.72);color:#fff;pointer-events:none;line-height:1.2}.tile-order-dot{position:absolute;top:3px;right:3px;font-size:11px;line-height:1;pointer-events:none}.tile-max-star{position:absolute;bottom:2px;right:3px;font-size:10px;font-weight:900;color:#b45309;background:#fef08a;border-radius:5px;padding:0 3px;pointer-events:none}.detail-bar{background:var(--card-sub);border:1.5px solid var(--border);border-radius:var(--radius-sm);padding:9px 11px;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:60px}.detail-info{display:flex;align-items:center;gap:9px;min-width:0;flex:1}.detail-emoji{font-size:26px;line-height:1;flex-shrink:0}.detail-name{font-size:13px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.detail-desc{font-size:11px;color:var(--text-muted);font-weight:600}.detail-actions{display:flex;gap:6px;flex-shrink:0}.mini-btn{min-height:44px;padding:0 13px;border-radius:10px;border:none;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap}.mini-btn.sell{background:var(--coin-bg);color:var(--coin);border:1px solid var(--coin)}.mini-btn.deliver{background:var(--primary);color:#fff}.mini-btn.complete{background:linear-gradient(135deg,#f59e0b,#ea580c);color:#fff}.spawn-btn{width:100%;min-height:56px;border:none;border-radius:var(--radius-md);background:linear-gradient(135deg,#10b981 0%,#0d9488 100%);color:#fff;font-size:15.5px;font-weight:900;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;box-shadow:inset 0 1px 0 rgba(255,255,255,0.28),0 8px 18px rgba(16,185,129,0.3);transition:transform 0.12s,opacity 0.15s,box-shadow 0.15s}@media (hover: hover) and (pointer: fine){.spawn-btn:hover:not(:disabled){transform:translateY(-1px);box-shadow:inset 0 1px 0 rgba(255,255,255,0.35),0 10px 22px rgba(16,185,129,0.36)}}.spawn-btn:active:not(:disabled){transform:scale(0.98)}.spawn-btn:disabled{opacity:0.55;cursor:not-allowed;box-shadow:none}.spawn-sub{font-size:11.5px;font-weight:700;opacity:0.92}.tomorrow-banner{width:100%;min-height:46px;padding:8px 12px;border-radius:12px;border:1.5px solid var(--border);background:var(--card-sub);color:var(--text);font-size:11.5px;font-weight:700;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;transition:transform 0.1s,border-color 0.15s,background 0.15s}.tomorrow-banner:active{transform:scale(0.98)}.tomorrow-banner.claimable{border-color:var(--accent);background:var(--coin-bg);color:var(--text)}.tomorrow-banner-main{font-size:12px;font-weight:800;line-height:1.3}.tomorrow-banner-sub{font-size:10.5px;font-weight:600;color:var(--text-muted);line-height:1.25}.tomorrow-banner.claimable .tomorrow-banner-sub{color:var(--coin);font-weight:700}.gift-wrap{background:linear-gradient(135deg,var(--primary-soft),var(--card-sub));border:1.5px solid var(--primary);border-radius:14px;padding:11px;display:flex;flex-direction:column;gap:9px;margin-bottom:4px}.gift-top{display:flex;align-items:center;justify-content:space-between;gap:8px}.gift-title{font-size:13px;font-weight:900}.gift-desc{font-size:11px;color:var(--text-muted);font-weight:600;margin-top:1px}.gift-strip{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.gift-day{background:var(--card);border:1.5px solid var(--border);border-radius:9px;padding:4px 2px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:9px;font-weight:800;color:var(--text-muted)}.gift-day.done{background:var(--primary-soft);border-color:var(--primary);color:var(--primary-hover)}.gift-day.today{background:var(--coin-bg);border-color:var(--accent);color:var(--coin)}.gift-day.tomorrow{background:var(--energy-bg);border-color:var(--energy);color:var(--energy);border-style:dashed}.gift-day-badge{font-size:8px;font-weight:900;padding:0 3px;border-radius:4px;background:var(--energy);color:#fff;line-height:1.3}.gift-day.today .gift-day-badge{background:var(--accent)}.gift-day-reward{font-size:8.5px;font-weight:800;color:var(--text);line-height:1.15}.gift-tomorrow-line{font-size:11px;font-weight:700;color:var(--text-muted);background:var(--card);border-radius:9px;padding:5px 8px;text-align:center;border:1px solid var(--border)}.tabs-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:14px;box-shadow:inset 0 1px 0 var(--card-highlight),var(--shadow-sm);display:flex;flex-direction:column;gap:var(--space-3);contain:layout style}.tab-nav{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:var(--card-sub);padding:4px;border-radius:var(--radius-sm);border:1px solid var(--border)}.tab-btn{min-height:44px;border:none;border-radius:var(--radius-xs);background:transparent;color:var(--text-muted);font-size:12px;font-weight:800;cursor:pointer;padding:0 4px;transition:background 0.15s,color 0.15s,box-shadow 0.15s}.tab-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--danger);margin-left:3px;vertical-align:middle}.tab-btn.active{background:var(--card);color:var(--primary);box-shadow:var(--shadow-sm)}.tab-panel{display:none;flex-direction:column;gap:8px}.tab-panel.active{display:flex}.order-summary-bar{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:7px 10px;border-radius:10px;background:var(--card-sub);border:1px solid var(--border);font-size:11px;font-weight:800;color:var(--text-muted)}.order-summary-pill{padding:2px 7px;border-radius:999px;background:var(--primary-soft);color:var(--primary);font-size:10.5px;font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap}.order-item,.upgrade-item{background:var(--card-sub);border:1px solid var(--border);border-radius:var(--radius-sm);padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:9px;transition:border-color 0.15s}.order-item.ready{border-color:var(--primary);background:var(--primary-soft)}.order-item.done{opacity:0.62}.order-meta-row{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-bottom:2px}.order-type-badge{font-size:9.5px;font-weight:900;padding:1px 6px;border-radius:999px;color:#fff;line-height:1.45;white-space:nowrap}.order-type-badge.type-quick{background:#10b981}.order-type-badge.type-single{background:#2563eb}.order-type-badge.type-combo{background:#8b5cf6}.order-type-badge.type-rush{background:#f97316}.order-type-badge.type-vip{background:#d97706}.order-customer{font-size:10px;font-weight:800;color:var(--text-muted)}.order-quote{font-size:10.5px;font-weight:600;color:var(--text-muted);margin-top:2px;line-height:1.3}.order-req-pills{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}.order-req-pill{font-size:10px;font-weight:800;padding:1px 6px;border-radius:6px;border:1px solid var(--border);background:var(--card);color:var(--text-muted)}.order-req-pill.met{border-color:var(--primary);background:var(--primary-soft);color:var(--primary)}.item-left{display:flex;align-items:center;gap:9px;min-width:0;flex:1}.item-emoji{font-size:26px;line-height:1;flex-shrink:0}.item-title{font-size:13px;font-weight:800}.item-sub{font-size:11px;color:var(--text-muted);font-weight:600;margin-top:1px}.action-pill-btn{min-height:44px;min-width:78px;padding:0 12px;border-radius:10px;border:none;background:var(--primary);color:#fff;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap;flex-shrink:0}.action-pill-btn.coin-btn{background:var(--coin)}.action-pill-btn:disabled{background:var(--border);color:var(--text-muted);cursor:not-allowed}.dex-summary-bar{display:flex;flex-direction:column;gap:5px;background:var(--card-sub);border:1px solid var(--border);border-radius:11px;padding:8px 10px}.dex-summary-top{display:flex;align-items:center;justify-content:space-between;font-size:11px;font-weight:800;color:var(--text)}.dex-progress-track{height:6px;background:var(--border);border-radius:999px;overflow:hidden}.dex-progress-fill{height:100%;background:var(--primary);border-radius:999px;transition:width 0.25s}.dex-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}.dex-item{background:var(--card-sub);border:1.5px solid var(--border);border-radius:12px;padding:8px 9px;display:flex;align-items:flex-start;gap:8px;width:100%;text-align:left;cursor:pointer;color:var(--text);font-family:inherit;transition:border-color 0.15s,transform 0.1s}.dex-item:hover{border-color:var(--primary)}.dex-item.locked{opacity:0.58}.dex-emoji{font-size:24px;line-height:1;flex-shrink:0;margin-top:2px}.dex-title{font-size:11.5px;font-weight:800;line-height:1.25}.dex-meta{display:flex;align-items:center;flex-wrap:wrap;gap:3px;margin:2px 0}.dex-cat{font-size:9px;font-weight:800;padding:1px 5px;border-radius:5px;background:var(--primary-soft);color:var(--primary)}.dex-count{font-size:9px;font-weight:800;color:var(--text-muted)}.dex-desc{font-size:10px;color:var(--text-muted);font-weight:600;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.dex-more{font-size:9.5px;font-weight:800;color:var(--primary);margin-top:3px}.dex-modal-hero{width:78px;height:78px;margin:0 auto;border-radius:20px;border:2.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:42px;background:var(--card-sub)}.dex-meta-row{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px}.dex-meta-pill{font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:999px;background:var(--primary-soft);color:var(--primary)}.dex-note-box{background:var(--card-sub);border:1px solid var(--border);border-radius:11px;padding:9px 11px;text-align:left;font-size:12px;font-weight:600;line-height:1.45;color:var(--text)}.dex-note-label{display:block;font-size:10.5px;font-weight:900;color:var(--primary);margin-bottom:2px}.dex-stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.dex-stat-cell{background:var(--card-sub);border:1px solid var(--border);border-radius:9px;padding:6px 4px;text-align:center}.dex-stat-label{font-size:9.5px;font-weight:700;color:var(--text-muted)}.dex-stat-val{font-size:11.5px;font-weight:900;font-variant-numeric:tabular-nums;color:var(--text);margin-top:1px}.dex-nav-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px}.dex-nav-row button{min-height:42px;border-radius:10px;font-size:12px;font-weight:800;cursor:pointer}.card-canvas{width:100%;height:auto;border-radius:var(--radius-md);border:1px solid var(--border);display:block;box-shadow:var(--shadow-sm)}.card-btn-row{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-2)}.btn-secondary{min-height:46px;border-radius:var(--radius-sm);border:1.5px solid var(--border);background:var(--card-sub);color:var(--text);font-size:13px;font-weight:800;cursor:pointer}.stats-summary{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--space-2)}.mini-stat{background:var(--card-sub);border:1px solid var(--border);border-radius:var(--radius-sm);padding:9px 11px}.mini-stat-label{font-size:10.5px;color:var(--text-muted);font-weight:700}.mini-stat-val{font-size:13.5px;font-weight:800;font-variant-numeric:tabular-nums;margin-top:2px}.drag-ghost{position:fixed;left:0;top:0;width:68px;height:68px;border-radius:14px;display:none;align-items:center;justify-content:center;font-size:36px;pointer-events:none;z-index:2000;transform:translate3d(-999px,-999px,0) translate(-50%,-50%) scale(1.1);will-change:transform;box-shadow:0 12px 26px rgba(15,23,42,0.3);opacity:0.92;border:2px solid #2563eb}.ad-slot{background:var(--card);border:1.5px dashed var(--border);border-radius:var(--radius-md);padding:12px;text-align:center;color:var(--text-muted);font-size:11.5px;font-weight:600}.footer-note{text-align:center;font-size:11px;color:var(--text-muted)}.modal-backdrop{position:fixed;inset:0;background:rgba(15,23,42,0.64);display:none;align-items:center;justify-content:center;padding:16px;z-index:1000}.modal-backdrop.open{display:flex}@keyframes modalPopIn{0%{opacity:0;transform:translateY(10px) scale(0.95)}100%{opacity:1;transform:translateY(0) scale(1)}}.modal-backdrop.open .modal{animation:modalPopIn 0.22s cubic-bezier(0.22,1.28,0.36,1)}.modal{width:100%;max-width:360px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:20px 18px 16px;box-shadow:inset 0 1px 0 var(--card-highlight),0 22px 48px rgba(0,0,0,0.35);text-align:center;display:flex;flex-direction:column;gap:12px}.modal h2{margin:0;font-size:18px;font-weight:900}.modal p{margin:0;font-size:13px;color:var(--text-muted);font-weight:600}.modal-btns{display:flex;gap:8px}.modal-btns button{flex:1;min-height:46px;border-radius:12px;border:none;font-size:14px;font-weight:800;cursor:pointer}.btn-danger{background:var(--danger);color:#fff}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(20px);background:rgba(15,23,42,0.96);border:1px solid rgba(255,255,255,0.12);color:#fff;padding:10px 16px;border-radius:999px;font-size:13px;font-weight:700;opacity:0;pointer-events:none;transition:opacity 0.2s,transform 0.2s;z-index:2500;max-width:90vw;text-align:center;box-shadow:0 10px 26px rgba(0,0,0,0.32)}.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}.settings-box{background:var(--card-sub);border:1px solid var(--border);border-radius:12px;padding:10px 12px;text-align:left;font-size:12px;font-weight:700;color:var(--text-muted);line-height:1.5}.settings-actions{display:flex;flex-direction:column;gap:8px}.backup-textarea{width:100%;min-height:68px;border-radius:10px;border:1.5px solid var(--border);background:var(--card-sub);color:var(--text);padding:8px 10px;font-size:11.5px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;resize:vertical}.modal-close-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}.btn-danger-outline{min-height:46px;border-radius:12px;border:1.5px solid var(--danger);background:var(--danger-bg);color:var(--danger);font-size:13.5px;font-weight:800;cursor:pointer}.save-status-line{display:block;margin-top:3px;font-size:10.5px;font-weight:700;color:var(--text-muted)}.save-status-line.warn{color:var(--danger)}.skip-link{position:fixed;top:8px;left:8px;z-index:3000;padding:10px 14px;border-radius:10px;background:var(--primary-hover);color:#fff;font-size:13px;font-weight:800;text-decoration:none;transform:translateY(-200%);transition:transform 0.15s ease}.skip-link:focus{transform:translateY(0)}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,[tabindex="0"]:focus-visible,[role="tab"]:focus-visible{outline:3px solid var(--primary);outline-offset:2px}.cell:focus-visible{outline:3px solid #2563eb;outline-offset:-3px;z-index:4}@media (max-width: 380px){.app{padding:calc(10px + env(safe-area-inset-top,0px)) 10px calc(24px + env(safe-area-inset-bottom,0px));gap:9px}.board-card{padding:10px}.yeoloo-wrap{width:64px;height:64px}.board-grid{gap:5px;padding:6px}.tile-emoji{font-size:clamp(22px,7.2vw,30px)}.brand h1{font-size:15.5px}.tab-btn{font-size:11.5px}.tutorial-chip{font-size:10.5px}.dex-grid{grid-template-columns:1fr}}.viral-quick-bar{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:2px}.viral-pill-btn{min-height:40px;padding:6px 10px;border-radius:12px;border:1.5px solid var(--border);background:var(--card-sub);color:var(--text);font-size:11.5px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:5px;text-align:center;transition:transform 0.12s,border-color 0.15s,background 0.15s}.viral-pill-btn:hover{border-color:var(--primary);background:var(--primary-soft)}.viral-pill-btn:active{transform:scale(0.98)}.viral-pill-btn.claimable{border-color:#d97706;background:#fef3c7;color:#92400e;animation:viralPulse 2.2s ease-in-out infinite}body.dark .viral-pill-btn.claimable{background:rgba(217,119,6,0.22);color:#fde68a}@keyframes viralPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.025);opacity:0.88}}.challenge-banner{background:linear-gradient(135deg,var(--primary-soft),var(--card));border:1.5px solid var(--primary);border-radius:var(--radius);padding:12px 14px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:8px}.challenge-banner.cleared{background:linear-gradient(135deg,#dcfce7,var(--card));border-color:#16a34a}body.dark .challenge-banner.cleared{background:linear-gradient(135deg,rgba(22,163,74,0.22),var(--card))}.challenge-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}.challenge-title{font-size:13px;font-weight:900;color:var(--text)}.challenge-sub{font-size:11.5px;font-weight:700;color:var(--text-muted);margin-top:2px}.challenge-actions{display:flex;align-items:center;gap:6px;flex-shrink:0}.challenge-mini-btn{min-height:30px;padding:0 10px;border-radius:999px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:11px;font-weight:800;cursor:pointer}.challenge-mini-btn.primary{border-color:var(--primary);background:var(--primary);color:#fff}.challenge-bar{height:8px;border-radius:999px;background:var(--border);overflow:hidden}.challenge-bar-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--primary),#f59e0b);border-radius:999px;transition:width 0.3s ease}.flash-alert-btn{width:100%;min-height:44px;padding:8px 12px;border-radius:12px;border:1.5px solid #d97706;background:#fef3c7;color:#78350f;font-size:12px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;box-shadow:var(--shadow-sm)}body.dark .flash-alert-btn{background:rgba(217,119,6,0.22);color:#fef3c7}.flash-alert-badge{flex-shrink:0;padding:3px 9px;border-radius:999px;background:#d97706;color:#fff;font-size:10.5px;font-weight:900}.fortune-card{background:var(--card-sub);border:1.5px solid var(--border);border-radius:var(--radius-sm);padding:11px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px}.fortune-card.pending{border-color:#d97706;background:#fef3c7}body.dark .fortune-card.pending{background:rgba(217,119,6,0.2)}.fortune-card-title{font-size:13px;font-weight:900;color:var(--text)}.fortune-card-desc{font-size:11.5px;font-weight:700;color:var(--text-muted);margin-top:2px}.social-section-card{background:var(--card-sub);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px;display:flex;flex-direction:column;gap:9px}.social-section-head{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;font-weight:900;color:var(--text)}.social-count-pill{display:inline-flex;align-items:center;padding:2px 9px;border-radius:999px;background:var(--primary-soft);color:var(--primary-hover);font-size:11px;font-weight:900;white-space:nowrap}body.dark .social-count-pill{color:#6ee7b7}.social-field-row{display:grid;grid-template-columns:1fr auto;gap:6px;align-items:center}.social-input{width:100%;min-height:38px;padding:6px 10px;border-radius:10px;border:1.5px solid var(--border);background:var(--card);color:var(--text);font-size:12px;font-weight:700}.social-btn-full{width:100%;min-height:44px;border-radius:12px;border:1.5px solid var(--primary);background:linear-gradient(135deg,var(--primary),#059669);color:#fff;font-size:13px;font-weight:900;cursor:pointer;box-shadow:var(--shadow-sm)}.social-btn-sub{width:100%;min-height:38px;border-radius:10px;border:1.5px solid var(--border);background:var(--card);color:var(--text);font-size:12px;font-weight:800;cursor:pointer}.league-next-hint{font-size:11.5px;font-weight:800;color:var(--primary-hover);background:var(--primary-soft);border-radius:10px;padding:7px 10px}body.dark .league-next-hint{color:#6ee7b7}.league-list{display:flex;flex-direction:column;gap:5px;max-height:280px;overflow-y:auto}.league-row{display:grid;grid-template-columns:32px 1fr auto;gap:8px;align-items:center;padding:7px 9px;border-radius:10px;border:1px solid var(--border);background:var(--card);font-size:12px}.league-row.is-me{border-color:var(--primary);background:var(--primary-soft);font-weight:900}.league-row.is-friend{border-color:#d97706;background:#fef3c7}body.dark .league-row.is-friend{background:rgba(217,119,6,0.22)}.league-rank-badge{display:inline-flex;align-items:center;justify-content:center;width:28px;height:24px;border-radius:7px;background:var(--card-sub);font-size:11px;font-weight:900;color:var(--text-muted)}.league-row.top3 .league-rank-badge{background:#fef3c7;color:#b45309}body.dark .league-row.top3 .league-rank-badge{background:rgba(217,119,6,0.28);color:#fde68a}.league-name{font-size:12px;font-weight:800;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.league-sub{font-size:10.5px;font-weight:700;color:var(--text-muted)}.league-score{font-size:12px;font-weight:900;color:var(--text);font-variant-numeric:tabular-nums;white-space:nowrap}.social-note{font-size:10.5px;font-weight:700;color:var(--text-muted);text-align:center}.history-list{display:flex;flex-direction:column;gap:6px}.history-row{display:grid;grid-template-columns:54px 1fr auto;gap:8px;align-items:center;font-size:11.5px}.history-date{font-weight:800;color:var(--text-muted);font-variant-numeric:tabular-nums}.history-bar-wrap{height:10px;border-radius:999px;background:var(--border);overflow:hidden}.history-bar-fill{height:100%;background:linear-gradient(90deg,var(--primary),#f59e0b);border-radius:999px;transition:width 0.25s ease}.history-val{font-size:11px;font-weight:800;color:var(--text);white-space:nowrap;font-variant-numeric:tabular-nums}.history-delta{display:inline-block;padding:2px 8px;border-radius:999px;background:var(--primary-soft);color:var(--primary-hover);font-size:11px;font-weight:900}body.dark .history-delta{color:#6ee7b7}.history-delta.flat{background:var(--card);color:var(--text-muted);border:1px solid var(--border)}.fortune-grade-pill{display:inline-block;margin:0 auto;padding:4px 12px;border-radius:999px;background:#fef3c7;color:#b45309;border:1.5px solid #d97706;font-size:11.5px;font-weight:900}body.dark .fortune-grade-pill{background:rgba(217,119,6,0.24);color:#fde68a}.fortune-buff-box{background:var(--primary-soft);border:1.5px solid var(--primary);border-radius:12px;padding:10px 12px;font-size:12.5px;font-weight:800;color:var(--primary-hover);text-align:center}body.dark .fortune-buff-box{color:#6ee7b7}.fortune-meta-row{font-size:11.5px;font-weight:800;color:var(--text-muted);text-align:center}.flash-choices{display:flex;flex-direction:column;gap:8px;width:100%}.flash-choice-btn{width:100%;padding:11px 12px;border-radius:12px;border:1.5px solid var(--border);background:var(--card-sub);color:var(--text);text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:2px}.flash-choice-btn:hover{border-color:var(--primary);background:var(--primary-soft)}.flash-choice-btn.risk{border-color:#d97706}.flash-choice-title{font-size:13px;font-weight:900}.flash-choice-sub{font-size:11.5px;font-weight:700;color:var(--text-muted)}.flash-result-box{background:var(--card-sub);border:1.5px solid var(--primary);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:6px;font-size:12.5px;font-weight:700;color:var(--text)}.flash-result-reward{font-size:13px;font-weight:900;color:var(--primary-hover)}body.dark .flash-result-reward{color:#6ee7b7}@media (max-width: 380px){.viral-quick-bar{gap:6px}.viral-pill-btn{font-size:10.5px;padding:5px 6px}.league-row{grid-template-columns:28px 1fr auto;gap:6px;padding:6px 7px}}body.page-hidden *,body.page-hidden *::before,body.page-hidden *::after{animation-play-state:paused !important}@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:0.01ms !important;animation-iteration-count:1 !important;transition-duration:0.01ms !important}}</style>
+<style>:root{--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--radius-lg:20px;--radius:18px;--radius-md:14px;--radius-sm:12px;--radius-xs:9px;--bg:#f6f8f3;--bg-grad:radial-gradient(circle at 50% -10%,rgba(16,185,129,0.14),transparent 55%),linear-gradient(180deg,#ecfdf5 0%,#f8fafc 50%,#fefce8 100%);--card:#ffffff;--card-sub:#f8fafc;--card-highlight:rgba(255,255,255,0.8);--surface-glass:rgba(255,255,255,0.92);--board-bg:#e2e8f0;--cell-bg:#f8fafc;--border:#dce3d6;--text:#1f2937;--text-muted:#64748b;--primary:#10b981;--primary-hover:#059669;--primary-soft:#d1fae5;--coin:#d97706;--coin-bg:#fef3c7;--energy:#0284c7;--energy-bg:#e0f2fe;--danger:#dc2626;--danger-bg:#fee2e2;--accent:#f97316;--shadow:0 10px 28px rgba(15,23,42,0.09),0 2px 6px rgba(15,23,42,0.04);--shadow-sm:0 3px 10px rgba(15,23,42,0.05),0 1px 2px rgba(15,23,42,0.03)}body.dark{--bg:#0f172a;--bg-grad:radial-gradient(circle at 50% -10%,rgba(16,185,129,0.14),transparent 55%),linear-gradient(180deg,#0b1614 0%,#0f172a 55%,#171522 100%);--card:#1e293b;--card-sub:#0f172a;--card-highlight:rgba(255,255,255,0.06);--surface-glass:rgba(30,41,59,0.92);--board-bg:#0f172a;--cell-bg:#263349;--border:#334155;--text:#f1f5f9;--text-muted:#94a3b8;--primary:#34d399;--primary-hover:#10b981;--primary-soft:rgba(16,185,129,0.18);--coin:#fbbf24;--coin-bg:rgba(245,158,11,0.18);--energy:#38bdf8;--energy-bg:rgba(14,165,233,0.18);--danger:#f87171;--danger-bg:rgba(239,68,68,0.18);--shadow:0 12px 30px rgba(0,0,0,0.42),0 2px 8px rgba(0,0,0,0.28);--shadow-sm:0 4px 12px rgba(0,0,0,0.28)}*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;padding:0;min-height:100%;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic",sans-serif;background:var(--bg-grad);color:var(--text);line-height:1.45;touch-action:manipulation}.app{max-width:480px;margin:0 auto;padding:calc(var(--space-3) + env(safe-area-inset-top,0px)) 14px calc(28px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:var(--space-3);min-height:100vh}button{user-select:none;-webkit-user-select:none;touch-action:manipulation}.header{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:14px;box-shadow:inset 0 1px 0 var(--card-highlight),var(--shadow-sm);display:flex;flex-direction:column;gap:10px}.header-top{display:flex;align-items:center;justify-content:space-between;gap:var(--space-2)}.brand{display:flex;align-items:center;gap:10px;min-width:0}.brand-icon{width:38px;height:38px;border-radius:var(--radius-sm);background:var(--primary-soft);border:1px solid var(--border);display:inline-flex;align-items:center;justify-content:center;font-size:20px;line-height:1;flex-shrink:0;box-shadow:inset 0 1px 0 var(--card-highlight)}.brand h1{margin:0;font-size:17px;font-weight:800;letter-spacing:-0.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.brand-sub{font-size:11px;color:var(--text-muted);font-weight:600}.header-actions{display:flex;gap:6px;flex-shrink:0}.icon-btn{min-width:44px;min-height:44px;padding:0 9px;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--card-sub);color:var(--text);font-size:16px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:transform 0.12s,background 0.15s,border-color 0.15s}@media (hover: hover) and (pointer: fine){.icon-btn:hover{border-color:var(--primary);background:var(--primary-soft)}}.icon-btn:active{transform:scale(0.95)}.resource-bar{display:grid;grid-template-columns:1.25fr 0.9fr 0.85fr;gap:var(--space-2)}.res-pill{background:var(--card-sub);border:1px solid var(--border);border-radius:var(--radius-sm);padding:8px 10px;display:flex;flex-direction:column;gap:2px;min-width:0;box-shadow:inset 0 1px 0 var(--card-highlight)}.res-label{font-size:10px;font-weight:700;color:var(--text-muted);white-space:nowrap}.res-val{font-size:14px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.res-val.energy{color:var(--energy)}.res-val.coin{color:var(--coin)}.res-val.dex{color:var(--primary)}.res-val.val-bump{animation:valBump 0.28s cubic-bezier(0.22,1.4,0.36,1)}@keyframes valBump{0%{transform:scale(1)}45%{transform:scale(1.16)}100%{transform:scale(1)}}.tutorial-card{background:linear-gradient(135deg,var(--primary-soft),var(--card));border:1.5px solid var(--primary);border-radius:var(--radius);padding:12px 14px;box-shadow:inset 0 1px 0 var(--card-highlight),var(--shadow-sm);display:flex;flex-direction:column;gap:var(--space-2)}.tutorial-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.tutorial-title{font-size:12.5px;font-weight:900;color:var(--primary-hover)}.tutorial-close{min-height:44px;min-width:48px;margin:-8px -6px -8px 0;padding:0 10px;border:none;background:transparent;color:var(--text-muted);font-size:12px;font-weight:800;cursor:pointer;border-radius:10px;flex-shrink:0}.tutorial-desc{font-size:12px;font-weight:600;color:var(--text);line-height:1.38}.tutorial-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.tutorial-chip{min-height:44px;padding:5px 6px;border-radius:var(--radius-xs);border:1px solid var(--border);background:var(--card);color:var(--text);font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.25;cursor:pointer;box-shadow:var(--shadow-sm);transition:transform 0.12s,border-color 0.15s,background 0.15s}@media (hover: hover) and (pointer: fine){.tutorial-chip:hover:not(.done){border-color:var(--primary);background:var(--primary-soft)}}.tutorial-chip.done{border-color:var(--primary);background:var(--primary-soft);color:var(--primary-hover)}.goal-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.goal-chip{min-height:46px;padding:6px 6px;border-radius:var(--radius-sm);border:1.5px solid var(--border);background:var(--card-sub);color:var(--text);font-size:11px;font-weight:800;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;text-align:center;transition:transform 0.1s,border-color 0.15s,background 0.15s}.goal-chip:active{transform:scale(0.96)}.goal-chip.ready{border-color:var(--primary);background:var(--primary-soft);color:var(--primary-hover);animation:pulseHint 1.2s infinite ease-in-out}.goal-chip.done{opacity:0.55;border-style:dashed}.goal-chip.bonus-all{grid-column:1 / -1;flex-direction:row;gap:6px;border-color:var(--accent);background:var(--coin-bg);color:var(--coin);font-size:12.5px}.goal-chip-top{display:flex;align-items:center;gap:3px;line-height:1.1}.goal-chip-sub{font-size:10px;font-weight:700;color:var(--text-muted);line-height:1.1}.goal-chip.ready .goal-chip-sub{color:var(--primary-hover);font-weight:900}.mascot-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:11px 14px;box-shadow:inset 0 1px 0 var(--card-highlight),var(--shadow-sm);display:flex;align-items:center;gap:var(--space-3);position:relative;overflow:hidden;--yl-aura:#fb923c;--yl-aura-opacity:0.14}.mascot-card::before{content:"";position:absolute;left:-18px;top:50%;width:140px;height:140px;transform:translateY(-50%);border-radius:50%;background:radial-gradient(circle,var(--yl-aura) 0%,transparent 68%);opacity:var(--yl-aura-opacity);pointer-events:none;transition:background 0.3s ease,opacity 0.3s ease;z-index:0}.mascot-card>*{position:relative;z-index:1}.mascot-card.mood-merge,.mascot-card.mood-fresh{--yl-aura:#10b981;--yl-aura-opacity:0.24}.mascot-card.mood-combo,.mascot-card.mood-complete{--yl-aura:#f59e0b;--yl-aura-opacity:0.28}.mascot-card.mood-full{--yl-aura:#ef4444;--yl-aura-opacity:0.2}.mascot-card.mood-low_energy{--yl-aura:#38bdf8;--yl-aura-opacity:0.2}.yeoloo-wrap{width:76px;height:76px;flex-shrink:0;display:flex;align-items:center;justify-content:center;position:relative}.yeoloo-wrap::after{content:"";position:absolute;left:50%;bottom:2px;width:68%;height:10px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(ellipse at center,rgba(15,23,42,0.14) 0%,transparent 72%);pointer-events:none;z-index:0}.yeoloo-wrap svg{width:100%;height:100%;overflow:visible;position:relative;z-index:1}.yeoloo-wrap.anim-hop{animation:hop 0.38s cubic-bezier(0.22,1.35,0.36,1)}.yeoloo-wrap.anim-celebrate{animation:yeolooCelebrate 0.62s cubic-bezier(0.22,1.35,0.36,1)}.yeoloo-wrap.anim-wobble{animation:yeolooWobble 0.46s ease-out}.yeoloo-wrap.anim-sleepy{animation:yeolooSleepy 0.85s ease-in-out}.yeoloo-svg .yl-breathe{transform-box:fill-box;transform-origin:center bottom;animation:ylBreathe 3.2s ease-in-out infinite}.yeoloo-svg .yl-blink{transform-box:fill-box;transform-origin:center;animation:ylBlink 4s ease-in-out infinite}.yeoloo-svg .yl-sprout{transform-box:fill-box;transform-origin:50% 100%;animation:ylSproutSway 2.8s ease-in-out infinite}.yeoloo-svg.mood-merge .yl-sprout,.yeoloo-svg.mood-combo .yl-sprout,.yeoloo-svg.mood-complete .yl-sprout,.yeoloo-svg.mood-fresh .yl-sprout{animation:ylSproutBounce 0.72s ease-in-out infinite alternate}.yeoloo-svg .yl-tail{transform-box:fill-box;transform-origin:18% 82%;animation:ylTailWag 2.6s ease-in-out infinite}.yeoloo-svg .yl-tail-fast{transform-box:fill-box;transform-origin:18% 82%;animation:ylTailWagFast 0.45s ease-in-out infinite alternate}.yeoloo-svg .yl-ear-l{transform-box:fill-box;transform-origin:80% 90%;animation:ylEarTwitchL 5.2s ease-in-out infinite}.yeoloo-svg .yl-ear-r{transform-box:fill-box;transform-origin:20% 90%;animation:ylEarTwitchR 6.1s ease-in-out infinite}.yeoloo-svg .yl-sparkle{transform-box:fill-box;transform-origin:center;animation:ylSparkle 1.25s ease-in-out infinite}.yeoloo-svg .yl-sparkle.delay{animation-delay:0.42s}.yeoloo-svg .yl-flower{transform-box:fill-box;transform-origin:center;animation:ylFlowerPop 1.1s ease-in-out infinite alternate}.yeoloo-svg .yl-sweat{transform-box:fill-box;transform-origin:center top;animation:ylSweat 1.15s ease-in-out infinite}.yeoloo-svg .yl-zzz{animation:ylZzz 2.4s ease-in-out infinite}.yeoloo-svg .yl-zzz.delay{animation-delay:0.85s}@keyframes ylBreathe{0%,100%{transform:translateY(0) scale(1,1)}50%{transform:translateY(-1.5px) scale(1.015,0.99)}}@keyframes ylBlink{0%,46%,52%,100%{transform:scaleY(1)}49%{transform:scaleY(0.1)}}@keyframes ylSproutSway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(5deg)}}@keyframes ylSproutBounce{0%{transform:rotate(-7deg) scale(1)}100%{transform:rotate(8deg) scale(1.08)}}@keyframes ylTailWag{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(6deg)}}@keyframes ylTailWagFast{0%{transform:rotate(-10deg)}100%{transform:rotate(12deg)}}@keyframes ylEarTwitchL{0%,88%,94%,100%{transform:rotate(0deg)}91%{transform:rotate(-7deg)}}@keyframes ylEarTwitchR{0%,90%,96%,100%{transform:rotate(0deg)}93%{transform:rotate(7deg)}}@keyframes ylSparkle{0%,100%{transform:scale(0.7) rotate(0deg);opacity:0.6}50%{transform:scale(1.2) rotate(14deg);opacity:1}}@keyframes ylFlowerPop{0%{transform:scale(0.9) rotate(-8deg)}100%{transform:scale(1.12) rotate(8deg)}}@keyframes ylSweat{0%,100%{transform:translateY(0);opacity:0.95}55%{transform:translateY(4px);opacity:1}}@keyframes ylZzz{0%{opacity:0;transform:translate(0,3px) scale(0.8)}35%{opacity:0.95}100%{opacity:0;transform:translate(4px,-9px) scale(1.12)}}@keyframes hop{0%{transform:translateY(0) scale(1)}45%{transform:translateY(-7px) scale(1.06)}100%{transform:translateY(0) scale(1)}}@keyframes yeolooCelebrate{0%{transform:translateY(0) scale(0.95) rotate(0deg)}28%{transform:translateY(-10px) scale(1.08) rotate(-5deg)}55%{transform:translateY(-3px) scale(1.02) rotate(5deg)}80%{transform:translateY(-6px) scale(1.05) rotate(-2deg)}100%{transform:translateY(0) scale(1) rotate(0deg)}}@keyframes yeolooWobble{0%,100%{transform:translateX(0) rotate(0deg)}20%{transform:translateX(-5px) rotate(-5deg)}45%{transform:translateX(5px) rotate(5deg)}72%{transform:translateX(-3px) rotate(-2deg)}}@keyframes yeolooSleepy{0%,100%{transform:rotate(0deg)}35%{transform:rotate(-5deg) translateY(2px)}70%{transform:rotate(4deg) translateY(1px)}}.speech-area{flex:1;min-width:0;background:var(--card-sub);border:1.5px solid var(--border);border-radius:var(--radius-md);padding:8px 12px;position:relative;display:flex;flex-direction:column;gap:2px;box-shadow:var(--shadow-sm);transition:border-color 0.2s,background 0.2s}.speech-area::before{content:"";position:absolute;left:-6px;top:50%;width:10px;height:10px;background:var(--card-sub);border-left:1.5px solid var(--border);border-bottom:1.5px solid var(--border);transform:translateY(-50%) rotate(45deg);transition:border-color 0.2s,background 0.2s}.mascot-card.mood-merge .speech-area,.mascot-card.mood-fresh .speech-area{border-color:var(--primary);background:var(--primary-soft)}.mascot-card.mood-merge .speech-area::before,.mascot-card.mood-fresh .speech-area::before{border-color:var(--primary);background:var(--primary-soft)}.mascot-card.mood-combo .speech-area,.mascot-card.mood-complete .speech-area{border-color:var(--accent);background:var(--coin-bg)}.mascot-card.mood-combo .speech-area::before,.mascot-card.mood-complete .speech-area::before{border-color:var(--accent);background:var(--coin-bg)}.mascot-card.mood-full .speech-area{border-color:var(--danger);background:var(--danger-bg)}.mascot-card.mood-full .speech-area::before{border-color:var(--danger);background:var(--danger-bg)}.mascot-card.mood-low_energy .speech-area{border-color:var(--energy);background:var(--energy-bg)}.mascot-card.mood-low_energy .speech-area::before{border-color:var(--energy);background:var(--energy-bg)}.mascot-name{font-size:11px;font-weight:800;color:var(--accent)}.speech-text{font-size:13px;font-weight:700;color:var(--text);line-height:1.38}.board-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:14px;box-shadow:inset 0 1px 0 var(--card-highlight),var(--shadow);display:flex;flex-direction:column;gap:11px;contain:layout style}.board-head{display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:800;color:var(--text-muted);padding:0 2px}.board-stage{position:relative;width:100%}.board-fx-layer{position:absolute;inset:0;pointer-events:none;overflow:visible;contain:layout style;z-index:20}.merge-ring{position:absolute;width:56px;height:56px;border-radius:16px;border:3px solid #10b981;box-shadow:inset 0 0 14px rgba(16,185,129,0.25);transform:translate(-50%,-50%) scale(0.5);opacity:0;will-change:transform,opacity;animation:mergeShock 0.48s cubic-bezier(0.16,0.88,0.34,1) forwards}.merge-ring.gold{border-color:#f59e0b;border-width:4px;box-shadow:inset 0 0 18px rgba(245,158,11,0.32),0 0 16px rgba(245,158,11,0.35)}.board-particle{position:absolute;width:8px;height:8px;border-radius:2px;transform:translate(-50%,-50%);opacity:0;will-change:transform,opacity;animation:boardParticleBurst 0.65s cubic-bezier(0.16,0.88,0.34,1) forwards}.board-particle.circle{border-radius:50%;width:7px;height:7px}@keyframes boardParticleBurst{0%{opacity:1;transform:translate(-50%,-50%) scale(0.7) rotate(0deg)}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.05) rotate(var(--rot))}}@keyframes mergeShock{0%{opacity:0.95;transform:translate(-50%,-50%) scale(0.55)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.65)}}.board-float{position:absolute;transform:translate(-50%,-50%);padding:3px 9px;border-radius:999px;font-size:12.5px;font-weight:900;white-space:nowrap;background:rgba(15,23,42,0.86);color:#fff;box-shadow:0 4px 12px rgba(0,0,0,0.25);will-change:transform,opacity;animation:boardFloatUp 0.85s cubic-bezier(0.22,1,0.36,1) forwards}.board-float.merge{background:#059669}.board-float.discover{background:linear-gradient(135deg,#2563eb,#7c3aed);font-size:13.5px}.board-float.combo{background:linear-gradient(135deg,#f97316,#ea580c)}.board-float.complete{background:linear-gradient(135deg,#d97706,#eab308);font-size:14px}.board-float.coin{background:#d97706}@keyframes boardFloatUp{0%{opacity:0;transform:translate(-50%,-10%) scale(0.75)}20%{opacity:1;transform:translate(-50%,-60%) scale(1.08)}75%{opacity:1;transform:translate(-50%,-135%) scale(1)}100%{opacity:0;transform:translate(-50%,-175%) scale(0.95)}}.board-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;background:var(--board-bg);padding:8px;border-radius:16px;border:1px solid var(--border);box-shadow:inset 0 2px 6px rgba(15,23,42,0.08);touch-action:none;user-select:none;-webkit-user-select:none;position:relative}.cell{aspect-ratio:1 / 1;background:var(--cell-bg);border-radius:var(--radius-sm);border:2px solid transparent;display:flex;align-items:center;justify-content:center;position:relative;cursor:pointer;transition:transform 0.12s,border-color 0.15s,box-shadow 0.15s;overflow:hidden}.cell.empty{background:rgba(148,163,184,0.16);border:1.5px dashed rgba(148,163,184,0.45)}.cell.filled{box-shadow:inset 0 -2px 0 rgba(15,23,42,0.1),inset 0 1px 0 rgba(255,255,255,0.65),0 2px 6px rgba(15,23,42,0.08)}body.dark .cell.filled{box-shadow:inset 0 0 0 100px rgba(15,23,42,0.1),inset 0 -2px 0 rgba(0,0,0,0.25),0 3px 8px rgba(0,0,0,0.3)}.cell.selected{border-color:#2563eb !important;box-shadow:0 0 0 3px rgba(37,99,235,0.28);transform:scale(0.96);z-index:2}.cell.merge-hint{border-color:#10b981 !important;animation:pulseHint 0.9s infinite ease-in-out}.cell.coach-pair{border-color:#10b981 !important;animation:pulseCoach 1.15s infinite ease-in-out}@keyframes pulseCoach{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}.cell.drop-target{border-color:#f59e0b !important;background:rgba(245,158,11,0.22)}.cell.drop-merge{border-color:#10b981 !important;background:rgba(16,185,129,0.28) !important;transform:scale(1.05);box-shadow:0 0 0 4px rgba(16,185,129,0.35);z-index:3}.cell.drag-origin{opacity:0.35}.cell.anim-pop{animation:mergePop 0.35s cubic-bezier(0.22,1.4,0.36,1)}.cell.anim-fresh-pop{animation:freshPop 0.48s cubic-bezier(0.22,1.5,0.36,1);box-shadow:0 0 0 3px rgba(16,185,129,0.45)}@keyframes freshPop{0%{transform:scale(0.5)}55%{transform:scale(1.16)}100%{transform:scale(1)}}@keyframes pulseHint{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.03);opacity:0.88}}@keyframes mergePop{0%{transform:scale(0.65)}60%{transform:scale(1.12)}100%{transform:scale(1)}}.tile-emoji{font-size:clamp(24px,7.5vw,34px);line-height:1;pointer-events:none}.tile-lv{position:absolute;top:3px;left:4px;font-size:9.5px;font-weight:900;font-variant-numeric:tabular-nums;padding:1px 4px;border-radius:6px;background:rgba(15,23,42,0.72);color:#fff;pointer-events:none;line-height:1.2}.tile-order-dot{position:absolute;top:3px;right:3px;font-size:11px;line-height:1;pointer-events:none}.tile-max-star{position:absolute;bottom:2px;right:3px;font-size:10px;font-weight:900;color:#b45309;background:#fef08a;border-radius:5px;padding:0 3px;pointer-events:none}.detail-bar{background:var(--card-sub);border:1.5px solid var(--border);border-radius:var(--radius-sm);padding:9px 11px;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:60px}.detail-info{display:flex;align-items:center;gap:9px;min-width:0;flex:1}.detail-emoji{font-size:26px;line-height:1;flex-shrink:0}.detail-name{font-size:13px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.detail-desc{font-size:11px;color:var(--text-muted);font-weight:600}.detail-actions{display:flex;gap:6px;flex-shrink:0}.mini-btn{min-height:44px;padding:0 13px;border-radius:10px;border:none;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap}.mini-btn.sell{background:var(--coin-bg);color:var(--coin);border:1px solid var(--coin)}.mini-btn.deliver{background:var(--primary);color:#fff}.mini-btn.complete{background:linear-gradient(135deg,#f59e0b,#ea580c);color:#fff}.spawn-btn{width:100%;min-height:56px;border:none;border-radius:var(--radius-md);background:linear-gradient(135deg,#10b981 0%,#0d9488 100%);color:#fff;font-size:15.5px;font-weight:900;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;box-shadow:inset 0 1px 0 rgba(255,255,255,0.28),0 8px 18px rgba(16,185,129,0.3);transition:transform 0.12s,opacity 0.15s,box-shadow 0.15s}@media (hover: hover) and (pointer: fine){.spawn-btn:hover:not(:disabled){transform:translateY(-1px);box-shadow:inset 0 1px 0 rgba(255,255,255,0.35),0 10px 22px rgba(16,185,129,0.36)}}.spawn-btn:active:not(:disabled){transform:scale(0.98)}.spawn-btn:disabled{opacity:0.55;cursor:not-allowed;box-shadow:none}.spawn-sub{font-size:11.5px;font-weight:700;opacity:0.92}.tomorrow-banner{width:100%;min-height:46px;padding:8px 12px;border-radius:12px;border:1.5px solid var(--border);background:var(--card-sub);color:var(--text);font-size:11.5px;font-weight:700;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;transition:transform 0.1s,border-color 0.15s,background 0.15s}.tomorrow-banner:active{transform:scale(0.98)}.tomorrow-banner.claimable{border-color:var(--accent);background:var(--coin-bg);color:var(--text)}.tomorrow-banner-main{font-size:12px;font-weight:800;line-height:1.3}.tomorrow-banner-sub{font-size:10.5px;font-weight:600;color:var(--text-muted);line-height:1.25}.tomorrow-banner.claimable .tomorrow-banner-sub{color:var(--coin);font-weight:700}.gift-wrap{background:linear-gradient(135deg,var(--primary-soft),var(--card-sub));border:1.5px solid var(--primary);border-radius:14px;padding:11px;display:flex;flex-direction:column;gap:9px;margin-bottom:4px}.gift-top{display:flex;align-items:center;justify-content:space-between;gap:8px}.gift-title{font-size:13px;font-weight:900}.gift-desc{font-size:11px;color:var(--text-muted);font-weight:600;margin-top:1px}.gift-strip{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.gift-day{background:var(--card);border:1.5px solid var(--border);border-radius:9px;padding:4px 2px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:9px;font-weight:800;color:var(--text-muted)}.gift-day.done{background:var(--primary-soft);border-color:var(--primary);color:var(--primary-hover)}.gift-day.today{background:var(--coin-bg);border-color:var(--accent);color:var(--coin)}.gift-day.tomorrow{background:var(--energy-bg);border-color:var(--energy);color:var(--energy);border-style:dashed}.gift-day-badge{font-size:8px;font-weight:900;padding:0 3px;border-radius:4px;background:var(--energy);color:#fff;line-height:1.3}.gift-day.today .gift-day-badge{background:var(--accent)}.gift-day-reward{font-size:8.5px;font-weight:800;color:var(--text);line-height:1.15}.gift-tomorrow-line{font-size:11px;font-weight:700;color:var(--text-muted);background:var(--card);border-radius:9px;padding:5px 8px;text-align:center;border:1px solid var(--border)}.tabs-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:14px;box-shadow:inset 0 1px 0 var(--card-highlight),var(--shadow-sm);display:flex;flex-direction:column;gap:var(--space-3);contain:layout style}.tab-nav{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:var(--card-sub);padding:4px;border-radius:var(--radius-sm);border:1px solid var(--border)}.tab-btn{min-height:44px;border:none;border-radius:var(--radius-xs);background:transparent;color:var(--text-muted);font-size:12px;font-weight:800;cursor:pointer;padding:0 4px;transition:background 0.15s,color 0.15s,box-shadow 0.15s}.tab-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--danger);margin-left:3px;vertical-align:middle}.tab-btn.active{background:var(--card);color:var(--primary);box-shadow:var(--shadow-sm)}.tab-panel{display:none;flex-direction:column;gap:8px}.tab-panel.active{display:flex}.order-summary-bar{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:7px 10px;border-radius:10px;background:var(--card-sub);border:1px solid var(--border);font-size:11px;font-weight:800;color:var(--text-muted)}.order-summary-pill{padding:2px 7px;border-radius:999px;background:var(--primary-soft);color:var(--primary);font-size:10.5px;font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap}.order-item,.upgrade-item{background:var(--card-sub);border:1px solid var(--border);border-radius:var(--radius-sm);padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:9px;transition:border-color 0.15s}.order-item.ready{border-color:var(--primary);background:var(--primary-soft)}.order-item.done{opacity:0.62}.order-meta-row{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-bottom:2px}.order-type-badge{font-size:9.5px;font-weight:900;padding:1px 6px;border-radius:999px;color:#fff;line-height:1.45;white-space:nowrap}.order-type-badge.type-quick{background:#10b981}.order-type-badge.type-single{background:#2563eb}.order-type-badge.type-combo{background:#8b5cf6}.order-type-badge.type-rush{background:#f97316}.order-type-badge.type-vip{background:#d97706}.order-customer{font-size:10px;font-weight:800;color:var(--text-muted)}.order-quote{font-size:10.5px;font-weight:600;color:var(--text-muted);margin-top:2px;line-height:1.3}.order-req-pills{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}.order-req-pill{font-size:10px;font-weight:800;padding:1px 6px;border-radius:6px;border:1px solid var(--border);background:var(--card);color:var(--text-muted)}.order-req-pill.met{border-color:var(--primary);background:var(--primary-soft);color:var(--primary)}.item-left{display:flex;align-items:center;gap:9px;min-width:0;flex:1}.item-emoji{font-size:26px;line-height:1;flex-shrink:0}.item-title{font-size:13px;font-weight:800}.item-sub{font-size:11px;color:var(--text-muted);font-weight:600;margin-top:1px}.action-pill-btn{min-height:44px;min-width:78px;padding:0 12px;border-radius:10px;border:none;background:var(--primary);color:#fff;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap;flex-shrink:0}.action-pill-btn.coin-btn{background:var(--coin)}.action-pill-btn:disabled{background:var(--border);color:var(--text-muted);cursor:not-allowed}.dex-summary-bar{display:flex;flex-direction:column;gap:5px;background:var(--card-sub);border:1px solid var(--border);border-radius:11px;padding:8px 10px}.dex-summary-top{display:flex;align-items:center;justify-content:space-between;font-size:11px;font-weight:800;color:var(--text)}.dex-progress-track{height:6px;background:var(--border);border-radius:999px;overflow:hidden}.dex-progress-fill{height:100%;background:var(--primary);border-radius:999px;transition:width 0.25s}.dex-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}.dex-item{background:var(--card-sub);border:1.5px solid var(--border);border-radius:12px;padding:8px 9px;display:flex;align-items:flex-start;gap:8px;width:100%;text-align:left;cursor:pointer;color:var(--text);font-family:inherit;transition:border-color 0.15s,transform 0.1s}.dex-item:hover{border-color:var(--primary)}.dex-item.locked{opacity:0.58}.dex-emoji{font-size:24px;line-height:1;flex-shrink:0;margin-top:2px}.dex-title{font-size:11.5px;font-weight:800;line-height:1.25}.dex-meta{display:flex;align-items:center;flex-wrap:wrap;gap:3px;margin:2px 0}.dex-cat{font-size:9px;font-weight:800;padding:1px 5px;border-radius:5px;background:var(--primary-soft);color:var(--primary)}.dex-count{font-size:9px;font-weight:800;color:var(--text-muted)}.dex-desc{font-size:10px;color:var(--text-muted);font-weight:600;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.dex-more{font-size:9.5px;font-weight:800;color:var(--primary);margin-top:3px}.dex-modal-hero{width:78px;height:78px;margin:0 auto;border-radius:20px;border:2.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:42px;background:var(--card-sub)}.dex-meta-row{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px}.dex-meta-pill{font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:999px;background:var(--primary-soft);color:var(--primary)}.dex-note-box{background:var(--card-sub);border:1px solid var(--border);border-radius:11px;padding:9px 11px;text-align:left;font-size:12px;font-weight:600;line-height:1.45;color:var(--text)}.dex-note-label{display:block;font-size:10.5px;font-weight:900;color:var(--primary);margin-bottom:2px}.dex-stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.dex-stat-cell{background:var(--card-sub);border:1px solid var(--border);border-radius:9px;padding:6px 4px;text-align:center}.dex-stat-label{font-size:9.5px;font-weight:700;color:var(--text-muted)}.dex-stat-val{font-size:11.5px;font-weight:900;font-variant-numeric:tabular-nums;color:var(--text);margin-top:1px}.dex-nav-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px}.dex-nav-row button{min-height:42px;border-radius:10px;font-size:12px;font-weight:800;cursor:pointer}.card-canvas{width:100%;height:auto;border-radius:var(--radius-md);border:1px solid var(--border);display:block;box-shadow:var(--shadow-sm)}.card-btn-row{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-2)}.btn-secondary{min-height:46px;border-radius:var(--radius-sm);border:1.5px solid var(--border);background:var(--card-sub);color:var(--text);font-size:13px;font-weight:800;cursor:pointer}.stats-summary{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--space-2)}.mini-stat{background:var(--card-sub);border:1px solid var(--border);border-radius:var(--radius-sm);padding:9px 11px}.mini-stat-label{font-size:10.5px;color:var(--text-muted);font-weight:700}.mini-stat-val{font-size:13.5px;font-weight:800;font-variant-numeric:tabular-nums;margin-top:2px}.drag-ghost{position:fixed;left:0;top:0;width:68px;height:68px;border-radius:14px;display:none;align-items:center;justify-content:center;font-size:36px;pointer-events:none;z-index:2000;transform:translate3d(-999px,-999px,0) translate(-50%,-50%) scale(1.1);will-change:transform;box-shadow:0 12px 26px rgba(15,23,42,0.3);opacity:0.92;border:2px solid #2563eb}.ad-slot{background:var(--card);border:1.5px dashed var(--border);border-radius:var(--radius-md);padding:12px;text-align:center;color:var(--text-muted);font-size:11.5px;font-weight:600}.footer-note{text-align:center;font-size:11px;color:var(--text-muted)}.modal-backdrop{position:fixed;inset:0;background:rgba(15,23,42,0.64);display:none;align-items:center;justify-content:center;padding:16px;z-index:1000}.modal-backdrop.open{display:flex}@keyframes modalPopIn{0%{opacity:0;transform:translateY(10px) scale(0.95)}100%{opacity:1;transform:translateY(0) scale(1)}}.modal-backdrop.open .modal{animation:modalPopIn 0.22s cubic-bezier(0.22,1.28,0.36,1)}.modal{width:100%;max-width:360px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:20px 18px 16px;box-shadow:inset 0 1px 0 var(--card-highlight),0 22px 48px rgba(0,0,0,0.35);text-align:center;display:flex;flex-direction:column;gap:12px}.modal h2{margin:0;font-size:18px;font-weight:900}.modal p{margin:0;font-size:13px;color:var(--text-muted);font-weight:600}.modal-btns{display:flex;gap:8px}.modal-btns button{flex:1;min-height:46px;border-radius:12px;border:none;font-size:14px;font-weight:800;cursor:pointer}.btn-danger{background:var(--danger);color:#fff}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(20px);background:rgba(15,23,42,0.96);border:1px solid rgba(255,255,255,0.12);color:#fff;padding:10px 16px;border-radius:999px;font-size:13px;font-weight:700;opacity:0;pointer-events:none;transition:opacity 0.2s,transform 0.2s;z-index:2500;max-width:90vw;text-align:center;box-shadow:0 10px 26px rgba(0,0,0,0.32)}.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}.settings-box{background:var(--card-sub);border:1px solid var(--border);border-radius:12px;padding:10px 12px;text-align:left;font-size:12px;font-weight:700;color:var(--text-muted);line-height:1.5}.settings-actions{display:flex;flex-direction:column;gap:8px}.backup-textarea{width:100%;min-height:68px;border-radius:10px;border:1.5px solid var(--border);background:var(--card-sub);color:var(--text);padding:8px 10px;font-size:11.5px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;resize:vertical}.modal-close-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}.btn-danger-outline{min-height:46px;border-radius:12px;border:1.5px solid var(--danger);background:var(--danger-bg);color:var(--danger);font-size:13.5px;font-weight:800;cursor:pointer}.save-status-line{display:block;margin-top:3px;font-size:10.5px;font-weight:700;color:var(--text-muted)}.save-status-line.warn{color:var(--danger)}.skip-link{position:fixed;top:8px;left:8px;z-index:3000;padding:10px 14px;border-radius:10px;background:var(--primary-hover);color:#fff;font-size:13px;font-weight:800;text-decoration:none;transform:translateY(-200%);transition:transform 0.15s ease}.skip-link:focus{transform:translateY(0)}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,[tabindex="0"]:focus-visible,[role="tab"]:focus-visible{outline:3px solid var(--primary);outline-offset:2px}.cell:focus-visible{outline:3px solid #2563eb;outline-offset:-3px;z-index:4}@media (max-width: 380px){.app{padding:calc(10px + env(safe-area-inset-top,0px)) 10px calc(24px + env(safe-area-inset-bottom,0px));gap:9px}.board-card{padding:10px}.yeoloo-wrap{width:64px;height:64px}.board-grid{gap:5px;padding:6px}.tile-emoji{font-size:clamp(22px,7.2vw,30px)}.brand h1{font-size:15.5px}.tab-btn{font-size:11.5px}.tutorial-chip{font-size:10.5px}.dex-grid{grid-template-columns:1fr}}.viral-quick-bar{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:2px}.viral-pill-btn{min-height:40px;padding:6px 10px;border-radius:12px;border:1.5px solid var(--border);background:var(--card-sub);color:var(--text);font-size:11.5px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:5px;text-align:center;transition:transform 0.12s,border-color 0.15s,background 0.15s}.viral-pill-btn:hover{border-color:var(--primary);background:var(--primary-soft)}.viral-pill-btn:active{transform:scale(0.98)}.viral-pill-btn.claimable{border-color:#d97706;background:#fef3c7;color:#92400e;animation:viralPulse 2.2s ease-in-out infinite}body.dark .viral-pill-btn.claimable{background:rgba(217,119,6,0.22);color:#fde68a}@keyframes viralPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.025);opacity:0.88}}.challenge-banner{background:linear-gradient(135deg,var(--primary-soft),var(--card));border:1.5px solid var(--primary);border-radius:var(--radius);padding:12px 14px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:8px}.challenge-banner.cleared{background:linear-gradient(135deg,#dcfce7,var(--card));border-color:#16a34a}body.dark .challenge-banner.cleared{background:linear-gradient(135deg,rgba(22,163,74,0.22),var(--card))}.challenge-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}.challenge-title{font-size:13px;font-weight:900;color:var(--text)}.challenge-sub{font-size:11.5px;font-weight:700;color:var(--text-muted);margin-top:2px}.challenge-actions{display:flex;align-items:center;gap:6px;flex-shrink:0}.challenge-mini-btn{min-height:30px;padding:0 10px;border-radius:999px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:11px;font-weight:800;cursor:pointer}.challenge-mini-btn.primary{border-color:var(--primary);background:var(--primary);color:#fff}.challenge-bar{height:8px;border-radius:999px;background:var(--border);overflow:hidden}.challenge-bar-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--primary),#f59e0b);border-radius:999px;transition:width 0.3s ease}.flash-alert-btn{width:100%;min-height:44px;padding:8px 12px;border-radius:12px;border:1.5px solid #d97706;background:#fef3c7;color:#78350f;font-size:12px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;box-shadow:var(--shadow-sm)}body.dark .flash-alert-btn{background:rgba(217,119,6,0.22);color:#fef3c7}.flash-alert-badge{flex-shrink:0;padding:3px 9px;border-radius:999px;background:#d97706;color:#fff;font-size:10.5px;font-weight:900}.fortune-card{background:var(--card-sub);border:1.5px solid var(--border);border-radius:var(--radius-sm);padding:11px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px}.fortune-card.pending{border-color:#d97706;background:#fef3c7}body.dark .fortune-card.pending{background:rgba(217,119,6,0.2)}.fortune-card-title{font-size:13px;font-weight:900;color:var(--text)}.fortune-card-desc{font-size:11.5px;font-weight:700;color:var(--text-muted);margin-top:2px}.social-section-card{background:var(--card-sub);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px;display:flex;flex-direction:column;gap:9px}.social-section-head{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;font-weight:900;color:var(--text)}.social-count-pill{display:inline-flex;align-items:center;padding:2px 9px;border-radius:999px;background:var(--primary-soft);color:var(--primary-hover);font-size:11px;font-weight:900;white-space:nowrap}body.dark .social-count-pill{color:#6ee7b7}.social-field-row{display:grid;grid-template-columns:1fr auto;gap:6px;align-items:center}.social-input{width:100%;min-height:38px;padding:6px 10px;border-radius:10px;border:1.5px solid var(--border);background:var(--card);color:var(--text);font-size:12px;font-weight:700}.social-btn-full{width:100%;min-height:44px;border-radius:12px;border:1.5px solid var(--primary);background:linear-gradient(135deg,var(--primary),#059669);color:#fff;font-size:13px;font-weight:900;cursor:pointer;box-shadow:var(--shadow-sm)}.social-btn-sub{width:100%;min-height:38px;border-radius:10px;border:1.5px solid var(--border);background:var(--card);color:var(--text);font-size:12px;font-weight:800;cursor:pointer}.league-next-hint{font-size:11.5px;font-weight:800;color:var(--primary-hover);background:var(--primary-soft);border-radius:10px;padding:7px 10px}body.dark .league-next-hint{color:#6ee7b7}.league-list{display:flex;flex-direction:column;gap:5px;max-height:280px;overflow-y:auto}.league-row{display:grid;grid-template-columns:32px 1fr auto;gap:8px;align-items:center;padding:7px 9px;border-radius:10px;border:1px solid var(--border);background:var(--card);font-size:12px}.league-row.is-me{border-color:var(--primary);background:var(--primary-soft);font-weight:900}.league-row.is-friend{border-color:#d97706;background:#fef3c7}body.dark .league-row.is-friend{background:rgba(217,119,6,0.22)}.league-rank-badge{display:inline-flex;align-items:center;justify-content:center;width:28px;height:24px;border-radius:7px;background:var(--card-sub);font-size:11px;font-weight:900;color:var(--text-muted)}.league-row.top3 .league-rank-badge{background:#fef3c7;color:#b45309}body.dark .league-row.top3 .league-rank-badge{background:rgba(217,119,6,0.28);color:#fde68a}.league-name{font-size:12px;font-weight:800;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.league-sub{font-size:10.5px;font-weight:700;color:var(--text-muted)}.league-score{font-size:12px;font-weight:900;color:var(--text);font-variant-numeric:tabular-nums;white-space:nowrap}.social-note{font-size:10.5px;font-weight:700;color:var(--text-muted);text-align:center}.history-list{display:flex;flex-direction:column;gap:6px}.history-row{display:grid;grid-template-columns:54px 1fr auto;gap:8px;align-items:center;font-size:11.5px}.history-date{font-weight:800;color:var(--text-muted);font-variant-numeric:tabular-nums}.history-bar-wrap{height:10px;border-radius:999px;background:var(--border);overflow:hidden}.history-bar-fill{height:100%;background:linear-gradient(90deg,var(--primary),#f59e0b);border-radius:999px;transition:width 0.25s ease}.history-val{font-size:11px;font-weight:800;color:var(--text);white-space:nowrap;font-variant-numeric:tabular-nums}.history-delta{display:inline-block;padding:2px 8px;border-radius:999px;background:var(--primary-soft);color:var(--primary-hover);font-size:11px;font-weight:900}body.dark .history-delta{color:#6ee7b7}.history-delta.flat{background:var(--card);color:var(--text-muted);border:1px solid var(--border)}.fortune-grade-pill{display:inline-block;margin:0 auto;padding:4px 12px;border-radius:999px;background:#fef3c7;color:#b45309;border:1.5px solid #d97706;font-size:11.5px;font-weight:900}body.dark .fortune-grade-pill{background:rgba(217,119,6,0.24);color:#fde68a}.fortune-buff-box{background:var(--primary-soft);border:1.5px solid var(--primary);border-radius:12px;padding:10px 12px;font-size:12.5px;font-weight:800;color:var(--primary-hover);text-align:center}body.dark .fortune-buff-box{color:#6ee7b7}.fortune-meta-row{font-size:11.5px;font-weight:800;color:var(--text-muted);text-align:center}.flash-choices{display:flex;flex-direction:column;gap:8px;width:100%}.flash-choice-btn{width:100%;padding:11px 12px;border-radius:12px;border:1.5px solid var(--border);background:var(--card-sub);color:var(--text);text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:2px}.flash-choice-btn:hover{border-color:var(--primary);background:var(--primary-soft)}.flash-choice-btn.risk{border-color:#d97706}.flash-choice-title{font-size:13px;font-weight:900}.flash-choice-sub{font-size:11.5px;font-weight:700;color:var(--text-muted)}.flash-result-box{background:var(--card-sub);border:1.5px solid var(--primary);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:6px;font-size:12.5px;font-weight:700;color:var(--text)}.flash-result-reward{font-size:13px;font-weight:900;color:var(--primary-hover)}body.dark .flash-result-reward{color:#6ee7b7}@media (max-width: 380px){.viral-quick-bar{gap:6px}.viral-pill-btn{font-size:10.5px;padding:5px 6px}.league-row{grid-template-columns:28px 1fr auto;gap:6px;padding:6px 7px}}.tutorial-head-left{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0}.tutorial-badge{font-size:10.5px;font-weight:900;padding:2px 8px;border-radius:999px;background:var(--primary);color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap}.tutorial-badge.done{background:var(--primary-hover)}.tutorial-progress-track{height:6px;border-radius:999px;background:var(--border);overflow:hidden}.tutorial-progress-fill{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,var(--primary),#f59e0b);transition:width 0.3s ease}.tutorial-now-box{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:var(--radius-sm);background:var(--card);border:1.5px solid var(--primary);box-shadow:var(--shadow-sm)}.tutorial-now-text{font-size:12px;font-weight:800;color:var(--text);line-height:1.35;min-width:0;flex:1}.tutorial-cta-btn{min-height:36px;padding:0 11px;border-radius:10px;border:none;background:var(--primary);color:#fff;font-size:11.5px;font-weight:900;cursor:pointer;white-space:nowrap;flex-shrink:0;transition:transform 0.12s,opacity 0.15s}.tutorial-cta-btn:active{transform:scale(0.96)}.tutorial-reward-hint{font-size:10.5px;font-weight:700;color:var(--text-muted);display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}.tutorial-chip.is-current{border:1.5px solid var(--primary);background:var(--primary-soft);color:var(--primary-hover);box-shadow:0 0 0 2px rgba(16,185,129,0.2);animation:coachChipPulse 1.6s ease-in-out infinite}body.dark .tutorial-chip.is-current{color:#6ee7b7}.tutorial-chip:not(.done):not(.is-current){opacity:0.72}body.onboarding-active .viral-pill-btn.claimable{animation:none}body.onboarding-active .tomorrow-banner.claimable{border-color:var(--border);background:var(--card-sub)}.coach-focus{position:relative !important;overflow:visible !important;z-index:4;box-shadow:0 0 0 3px var(--card),0 0 0 6px var(--primary),0 10px 24px rgba(16,185,129,0.34) !important;animation:coachRingPulse 1.5s ease-in-out infinite}.coach-focus[data-coach]::after{content:attr(data-coach);position:absolute;top:-12px;right:10px;padding:2px 9px;border-radius:999px;background:#f59e0b;color:#111827;font-size:10.5px;font-weight:900;line-height:1.35;white-space:nowrap;pointer-events:none;box-shadow:0 4px 10px rgba(15,23,42,0.28);border:1.5px solid #fff;animation:coachTagBounce 1.1s ease-in-out infinite;z-index:6}.coach-ping{animation:coachPing 0.55s ease-out !important}.cell.coach-pair{border-color:#10b981 !important;box-shadow:0 0 0 3px rgba(16,185,129,0.34);animation:pulseCoach 1.05s infinite ease-in-out}.cell.coach-merge-target{border-color:#059669 !important;box-shadow:0 0 0 4px rgba(16,185,129,0.45);z-index:3;animation:pulseCoach 0.85s infinite ease-in-out}.cell[data-coach]::after{content:attr(data-coach);position:absolute;bottom:2px;left:50%;transform:translateX(-50%);padding:1px 5px;border-radius:999px;background:#059669;color:#fff;font-size:9px;font-weight:900;line-height:1.25;white-space:nowrap;pointer-events:none;box-shadow:0 2px 6px rgba(15,23,42,0.3);z-index:3}.cell.selected[data-coach]::after{background:#2563eb}.cell.coach-merge-target[data-coach]::after{background:#f59e0b;color:#111827}@keyframes coachRingPulse{0%,100%{box-shadow:0 0 0 3px var(--card),0 0 0 6px var(--primary),0 8px 20px rgba(16,185,129,0.28)}50%{box-shadow:0 0 0 3px var(--card),0 0 0 8px var(--primary),0 12px 28px rgba(16,185,129,0.42)}}@keyframes coachTagBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}@keyframes coachChipPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.025)}}@keyframes coachPing{0%{transform:scale(1)}40%{transform:scale(1.04)}100%{transform:scale(1)}}@media (max-width: 380px){.tutorial-now-box{flex-direction:column;align-items:stretch}.tutorial-cta-btn{width:100%}.cell[data-coach]::after{font-size:8.5px;padding:1px 4px}}body.page-hidden *,body.page-hidden *::before,body.page-hidden *::after{animation-play-state:paused !important}@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:0.01ms !important;animation-iteration-count:1 !important;transition-duration:0.01ms !important}}
+/* === Redesign: Single-View Kitchen Shell, Tactile 3D Hero, Bottom Nav === */
+.app{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px));gap:10px}
+body.stage-0 .app{padding-bottom:calc(28px + env(safe-area-inset-bottom,0px))}
+.header{padding:11px 13px;gap:8px}
+.brand-icon{width:34px;height:34px;font-size:18px}
+.brand h1{font-size:16px}
+.brand-sub{font-size:10.5px}
+.icon-btn{min-width:40px;min-height:40px;font-size:15px}
+.res-pill{padding:6px 9px}
+.res-label{font-size:10px}
+.res-val{font-size:13.5px}
+
+/* Compact 1-line Coach Bar */
+.tutorial-card{padding:8px 11px;border-radius:14px;gap:0;border-width:1.5px;flex-direction:row;align-items:center;justify-content:space-between;background:linear-gradient(135deg,var(--primary-soft),var(--card));box-shadow:var(--shadow-sm)}
+.coach-inline-left{display:flex;align-items:center;gap:8px;min-width:0;flex:1}
+.tutorial-badge{font-size:10px;padding:2px 7px;flex-shrink:0}
+.tutorial-now-text{font-size:12px;font-weight:800;color:var(--text);line-height:1.3;white-space:normal}
+.coach-inline-right{display:flex;align-items:center;gap:4px;flex-shrink:0;margin-left:6px}
+.tutorial-cta-btn{min-height:30px;padding:0 9px;border-radius:999px;font-size:11px;font-weight:900;white-space:nowrap}
+.tutorial-close{min-width:30px;min-height:30px;margin:0;padding:0;font-size:13px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center}
+
+/* View Panels */
+.view-panel{display:none;flex-direction:column;gap:10px;width:100%}
+.view-panel.active{display:flex;animation:panelSlideIn 0.24s cubic-bezier(0.22,1,0.36,1)}
+@keyframes panelSlideIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.reveal-pop{animation:revealPop 0.34s cubic-bezier(0.22,1.35,0.36,1) both}
+@keyframes revealPop{from{opacity:0;transform:translateY(10px) scale(0.95)}to{opacity:1;transform:translateY(0) scale(1)}}
+
+/* Compact Clickable Mascot */
+.mascot-card{padding:8px 12px;gap:10px}
+.yeoloo-wrap{width:58px;height:58px;cursor:pointer;border-radius:50%;transition:transform 0.14s cubic-bezier(0.22,1.4,0.36,1);outline-offset:3px}
+.yeoloo-wrap:active{transform:scale(0.9)}
+.yeoloo-wrap.anim-poke{animation:ylPoke 0.36s cubic-bezier(0.22,1.5,0.36,1)}
+@keyframes ylPoke{0%{transform:scale(1,1)}30%{transform:scale(1.12,0.88) translateY(2px)}65%{transform:scale(0.95,1.08) translateY(-6px)}100%{transform:scale(1,1) translateY(0)}}
+.speech-area{padding:7px 10px}
+.mascot-name{font-size:10.5px}
+.speech-text{font-size:12.5px}
+
+/* Board & Interactive Cells */
+.board-card{padding:11px;gap:9px}
+.cell:active{transform:scale(0.92)}
+.goal-chip.ready{animation:readyWiggle 1.4s ease-in-out infinite}
+@keyframes readyWiggle{0%,100%{transform:scale(1) rotate(0deg)}15%{transform:scale(1.04) rotate(-1.5deg)}30%{transform:scale(1.04) rotate(1.5deg)}45%{transform:scale(1.02) rotate(0deg)}}
+
+/* Contextual Detail Bar (hidden unless tile selected) */
+.detail-bar{display:none;min-height:54px;padding:8px 10px;border-color:var(--primary);background:linear-gradient(135deg,var(--primary-soft),var(--card-sub))}
+.detail-bar.open{display:flex;animation:revealPop 0.24s cubic-bezier(0.22,1.3,0.36,1)}
+
+/* Tactile 3D Emerald Hero Button */
+.btn-hero{position:relative;width:100%;min-height:66px;border:none;border-radius:18px;background:linear-gradient(180deg,#34d399 0%,#10b981 52%,#059669 100%);color:#fff;font-size:17px;font-weight:900;letter-spacing:-0.02em;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;box-shadow:inset 0 2px 0 rgba(255,255,255,0.36),0 6px 0 #047857,0 12px 24px rgba(16,185,129,0.34);transform:translateY(0);transition:transform 0.1s cubic-bezier(0.22,1,0.36,1),box-shadow 0.1s,filter 0.15s;overflow:visible}
+.btn-hero-fx{position:absolute;inset:0;border-radius:18px;overflow:hidden;pointer-events:none;z-index:0}
+.btn-hero-sheen{position:absolute;top:-20%;left:-35%;width:32%;height:140%;background:linear-gradient(105deg,transparent 0%,rgba(255,255,255,0.36) 50%,transparent 100%);transform:skewX(-18deg);animation:heroSheen 3.2s ease-in-out infinite}
+@keyframes heroSheen{0%,55%{left:-40%;opacity:0}65%{opacity:1}95%,100%{left:125%;opacity:0}}
+.btn-hero>*:not(.btn-hero-fx){position:relative;z-index:1}
+@media (hover: hover) and (pointer: fine){.btn-hero:hover:not(:disabled){filter:brightness(1.05);transform:translateY(-2px);box-shadow:inset 0 2px 0 rgba(255,255,255,0.42),0 8px 0 #047857,0 16px 28px rgba(16,185,129,0.4)}}
+.btn-hero:active:not(:disabled){transform:translateY(4px) scale(0.985);box-shadow:inset 0 2px 0 rgba(255,255,255,0.22),0 2px 0 #047857,0 4px 10px rgba(16,185,129,0.25)}
+.btn-hero:disabled{opacity:0.6;cursor:not-allowed;transform:translateY(2px);box-shadow:inset 0 1px 0 rgba(255,255,255,0.18),0 3px 0 rgba(30,41,59,0.28)}
+.btn-hero:disabled .btn-hero-sheen{display:none}
+.btn-hero .spawn-sub{font-size:11.5px;font-weight:700;opacity:0.95}
+
+/* Click Ripple */
+.tap-ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,0.46);transform:translate(-50%,-50%) scale(0);animation:tapRipple 0.5s ease-out forwards;pointer-events:none;z-index:2}
+@keyframes tapRipple{to{transform:translate(-50%,-50%) scale(3.4);opacity:0}}
+
+/* View Card Surface (for non-play views) */
+.section-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:14px;box-shadow:inset 0 1px 0 var(--card-highlight),var(--shadow-sm);display:flex;flex-direction:column;gap:11px}
+
+/* Segmented Sub-nav (Shop/Dex view) */
+.sub-nav{display:grid;grid-template-columns:1fr 1fr;gap:5px;background:var(--card-sub);padding:4px;border-radius:12px;border:1px solid var(--border)}
+.sub-tab-btn{min-height:40px;border:none;border-radius:9px;background:transparent;color:var(--text-muted);font-size:12.5px;font-weight:800;cursor:pointer;position:relative;transition:background 0.15s,color 0.15s,box-shadow 0.15s,transform 0.1s}
+.sub-tab-btn:active{transform:scale(0.96)}
+.sub-tab-btn.active{background:var(--card);color:var(--primary);box-shadow:var(--shadow-sm)}
+.sub-panel{display:none;flex-direction:column;gap:10px}
+.sub-panel.active{display:flex;animation:panelSlideIn 0.2s ease}
+
+/* Sticky Bottom Navigation Bar */
+.bottom-nav{position:fixed;left:50%;bottom:calc(8px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:calc(100% - 20px);max-width:460px;background:var(--surface-glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1.5px solid var(--border);border-radius:20px;padding:6px;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;box-shadow:0 12px 32px rgba(15,23,42,0.2),inset 0 1px 0 var(--card-highlight);z-index:800;transition:transform 0.34s cubic-bezier(0.22,1.28,0.36,1),opacity 0.28s ease}
+.bottom-nav.nav-hidden{transform:translate(-50%,140%);opacity:0;pointer-events:none}
+.nav-btn{position:relative;min-height:54px;border:none;border-radius:14px;background:transparent;color:var(--text-muted);font-family:inherit;font-size:11px;font-weight:800;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;transition:background 0.16s,color 0.16s,transform 0.12s}
+.nav-btn:active{transform:scale(0.92)}
+.nav-icon{font-size:19px;line-height:1.1;transition:transform 0.24s cubic-bezier(0.22,1.5,0.36,1)}
+.nav-btn.active{background:var(--primary-soft);color:var(--primary-hover)}
+body.dark .nav-btn.active{color:var(--primary)}
+.nav-btn.active .nav-icon{transform:scale(1.16) translateY(-1px)}
+.nav-btn.nav-locked{opacity:0.46}
+.nav-btn.nav-locked .nav-icon{filter:grayscale(0.65)}
+.nav-lock-tag{position:absolute;top:5px;right:12px;font-size:9px;line-height:1}
+.nav-dot{position:absolute;top:6px;right:14px;width:8px;height:8px;border-radius:50%;background:var(--danger);border:1.5px solid var(--card)}
+.nav-btn.nav-locked .nav-dot{display:none !important}
+body.stage-0 .bottom-nav{transform:translate(-50%,140%);opacity:0;pointer-events:none}
+.bottom-footer-wrap{display:flex;flex-direction:column;gap:10px}
+body.on-play .bottom-footer-wrap{display:none}
+body.stage-0 .toast{bottom:20px}
+.toast{bottom:calc(82px + env(safe-area-inset-bottom,0px))}
+
+</style>
 </head>
 <body>
 <a href="#mainContent" class="skip-link">게임 본문으로 건너뛰기</a>
@@ -58,8 +154,8 @@ setTimeout(loadGtag, 1500);
 <div class="brand">
 <span class="brand-icon" aria-hidden="true">🧊</span>
 <div>
-<h1>냉장고 파먹기 머지</h1>
-<div class="brand-sub">실패 없음 · 자취 살림 10단계 요리 퍼즐</div>
+<h1>냉장고 파먹기</h1>
+<div class="brand-sub">같은 재료를 합쳐 10단계 요리 완성!</div>
 </div>
 </div>
 <div class="header-actions">
@@ -70,171 +166,176 @@ setTimeout(loadGtag, 1500);
 </div>
 <div class="resource-bar">
 <div class="res-pill">
-<span class="res-label">⚡ 에너지 (<span id="energyTimerText">가득 참</span>)</span>
+<span class="res-label">⚡ 요리 체력 (<span id="energyTimerText">가득 참</span>)</span>
 <span id="energyVal" class="res-val energy">30 / 30</span>
 </div>
 <div class="res-pill">
-<span class="res-label">🪙 살림 코인</span>
+<span class="res-label">🪙 코인</span>
 <span id="coinVal" class="res-val coin">50</span>
 </div>
 <div class="res-pill">
-<span class="res-label">📖 도감 완성</span>
+<span class="res-label">📖 만든 요리</span>
 <span id="dexVal" class="res-val dex">2 / 10</span>
 </div>
 </div>
 </header>
-<main id="mainContent" style="display:flex;flex-direction:column;gap:12px;">
-<section id="tutorialCard" class="tutorial-card" aria-label="초보자 가이드">
-<div class="tutorial-head">
-<span class="tutorial-title">🚀 빠른 시작 가이드 (첫 화면 목표)</span>
-<button id="tutorialCloseBtn" class="tutorial-close" type="button" aria-label="가이드 닫기">닫기 ✕</button>
+<main id="mainContent" style="display:flex;flex-direction:column;gap:10px;">
+
+<div id="viewPlay" class="view-panel active" role="tabpanel" aria-labelledby="navPlay" data-view="play">
+<section id="tutorialCard" class="tutorial-card" aria-label="빠른 시작 안내">
+<div class="coach-inline-left">
+<span id="tutorialProgressBadge" class="tutorial-badge">0/3</span>
+<div id="tutorialNowText" class="tutorial-now-text">반짝이는 🥬 2개를 차례로 눌러 합쳐보세요!</div>
 </div>
-<div class="tutorial-desc">같은 재료 2개를 드래그하거나 연속 탭해 합쳐요! 실패 없이 주문 요리를 완성해요.</div>
-<div class="tutorial-steps">
-<button id="tutStepMerge" class="tutorial-chip" type="button">① 🥬+🥬 합치기</button>
-<button id="tutStepSpawn" class="tutorial-chip" type="button">② 재료 꺼내기</button>
-<button id="tutStepOrder" class="tutorial-chip" type="button">③ 🎯 주문 납품</button>
+<div class="coach-inline-right">
+<button id="tutorialNowCta" class="tutorial-cta-btn" type="button">위치 보기</button>
+<button id="tutorialCloseBtn" class="tutorial-close" type="button" aria-label="안내 닫기">✕</button>
 </div>
 </section>
+
 <section id="challengeBanner" class="challenge-banner" style="display:none;" aria-live="polite">
 <div class="challenge-top">
 <div style="min-width:0;">
-<div id="challengeTitle" class="challenge-title">⚔️ 도전장 진행 중</div>
-<div id="challengeSub" class="challenge-sub">목표 살림 점수에 도전해 보세요!</div>
+<div id="challengeTitle" class="challenge-title">⚔️ 친구 대결 진행 중</div>
+<div id="challengeSub" class="challenge-sub">목표 요리 점수에 도전해 보세요!</div>
 </div>
 <div class="challenge-actions">
-<button id="challengeCounterBtn" class="challenge-mini-btn primary" type="button" style="display:none;">⚔️ 역도전장</button>
-<button id="challengeDismissBtn" class="challenge-mini-btn" type="button" aria-label="도전장 배너 닫기">✕</button>
+<button id="challengeCounterBtn" class="challenge-mini-btn primary" type="button" style="display:none;">⚔️ 다시 도전 보내기</button>
+<button id="challengeDismissBtn" class="challenge-mini-btn" type="button" aria-label="대결 배너 닫기">✕</button>
 </div>
 </div>
 <div class="challenge-bar" aria-hidden="true">
 <div id="challengeProgressFill" class="challenge-bar-fill"></div>
 </div>
 </section>
-<section class="mascot-card">
-<div id="yeolooWrap" class="yeoloo-wrap" role="img" aria-label="새싹 여우 여루 캐릭터"></div>
-<div class="speech-area">
-<div class="mascot-name">🦊 새싹 여우 여루</div>
-<div id="speechText" class="speech-text" aria-live="polite" aria-atomic="true">같은 재료 2개를 드래그하거나 탭해서 합쳐보세요!</div>
-</div>
-</section>
-<section class="board-card">
-<div class="viral-quick-bar">
-<button id="fortunePillBtn" class="viral-pill-btn claimable" type="button">🔮 오늘의 요리 운세</button>
-<button id="rankPillBtn" class="viral-pill-btn" type="button">🏆 리그 순위 · 도전장</button>
-</div>
+
 <button id="flashEventAlertBtn" class="flash-alert-btn" type="button" style="display:none;">
-<span id="flashEventAlertText">⚡ 냉장고 돌발 이벤트 도착!</span>
+<span id="flashEventAlertText">⚡ 깜짝 냉장고 이벤트 도착!</span>
 <span class="flash-alert-badge">열기</span>
 </button>
-<div id="goalStrip" class="goal-strip" aria-label="오늘의 주문 목표"></div>
+
+<section class="mascot-card">
+<div id="yeolooWrap" class="yeoloo-wrap" role="button" tabindex="0" aria-label="새싹 여우 여루 (눌러서 팁 듣기)"></div>
+<div class="speech-area">
+<div class="mascot-name">🦊 여루 <span style="font-size:10px;color:var(--text-muted);font-weight:700;">· 톡 눌러보세요</span></div>
+<div id="speechText" class="speech-text" aria-live="polite" aria-atomic="true">같은 재료 2개를 드래그하거나 차례로 눌러 합쳐보세요!</div>
+</div>
+</section>
+
+<section class="board-card">
+<div id="goalStrip" class="goal-strip" aria-label="오늘의 주문 목표" style="display:none;"></div>
 <div class="board-head">
 <span id="boardSizeLabel">🧊 냉장고 (4×5 · 20칸)</span>
 <span id="emptySlotLabel">빈 칸 14개</span>
 </div>
 <div class="board-stage">
-<div id="boardGrid" class="board-grid" role="grid" aria-rowcount="5" aria-colcount="4" aria-label="냉장고 머지 보드 (방향키 이동, Enter·Space 선택 및 합치기, Escape 선택 해제)"></div>
+<div id="boardGrid" class="board-grid" role="grid" aria-rowcount="5" aria-colcount="4" aria-label="냉장고 합치기 보드 (방향키 이동, Enter·Space 선택 및 합치기, Escape 선택 해제)"></div>
 <div id="boardFxLayer" class="board-fx-layer" aria-hidden="true"></div>
 </div>
-<div id="detailBar" class="detail-bar">
+<div id="detailBar" class="detail-bar" aria-live="polite">
 <div class="detail-info">
 <span id="detailEmoji" class="detail-emoji">👆</span>
 <div style="min-width:0;">
-<div id="detailName" class="detail-name">재료를 선택해 보세요</div>
-<div id="detailDesc" class="detail-desc">같은 재료끼리 드래그 또는 연속 탭으로 합체 · 드래그로 자리 바꾸기</div>
+<div id="detailName" class="detail-name">재료 정보</div>
+<div id="detailDesc" class="detail-desc">재료를 누르면 설명·전달·팔기 버튼이 나타나요</div>
 </div>
 </div>
 <div id="detailActions" class="detail-actions"></div>
 </div>
-<button id="spawnBtn" class="spawn-btn" type="button" aria-keyshortcuts="N">
-<span id="spawnBtnMain">🥬 냉장고에서 재료 꺼내기 (-1⚡)</span>
-<span id="spawnBtnSub" class="spawn-sub">5분당 에너지 1 충전 · 신선 재료(Lv.2) 확률 10%</span>
-</button>
-<button id="tomorrowBanner" class="tomorrow-banner claimable" type="button">
-<span id="tomorrowBannerMain" class="tomorrow-banner-main">🎁 오늘의 장보기 선물 받기</span>
-<span id="tomorrowBannerSub" class="tomorrow-banner-sub">매일 출석하고 보너스 코인·에너지·재료를 챙겨요!</span>
+<button id="spawnBtn" class="btn-hero" type="button" aria-keyshortcuts="N">
+<span class="btn-hero-fx" aria-hidden="true"><span class="btn-hero-sheen"></span></span>
+<span id="spawnBtnMain">🥬 재료 꺼내기 (-1⚡)</span>
+<span id="spawnBtnSub" class="spawn-sub">5분마다 +1 충전 · 가끔 2단계 바로 등장 (10%)</span>
 </button>
 </section>
-<section class="tabs-card">
-<div class="tab-nav" role="tablist" aria-label="게임 정보 탭">
-<button id="tabBtnOrders" class="tab-btn active" type="button" role="tab" aria-selected="true" aria-controls="tabOrders" tabindex="0" data-tab="orders">일일 주문<span id="orderDot" class="tab-dot" aria-hidden="true" style="display:none;"></span></button>
-<button id="tabBtnUpgrades" class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="tabUpgrades" tabindex="-1" data-tab="upgrades">업그레이드<span id="upgradeDot" class="tab-dot" aria-hidden="true" style="display:none;"></span></button>
-<button id="tabBtnDex" class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="tabDex" tabindex="-1" data-tab="dex">재료 도감</button>
-<button id="tabBtnCard" class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="tabCard" tabindex="-1" data-tab="card">랭킹·공유<span id="socialDot" class="tab-dot" aria-hidden="true" style="display:none;"></span></button>
 </div>
-<div id="tabOrders" class="tab-panel active" role="tabpanel" aria-labelledby="tabBtnOrders" tabindex="0">
+
+<div id="viewOrders" class="view-panel" role="tabpanel" aria-labelledby="navOrders" data-view="orders">
+<section class="section-card">
 <div id="dailyGiftBox" class="gift-wrap">
 <div class="gift-top">
 <div>
 <div id="giftTitle" class="gift-title">🎁 오늘의 장보기 선물</div>
-<div id="giftDesc" class="gift-desc">보상 로딩 중…</div>
+<div id="giftDesc" class="gift-desc">선물 불러오는 중…</div>
 </div>
 <button id="giftClaimBtn" class="action-pill-btn coin-btn" type="button">받기</button>
 </div>
 <div id="giftStrip" class="gift-strip" aria-label="7일 장보기 선물표"></div>
-<div id="giftTomorrowLine" class="gift-tomorrow-line">내일 선물 예고 로딩 중…</div>
+<div id="giftTomorrowLine" class="gift-tomorrow-line">내일 선물 예고 불러오는 중…</div>
 </div>
 <div id="orderFortuneCard" class="fortune-card pending">
 <div style="min-width:0;">
-<div id="orderFortuneTitle" class="fortune-card-title">🔮 오늘의 자취 요리 운세</div>
-<div id="orderFortuneDesc" class="fortune-card-desc">하루 1회 뽑고 보너스 코인·에너지와 오늘의 요리 버프를 받으세요!</div>
+<div id="orderFortuneTitle" class="fortune-card-title">🔮 오늘의 요리 운세</div>
+<div id="orderFortuneDesc" class="fortune-card-desc">하루 1번 뽑고 보너스 코인·체력과 행운 효과를 받으세요!</div>
 </div>
 <button id="orderFortuneBtn" class="action-pill-btn coin-btn" type="button">뽑기</button>
 </div>
 <div id="orderSummaryBar" class="order-summary-bar"></div>
-<div id="orderList"></div>
+<div id="orderList" style="display:flex;flex-direction:column;gap:8px;"></div>
 <button id="refreshOrdersBtn" class="btn-secondary" type="button" style="display:none;">
-🔄 보너스 주문 새로 받기
+🔄 새 주문 다시 받기
 </button>
+</section>
 </div>
-<div id="tabUpgrades" class="tab-panel" role="tabpanel" aria-labelledby="tabBtnUpgrades" tabindex="0">
-<div id="upgradeList"></div>
+
+<div id="viewShop" class="view-panel" role="tabpanel" aria-labelledby="navShop" data-view="shop">
+<section class="section-card">
+<div class="sub-nav" role="tablist" aria-label="가게와 도감 전환">
+<button id="subBtnUpgrades" class="sub-tab-btn active" type="button" role="tab" aria-selected="true" aria-controls="subUpgrades" data-sub="upgrades">🏪 주방 업그레이드<span id="upgradeSubDot" class="tab-dot" aria-hidden="true" style="display:none;"></span></button>
+<button id="subBtnDex" class="sub-tab-btn" type="button" role="tab" aria-selected="false" aria-controls="subDex" data-sub="dex">📖 요리 도감</button>
 </div>
-<div id="tabDex" class="tab-panel" role="tabpanel" aria-labelledby="tabBtnDex" tabindex="0">
+<div id="subUpgrades" class="sub-panel active" role="tabpanel" aria-labelledby="subBtnUpgrades">
+<div id="upgradeList" style="display:flex;flex-direction:column;gap:8px;"></div>
+</div>
+<div id="subDex" class="sub-panel" role="tabpanel" aria-labelledby="subBtnDex">
 <div id="dexSummaryBar" class="dex-summary-bar"></div>
 <div id="dexGrid" class="dex-grid"></div>
 </div>
-<div id="tabCard" class="tab-panel" role="tabpanel" aria-labelledby="tabBtnCard" tabindex="0">
-<canvas id="cardCanvas" class="card-canvas" width="720" height="420" role="img" aria-label="냉장고 파먹기 머지 요리 카드"></canvas>
+</section>
+</div>
+
+<div id="viewCard" class="view-panel" role="tabpanel" aria-labelledby="navCard" data-view="card">
+<section class="section-card">
+<canvas id="cardCanvas" class="card-canvas" width="720" height="420" role="img" aria-label="냉장고 파먹기 요리 카드"></canvas>
 <div class="card-btn-row">
-<button id="downloadCardBtn" class="btn-secondary" type="button">💾 PNG 저장</button>
-<button id="shareCardBtn" class="btn-secondary" type="button">📤 요리 공유/복사</button>
+<button id="downloadCardBtn" class="btn-secondary" type="button">💾 이미지 저장</button>
+<button id="shareCardBtn" class="btn-secondary" type="button">📤 요리 공유</button>
 </div>
 <div class="social-section-card" id="challengeCard">
 <div class="social-section-head">
-<span>⚔️ 친구에게 도전장 보내기</span>
+<span>⚔️ 친구에게 대결 보내기</span>
 <span id="challengeStatPill" class="social-count-pill">승리 0회</span>
 </div>
-<button id="sendChallengeBtn" class="social-btn-full" type="button">⚔️ 내 살림 점수로 도전장 링크/코드 보내기</button>
+<button id="sendChallengeBtn" class="social-btn-full" type="button">⚔️ 내 점수로 친구 대결 링크 보내기</button>
 <div class="social-field-row">
-<input id="nicknameInput" class="social-input" type="text" maxlength="10" placeholder="내 닉네임 (예: 자취왕)" aria-label="내 닉네임">
+<input id="nicknameInput" class="social-input" type="text" maxlength="10" placeholder="내 별명 (예: 자취왕)" aria-label="내 별명">
 <button id="saveNicknameBtn" class="challenge-mini-btn" type="button" style="min-height:38px;">저장</button>
 </div>
 <div class="social-field-row">
-<input id="challengeCodeInput" class="social-input" type="text" placeholder="친구 도전장 링크 또는 FRG-코드 붙여넣기" aria-label="친구 도전장 코드 입력">
+<input id="challengeCodeInput" class="social-input" type="text" placeholder="친구 대결 링크 또는 FRG-코드 붙여넣기" aria-label="친구 대결 코드 입력">
 <button id="acceptChallengeBtn" class="challenge-mini-btn primary" type="button" style="min-height:38px;">수락</button>
 </div>
-<button id="npcChallengeBtn" class="social-btn-sub" type="button">🤖 랜덤 자취 셰프와 즉시 도전하기</button>
+<button id="npcChallengeBtn" class="social-btn-sub" type="button">🤖 랜덤 셰프와 바로 겨루기</button>
 </div>
 <div class="social-section-card" id="leagueCard">
 <div class="social-section-head">
-<span>🏆 자취 셰프 리그 (오늘의 랭킹)</span>
+<span>🏆 오늘의 셰프 순위</span>
 <span id="leagueMySummary" class="social-count-pill">집계 중</span>
 </div>
-<div id="leagueNextHint" class="league-next-hint">머지와 주문으로 다음 셰프를 추월해 보세요!</div>
+<div id="leagueNextHint" class="league-next-hint">재료를 합치고 주문을 전달해서 앞 셰프를 따라잡아 보세요!</div>
 <div id="leagueList" class="league-list"></div>
-<div class="social-note">※ 로컬 기록 + 일일 시드 가상 리그 &amp; 도전장 친구 기록 비교 (서버 전송 없음)</div>
+<div class="social-note">※ 내 기기에만 저장되는 오늘의 모의 순위예요 (서버 전송 없음)</div>
 </div>
 <div class="social-section-card" id="historyCard">
 <div class="social-section-head">
-<span>📈 최근 7일 로컬 살림 기록 비교</span>
+<span>📈 최근 7일 요리 기록</span>
 <span id="historyDeltaBadge" class="history-delta flat">첫 기록</span>
 </div>
 <div id="historyList" class="history-list"></div>
 </div>
 <div class="stats-summary">
 <div class="mini-stat">
-<div class="mini-stat-label">총 머지 횟수</div>
+<div class="mini-stat-label">총 합친 횟수</div>
 <div id="statMergesVal" class="mini-stat-val">0회</div>
 </div>
 <div class="mini-stat">
@@ -242,30 +343,57 @@ setTimeout(loadGtag, 1500);
 <div id="statDishesVal" class="mini-stat-val">0회</div>
 </div>
 <div class="mini-stat">
-<div class="mini-stat-label">완료한 주문</div>
+<div class="mini-stat-label">전달한 주문</div>
 <div id="statOrdersVal" class="mini-stat-val">0건</div>
 </div>
 <div class="mini-stat">
 <div class="mini-stat-label">최고 발견 재료</div>
-<div id="statMaxTierVal" class="mini-stat-val">Lv.2</div>
-</div>
+<div id="statMaxTierVal" class="mini-stat-val">2단계</div>
 </div>
 </div>
 </section>
-</main>
+</div>
+
+<div class="bottom-footer-wrap">
 <aside class="ad-slot" aria-label="광고 영역">
-📢 광고 배너 영역 (AdSense 승인 후 노출 · 게임 플레이를 가리지 않는 하단 고정 위치)
+📢 광고 배너 영역 (게임 플레이를 가리지 않는 하단 위치)
 </aside>
 <footer class="footer-note">
-냉장고 파먹기 머지 · 브라우저 localStorage 자동 저장 · 서버 전송 없음
+냉장고 파먹기 · 이 기기에 자동 저장 · 서버 전송 없음
 <span id="saveStatusText" class="save-status-line">저장 준비 중…</span>
 </footer>
 </div>
+</main>
+</div>
+
+<nav id="bottomNav" class="bottom-nav nav-hidden" role="tablist" aria-label="주요 메뉴">
+<button id="navPlay" class="nav-btn active" type="button" role="tab" aria-selected="true" aria-controls="viewPlay" tabindex="0" data-view="play">
+<span class="nav-icon" aria-hidden="true">🍳</span>
+<span>주방</span>
+</button>
+<button id="navOrders" class="nav-btn" type="button" role="tab" aria-selected="false" aria-controls="viewOrders" tabindex="-1" data-view="orders">
+<span class="nav-icon" aria-hidden="true">📋</span>
+<span>주문</span>
+<span id="orderDot" class="nav-dot" aria-hidden="true" style="display:none;"></span>
+</button>
+<button id="navShop" class="nav-btn" type="button" role="tab" aria-selected="false" aria-controls="viewShop" tabindex="-1" data-view="shop">
+<span class="nav-icon" aria-hidden="true">🏪</span>
+<span>가게·도감</span>
+<span id="upgradeDot" class="nav-dot" aria-hidden="true" style="display:none;"></span>
+<span id="shopLockTag" class="nav-lock-tag" aria-hidden="true" style="display:none;">🔒</span>
+</button>
+<button id="navCard" class="nav-btn" type="button" role="tab" aria-selected="false" aria-controls="viewCard" tabindex="-1" data-view="card">
+<span class="nav-icon" aria-hidden="true">👑</span>
+<span>랭킹</span>
+<span id="socialDot" class="nav-dot" aria-hidden="true" style="display:none;"></span>
+<span id="cardLockTag" class="nav-lock-tag" aria-hidden="true" style="display:none;">🔒</span>
+</button>
+</nav>
 <div id="settingsModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
 <div class="modal">
 <h2 id="settingsModalTitle">⚙️ 설정 · 저장 관리</h2>
 <div id="settingsSaveInfo" class="settings-box">저장 상태 확인 중…</div>
-<div class="settings-box">⌨️ 단축키: 방향키 보드 이동 · Enter/Space 선택·합치기 · N 재료 꺼내기 · ←/→ 탭 이동 · Esc 선택 해제/창 닫기</div>
+<div class="settings-box">⌨️ 단축키: 방향키 보드 이동 · Enter/Space 선택·합치기 · N 재료 꺼내기 · ←/→ 메뉴 이동 · Esc 해제/닫기</div>
 <div class="settings-actions">
 <button id="hapticToggleBtn" class="btn-secondary" type="button" aria-pressed="true">📳 진동 피드백: ON</button>
 <button id="reopenTutorialBtn" class="btn-secondary" type="button">📖 빠른 시작 가이드 다시 보기</button>
@@ -307,7 +435,7 @@ setTimeout(loadGtag, 1500);
 <div id="dexDetailRecipe" class="dex-stat-val">-</div>
 </div>
 <div class="dex-stat-cell">
-<div class="dex-stat-label">정리 코인</div>
+<div class="dex-stat-label">판매 코인</div>
 <div id="dexDetailSell" class="dex-stat-val">2🪙</div>
 </div>
 <div class="dex-stat-cell">
@@ -825,7 +953,8 @@ streak: 0
 },
 tutorial: {
 dismissed: false,
-spawned: false
+spawned: false,
+rewardClaimed: false
 },
 stats: {
 totalMerges: 0,
@@ -1093,7 +1222,10 @@ streak: safeInt(rawDaily.streak, 0, 0, 1e5)
 },
 tutorial: {
 dismissed: Boolean(rawTut.dismissed),
-spawned: Boolean(rawTut.spawned)
+spawned: Boolean(rawTut.spawned),
+rewardClaimed: rawTut.rewardClaimed === undefined
+? (safeInt(rawStats.totalMerges, 0, 0, 1e9) >= 1 && Boolean(rawTut.spawned) && ordersCompleted >= 1)
+: Boolean(rawTut.rewardClaimed)
 },
 stats: {
 totalMerges: safeInt(rawStats.totalMerges, 0, 0, 1e9),
@@ -1166,7 +1298,9 @@ let focusedCellIdx = 0;
 let lastModalTrigger = null;
 let activeDexTier = 1;
 let yeolooMood = 'idle';
-let yeolooText = '같은 재료 2개를 드래그하거나 탭해서 합쳐보세요!';
+let yeolooText = '반짝이는 🥬 2개를 차례로 탭하거나 드래그해 합쳐보세요!';
+let tutorialReopened = false;
+let isInitialRender = true;
 let toastTimer = null;
 let lastPopIdx = null;
 let lastPopFresh = false;
@@ -1174,8 +1308,12 @@ let mergeCombo = 0;
 let lastMergeAt = 0;
 let activeFlashEventId = null;
 let activeFlashResolved = false;
-let activeTab = 'orders';
+let activeView = 'play';
+let activeShopSub = 'upgrades';
+let activeTab = 'play';
+let lastUnlockedStage = -1;
 const dirtyTabs = { orders: true, upgrades: true, dex: true, card: true };
+const YEOLOO_POKE_TIPS = ['같은 재료 2개를 겹치면 더 맛있는 요리가 돼요! ✨', '깜빡이는 주문 칩을 누르면 바로 전달할 수 있어요! 📦', '남는 재료는 탭해서 팔기 코인으로 바꿀 수 있어요! 🪙', '10단계 황금 한 상 차림까지 화이팅이에요! 🍱'];
 let boardCells = [];
 let lastGoalSig = '';
 let saveTimer = null;
@@ -1450,6 +1588,94 @@ el.classList.add('val-bump');
 el.classList.add('val-bump');
 }
 }
+function isTutorialAllDone() {
+return Boolean(state.stats.totalMerges >= 1 && state.tutorial.spawned && state.stats.ordersCompleted >= 1);
+}
+function getActiveTutorialStep() {
+if (isTutorialAllDone()) return 0;
+if (state.stats.totalMerges < 1) return 1;
+if (!state.tutorial.spawned) return 2;
+return 3;
+}
+function getFirstReadyOrderIndex() {
+for (let i = 0; i < state.daily.orders.length; i++) {
+const o = state.daily.orders[i];
+if (!o.done && Boolean(findCellsForOrder(o))) return i;
+}
+return -1;
+}
+function getLowestPendingOrderTargetTier() {
+let lowest = MAX_TIER;
+for (let i = 0; i < state.daily.orders.length; i++) {
+const o = state.daily.orders[i];
+if (o.done) continue;
+const statuses = getOrderMatchStatus(o);
+for (let r = 0; r < statuses.length; r++) {
+if (!statuses[r].met && statuses[r].tier < lowest) lowest = statuses[r].tier;
+}
+}
+return lowest === MAX_TIER ? 3 : lowest;
+}
+function findCoachPairForTier(preferredTier) {
+for (let i = 0; i < state.grid.length; i++) {
+const t = state.grid[i];
+if (t !== preferredTier || t >= MAX_TIER) continue;
+const col = i % state.cols;
+const row = Math.floor(i / state.cols);
+if (col + 1 < state.cols && state.grid[i + 1] === t) return [i, i + 1];
+if (row + 1 < state.rows && state.grid[i + state.cols] === t) return [i, i + state.cols];
+}
+let firstIdx = -1;
+for (let i = 0; i < state.grid.length; i++) {
+if (state.grid[i] === preferredTier && preferredTier < MAX_TIER) {
+if (firstIdx !== -1) return [firstIdx, i];
+firstIdx = i;
+}
+}
+return null;
+}
+function findCoachPairForStep() {
+const step = getActiveTutorialStep();
+if (step === 1) {
+return findCoachPairForTier(1) || findCoachPair();
+}
+if (step === 3) {
+const targetTier = getLowestPendingOrderTargetTier();
+for (let t = Math.min(MAX_TIER - 1, targetTier - 1); t >= 1; t--) {
+const pair = findCoachPairForTier(t);
+if (pair) return pair;
+}
+}
+return findCoachPair();
+}
+function highlightTargetEl(el) {
+if (!el) return;
+if (typeof el.scrollIntoView === 'function') {
+el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+if (typeof el.focus === 'function' && !el.disabled) {
+el.focus({ preventScroll: true });
+}
+el.classList.remove('coach-ping');
+if (typeof requestAnimationFrame === 'function') {
+requestAnimationFrame(function () {
+el.classList.add('coach-ping');
+setTimeout(function () {
+el.classList.remove('coach-ping');
+}, 550);
+});
+}
+}
+function focusCoachPairOnBoard(pair, toastMsg) {
+if (!pair) return false;
+selectedIdx = pair[0];
+focusedCellIdx = pair[0];
+renderAll();
+const cellEl = boardCells[pair[0]] || document.querySelector('#boardGrid .cell[data-idx="' + pair[0] + '"]');
+highlightTargetEl(cellEl);
+if (toastMsg) showToast(toastMsg);
+return true;
+}
 function findCoachPair() {
 for (let i = 0; i < state.grid.length; i++) {
 const t = state.grid[i];
@@ -1697,7 +1923,7 @@ return null;
 function getFortuneBuffText(fortune) {
 if (!fortune || !fortune.buff) return '오늘의 버프 없음';
 const parts = [];
-if (fortune.buff.freshPct > 0) parts.push('신선 확률 +' + fortune.buff.freshPct + '%p');
+if (fortune.buff.freshPct > 0) parts.push('2단계 등장 확률 +' + fortune.buff.freshPct + '%');
 if (fortune.buff.orderPct > 0) parts.push('주문 보상 +' + fortune.buff.orderPct + '%');
 if (fortune.buff.comboBonus > 0) parts.push('연속 머지 코인 +' + fortune.buff.comboBonus);
 return parts.join(' · ') || '손맛 기운 상승';
@@ -1991,7 +2217,7 @@ const token = encodeChallengeToken(payload);
 const code = 'FRG-' + token;
 const isWebUrl = typeof location !== 'undefined' && (location.protocol === 'http:' || location.protocol === 'https:');
 const url = isWebUrl ? (location.origin + location.pathname + '?ch=' + token) : '';
-const text = (isCounter ? '🏆 [냉장고 파먹기 머지] 역도전장 도착!\n' : '⚔️ [냉장고 파먹기 머지] 친구 도전장 도착!\n')
+const text = (isCounter ? '🏆 [냉장고 파먹기 머지] 다시 도전 보내기 도착!\n' : '⚔️ [냉장고 파먹기 머지] 친구 도전장 도착!\n')
 + payload.n + '님이 살림 점수 ' + formatNum(payload.sc) + '점 (최고 Lv.' + payload.mt + ' ' + ITEMS[payload.mt].name + ')으로 도전장을 보냈어요!\n'
 + '이 기록을 넘어보세요! (도전 코드: ' + code + ')\n'
 + (url ? url : '#냉장고파먹기 #친구도전장');
@@ -2113,7 +2339,7 @@ oFortDesc.textContent = getFortuneBuffText(fortune);
 oFortBtn.textContent = '보기';
 } else {
 oFortTitle.textContent = '🔮 오늘의 자취 요리 운세';
-oFortDesc.textContent = '하루 1회 뽑고 보너스 코인·에너지와 오늘의 요리 버프를 받으세요!';
+oFortDesc.textContent = '하루 1회 뽑고 보너스 코인·에너지와 오늘의 요리 행운 효과를 받으세요!';
 oFortBtn.textContent = '뽑기';
 }
 }
@@ -2125,33 +2351,23 @@ const flashPending = state.social.flashEvent && state.social.flashEvent.pendingI
 ? getFlashEventById(state.social.flashEvent.pendingId)
 : null;
 const snap = cachedSnap || getLeagueSnapshot();
-const fortPill = document.getElementById('fortunePillBtn');
-if (fortPill) {
-fortPill.classList.toggle('claimable', !fortune);
-fortPill.textContent = fortune
-? (fortune.emoji + ' ' + fortune.grade + ' 버프 중')
-: '🔮 오늘의 요리 운세';
-}
-const rankPill = document.getElementById('rankPillBtn');
-if (rankPill) {
-rankPill.textContent = '🏆 ' + snap.myRank + '위 (상위 ' + snap.topPct + '%)';
-}
+const stage = getGame2Stage();
 const socialDot = document.getElementById('socialDot');
 if (socialDot) {
 const chCleared = Boolean(state.social.activeChallenge && state.social.activeChallenge.cleared);
-socialDot.style.display = (chCleared || !fortune || Boolean(flashPending)) ? 'inline-block' : 'none';
+socialDot.style.display = (chCleared || Boolean(flashPending)) ? 'inline-block' : 'none';
 }
 const flAlertBtn = document.getElementById('flashEventAlertBtn');
 const flAlertText = document.getElementById('flashEventAlertText');
 if (flAlertBtn && flAlertText) {
-if (flashPending) {
+if (flashPending && stage >= 1) {
 flAlertBtn.style.display = 'flex';
-flAlertText.textContent = flashPending.emoji + ' [돌발] ' + flashPending.title;
+flAlertText.textContent = flashPending.emoji + ' [깜짝] ' + flashPending.title;
 } else {
 flAlertBtn.style.display = 'none';
 }
 }
-if (activeTab === 'orders') {
+if (activeView === 'orders') {
 renderOrderFortuneCard(fortune);
 }
 const chBanner = document.getElementById('challengeBanner');
@@ -2175,7 +2391,7 @@ titleEl.textContent = ch.cleared
 }
 if (subEl) {
 subEl.textContent = ch.cleared
-? '목표 ' + formatNum(ch.targetScore) + '점 달성 완료! 역도전장을 보내보세요.'
+? '목표 ' + formatNum(ch.targetScore) + '점 달성 완료! 다시 도전 보내기을 보내보세요.'
 : '목표: ' + formatNum(ch.targetScore) + '점 (현재 ' + formatNum(myScore) + '점)';
 }
 if (fillEl) fillEl.style.width = pct + '%';
@@ -2204,7 +2420,7 @@ if (snap.nextRival) {
 const diff = Math.max(1, snap.nextRival.score - snap.myScore);
 nextHint.textContent = '🔥 다음 셰프 ' + snap.nextRival.name + '까지 ' + formatNum(diff) + '점 남았어요!';
 } else {
-nextHint.textContent = '👑 오늘 자취 셰프 리그 단독 1위입니다! 친구에게 자랑해 보세요!';
+nextHint.textContent = '👑 오늘 오늘의 셰프 순위 단독 1위입니다! 친구에게 자랑해 보세요!';
 }
 }
 const leagueList = document.getElementById('leagueList');
@@ -2507,7 +2723,9 @@ selectedIdx = null;
 SoundFX.spawn(isFresh);
 haptic(isFresh ? [14, 24, 18] : 10);
 setYeoloo(isFresh ? 'fresh' : 'idle', isFirstSpawn
-? '첫 장보기 보너스! 신선한 손질 채소 묶음(Lv.2) 득템!'
+? (state.stats.ordersCompleted === 0
+? '첫 장보기 보너스! 🧅 Lv.2 득템! 이제 🧅+🧅를 합쳐 첫 주문(🥚)을 완성해봐요!'
+: '첫 장보기 보너스! 신선한 손질 채소 묶음(Lv.2) 득템!')
 : (isFresh ? '오! 신선한 손질 채소 묶음(Lv.2) 득템!' : '냉장고에서 자투리 채소(Lv.1)를 꺼냈어요!'));
 scheduleSave();
 renderAll();
@@ -2588,7 +2806,9 @@ spawnBoardFloat(toIdx, '🔥 ' + mergeCombo + '연속!' + (comboBonus ? ' +' + c
 SoundFX.merge(newTier, mergeCombo);
 haptic(mergeCombo >= 3 ? [14, 22, 22] : 16);
 } else {
-setYeoloo('merge', '합체 성공! ' + ITEMS[newTier].emoji + ' ' + ITEMS[newTier].name + '!');
+setYeoloo('merge', (state.stats.totalMerges === 1 && !state.tutorial.spawned)
+? '합체 성공! ' + ITEMS[newTier].emoji + ' ' + ITEMS[newTier].name + '! 이제 아래 [재료 꺼내기]를 눌러봐요!'
+: '합체 성공! ' + ITEMS[newTier].emoji + ' ' + ITEMS[newTier].name + '!');
 spawnMergeRing(toIdx, false);
 spawnBoardParticles(toIdx, 6, ['#10b981', '#34d399', '#fde047']);
 spawnBoardFloat(toIdx, 'Lv.' + newTier + '! ✨', 'merge');
@@ -2737,7 +2957,7 @@ const topTier = reqs[reqs.length - 1];
 state.stats.lastDishName = ITEMS[topTier].name;
 const rewardMsg = '+' + effectiveReward + '🪙' + (order.energyReward > 0 ? ' · ⚡+' + order.energyReward : '');
 trackEvent('daily_order', { tier: topTier, type: oType, code: order.code, reward: effectiveReward, energy_reward: order.energyReward || 0 });
-setYeoloo('complete', '[' + (order.customer || '손님') + '] 주문 납품 완료! ' + (order.title || ITEMS[topTier].name) + ' (' + rewardMsg + ')');
+setYeoloo('complete', '[' + (order.customer || '손님') + '] 요리 전달 완료! ' + (order.title || ITEMS[topTier].name) + ' (' + rewardMsg + ')');
 showToast('✅ 주문 완료! ' + rewardMsg);
 spawnBoardFloat(primaryCellIdx, rewardMsg, 'complete');
 cells.forEach(function (ci) { spawnMergeRing(ci, true); });
@@ -2903,29 +3123,146 @@ renderAll();
 bumpValue('coinVal');
 bumpValue('energyVal');
 }
+function getGame2Stage() {
+const hasChallenge = Boolean(state.social && state.social.activeChallenge);
+if ((state.stats.totalMerges >= 1 && state.tutorial.spawned) || state.stats.ordersCompleted >= 1 || state.stats.maxTier >= 3 || state.daily.attended || state.tutorial.dismissed || hasChallenge) {
+return 2;
+}
+if (state.stats.totalMerges >= 1) {
+return 1;
+}
+return 0;
+}
+function spawnBtnRipple(btn, e) {
+if (!btn || !btn.appendChild) return;
+const rip = document.createElement('span');
+rip.className = 'tap-ripple';
+const rect = typeof btn.getBoundingClientRect === 'function' ? btn.getBoundingClientRect() : { left: 0, top: 0, width: 120, height: 60 };
+const cx = (e && typeof e.clientX === 'number' && rect.width > 0) ? (e.clientX - rect.left) : (rect.width / 2);
+const cy = (e && typeof e.clientY === 'number' && rect.height > 0) ? (e.clientY - rect.top) : (rect.height / 2);
+const size = Math.max(rect.width, rect.height, 44) * 0.6;
+rip.style.width = size + 'px';
+rip.style.height = size + 'px';
+rip.style.left = cx + 'px';
+rip.style.top = cy + 'px';
+const host = (btn.querySelector && btn.querySelector('.btn-hero-fx')) || btn;
+host.appendChild(rip);
+setTimeout(function () { if (rip.parentNode) rip.parentNode.removeChild(rip); }, 520);
+}
+function triggerReveal(el) {
+if (!el || !el.classList) return;
+el.classList.remove('reveal-pop');
+if (typeof requestAnimationFrame === 'function') {
+requestAnimationFrame(function () { el.classList.add('reveal-pop'); });
+} else {
+el.classList.add('reveal-pop');
+}
+}
+function pokeYeoloo() {
+const wrap = document.getElementById('yeolooWrap');
+if (wrap) {
+wrap.classList.remove('anim-poke');
+if (typeof requestAnimationFrame === 'function') {
+requestAnimationFrame(function () {
+wrap.classList.add('anim-poke');
+setTimeout(function () { wrap.classList.remove('anim-poke'); }, 380);
+});
+}
+}
+const tip = YEOLOO_POKE_TIPS[Math.floor(Math.random() * YEOLOO_POKE_TIPS.length)];
+setYeoloo('merge', tip);
+SoundFX.uiTap();
+haptic(10);
+}
+function applyProgressiveDisclosure(stage) {
+const body = document.body;
+if (body && body.classList) {
+body.classList.toggle('stage-0', stage === 0);
+body.classList.toggle('on-play', activeView === 'play');
+}
+const nav = document.getElementById('bottomNav');
+if (nav) nav.classList.toggle('nav-hidden', stage === 0);
+const navShop = document.getElementById('navShop');
+const navCard = document.getElementById('navCard');
+const shopLock = document.getElementById('shopLockTag');
+const cardLock = document.getElementById('cardLockTag');
+const lockShopCard = stage < 2;
+if (navShop) navShop.classList.toggle('nav-locked', lockShopCard);
+if (navCard) navCard.classList.toggle('nav-locked', lockShopCard);
+if (shopLock) shopLock.style.display = lockShopCard ? 'inline' : 'none';
+if (cardLock) cardLock.style.display = lockShopCard ? 'inline' : 'none';
+const goalStrip = document.getElementById('goalStrip');
+if (goalStrip) goalStrip.style.display = stage >= 1 ? 'grid' : 'none';
+if (lastUnlockedStage !== -1 && stage > lastUnlockedStage && !isInitialRender) {
+if (stage === 1) {
+if (goalStrip) triggerReveal(goalStrip);
+if (nav) triggerReveal(nav);
+showToast('🎉 첫 합치기 성공! 위 [주문 칩]과 하단 [주문] 메뉴가 열렸어요!');
+} else if (stage === 2) {
+showToast('🔓 모든 메뉴 열림! 이제 [가게·도감]과 [랭킹]도 볼 수 있어요!');
+}
+}
+lastUnlockedStage = stage;
+}
 function updateTutorialAndGoalStrip() {
 const s1 = state.stats.totalMerges >= 1;
 const s2 = Boolean(state.tutorial.spawned);
 const s3 = state.stats.ordersCompleted >= 1;
+const doneCount = (s1 ? 1 : 0) + (s2 ? 1 : 0) + (s3 ? 1 : 0);
 const allDone = s1 && s2 && s3;
+if (allDone && state.tutorial && !state.tutorial.rewardClaimed && !isInitialRender) {
+state.tutorial.rewardClaimed = true;
+state.coins += 30;
+state.energy = Math.min(state.maxEnergy + 30, state.energy + 5);
+scheduleSave();
+SoundFX.reward();
+haptic([18, 28, 30]);
+bumpValue('coinVal');
+bumpValue('energyVal');
+setYeoloo('complete', '첫 걸음 완료 축하해요! 보너스 +30🪙 · 체력 +5 챙겨드렸어요!');
+showToast('🎉 첫 걸음 완료! 보너스 +30🪙 · ⚡ 체력 +5 지급!');
+trackEvent('tutorial_complete', { game: 'fridge_merge' });
+}
 const tutCard = document.getElementById('tutorialCard');
 if (tutCard) {
-tutCard.style.display = (state.tutorial.dismissed || allDone) ? 'none' : 'flex';
+tutCard.style.display = (!tutorialReopened && (state.tutorial.dismissed || allDone)) ? 'none' : 'flex';
 }
-const st1 = document.getElementById('tutStepMerge');
-const st2 = document.getElementById('tutStepSpawn');
-const st3 = document.getElementById('tutStepOrder');
-if (st1) {
-st1.classList.toggle('done', s1);
-st1.textContent = (s1 ? '✅ ' : '① ') + '🥬+🥬 합치기';
+const onboardingActive = Boolean(!state.tutorial.dismissed && !allDone);
+const activeStep = onboardingActive ? getActiveTutorialStep() : 0;
+if (document.body && document.body.classList) {
+document.body.classList.toggle('onboarding-active', onboardingActive);
 }
-if (st2) {
-st2.classList.toggle('done', s2);
-st2.textContent = (s2 ? '✅ ' : '② ') + '재료 꺼내기';
+const badgeEl = document.getElementById('tutorialProgressBadge');
+if (badgeEl) {
+badgeEl.textContent = allDone ? '완료!' : (doneCount + '/3');
+badgeEl.classList.toggle('done', allDone);
 }
-if (st3) {
-st3.classList.toggle('done', s3);
-st3.textContent = (s3 ? '✅ ' : '③ ') + '🎯 주문 납품';
+const readyOrderIdx = getFirstReadyOrderIndex();
+const coachPair3 = (activeStep === 3 && readyOrderIdx === -1) ? findCoachPairForStep() : null;
+const nowText = document.getElementById('tutorialNowText');
+const nowCta = document.getElementById('tutorialNowCta');
+if (nowText && nowCta) {
+if (allDone) {
+nowText.textContent = '✅ 기본 안내 끝! 이제 10단계 황금 한 상 차림에 도전해 보세요.';
+nowCta.textContent = '닫기';
+} else if (activeStep === 1) {
+nowText.textContent = '반짝이는 🥬 2개를 차례로 눌러 합쳐보세요!';
+nowCta.textContent = '칸 보기';
+} else if (activeStep === 2) {
+nowText.textContent = '아래 [🥬 재료 꺼내기] 버튼을 눌러 새 재료를 뽑아보세요!';
+nowCta.textContent = '버튼 ↓';
+} else if (readyOrderIdx !== -1) {
+nowText.textContent = '주문 완성! 반짝이는 [전달!] 칩을 눌러 코인을 받으세요!';
+nowCta.textContent = '전달 보기';
+} else if (coachPair3) {
+const pairTier = state.grid[coachPair3[0]];
+const nextItem = ITEMS[pairTier + 1];
+nowText.textContent = ITEMS[pairTier].emoji + '+' + ITEMS[pairTier].emoji + '를 합쳐 ' + nextItem.emoji + ' ' + (pairTier + 1) + '단계를 만들어 보세요!';
+nowCta.textContent = '칸 보기';
+} else {
+nowText.textContent = '[재료 꺼내기]로 재료를 뽑아 주문을 완성해 보세요!';
+nowCta.textContent = '버튼 ↓';
+}
 }
 const strip = document.getElementById('goalStrip');
 if (!strip) return;
@@ -2937,7 +3274,8 @@ const ready = !order.done && Boolean(findCellsForOrder(order));
 if (ready) anyOrderReady = true;
 return ready;
 });
-const goalSig = (state.daily.bonusRefreshed || 0) + '|' + (allOrdersDone ? 1 : 0) + '|' + (canRefreshBonus ? 1 : 0) + '|'
+const coachOrderReady = Boolean(activeStep === 3 && readyOrderIdx !== -1);
+const goalSig = (state.daily.bonusRefreshed || 0) + '|' + (allOrdersDone ? 1 : 0) + '|' + (canRefreshBonus ? 1 : 0) + '|' + (coachOrderReady ? 1 : 0) + '|'
 + state.daily.orders.map(function (o, i) { return o.id + ':' + (o.done ? 1 : 0) + ':' + (readyFlags[i] ? 1 : 0) + ':' + o.reward; }).join(',');
 if (goalSig !== lastGoalSig) {
 lastGoalSig = goalSig;
@@ -2948,40 +3286,46 @@ const btn = document.createElement('button');
 btn.type = 'button';
 btn.className = 'goal-chip bonus-all';
 const remainWaves = BONUS_REFRESH_DAILY_LIMIT - (state.daily.bonusRefreshed || 0);
-btn.textContent = '🔄 주문 완판! 새 보너스 받기 (' + remainWaves + '/' + BONUS_REFRESH_DAILY_LIMIT + '회 남음)';
+btn.textContent = '🔄 주문 모두 완료! 새 주문 받기 (' + remainWaves + '/' + BONUS_REFRESH_DAILY_LIMIT + '회 남음)';
 btn.addEventListener('click', refreshBonusOrders);
 stripFrag.appendChild(btn);
 } else if (allOrdersDone) {
 const chip = document.createElement('div');
 chip.className = 'goal-chip done';
 chip.style.flex = '1';
-chip.textContent = '✨ 오늘 주문 4차 완판! Lv.10 황금 한 상 차림에 도전해 보세요';
+chip.textContent = '✨ 오늘 주문 모두 완료! 10단계 황금 한 상 차림에 도전해 보세요';
 stripFrag.appendChild(chip);
 } else {
+let markedCoachChip = false;
 state.daily.orders.forEach(function (order, idx) {
 const reqs = getOrderReqs(order);
 const it = ITEMS[reqs[reqs.length - 1]] || ITEMS[1];
 const ready = readyFlags[idx];
 const reqShort = reqs.length >= 2
 ? (reqs[0] === reqs[1] ? ITEMS[reqs[0]].emoji + '×2' : ITEMS[reqs[0]].emoji + '+' + ITEMS[reqs[1]].emoji)
-: ((order.type === 'vip' ? '👑' : it.emoji) + ' Lv.' + reqs[0]);
+: ((order.type === 'vip' ? '👑' : it.emoji) + ' ' + reqs[0] + '단계');
 const chip = document.createElement('button');
 chip.type = 'button';
 chip.className = 'goal-chip' + (order.done ? ' done' : (ready ? ' ready' : ''));
+if (coachOrderReady && ready && !markedCoachChip) {
+chip.classList.add('coach-focus');
+chip.setAttribute('data-coach', '👆 전달!');
+markedCoachChip = true;
+}
 chip.setAttribute(
 'aria-label',
-(order.title || it.name) + (order.done ? ' (완료됨)' : (ready ? ' (지금 납품 가능, 보상 ' + order.reward + '코인)' : ' (보상 ' + order.reward + '코인)'))
+(order.title || it.name) + (order.done ? ' (완료됨)' : (ready ? ' (지금 전달 가능, 보상 ' + order.reward + '코인)' : ' (보상 ' + order.reward + '코인)'))
 );
 chip.innerHTML =
 '<span class="goal-chip-top">' + (order.done ? '✅ ' : '') + reqShort + '</span>'
-+ '<span class="goal-chip-sub">' + (order.done ? '완료' : (ready ? '납품! +' + order.reward : '+' + order.reward + '🪙' + (order.energyReward ? '⚡' : ''))) + '</span>';
++ '<span class="goal-chip-sub">' + (order.done ? '완료' : (ready ? '📦 전달! +' + order.reward : '+' + order.reward + '🪙' + (order.energyReward ? '⚡' : ''))) + '</span>';
 chip.addEventListener('click', function () {
 if (ready) {
 deliverOrder(idx);
 } else {
-switchTab('orders');
-const names = reqs.map(function (t) { return 'Lv.' + t + ' ' + ITEMS[t].name; }).join(' + ');
-showToast(order.done ? '이미 완료한 주문이에요!' : names + ' 재료를 만들어 보세요!');
+switchView('orders');
+const names = reqs.map(function (t) { return t + '단계 ' + ITEMS[t].name; }).join(' + ');
+showToast(order.done ? '이미 전달한 주문이에요!' : names + ' 요리를 만들어 보세요!');
 }
 });
 stripFrag.appendChild(chip);
@@ -2994,9 +3338,9 @@ const hasOrderNotice = anyOrderReady || canRefreshBonus || !state.daily.attended
 if (orderDot) {
 orderDot.style.display = hasOrderNotice ? 'inline-block' : 'none';
 }
-const orderTabBtn = document.getElementById('tabBtnOrders');
-if (orderTabBtn) {
-orderTabBtn.setAttribute('aria-label', hasOrderNotice ? '일일 주문 (받을 보상 또는 납품 가능)' : '일일 주문');
+const navOrders = document.getElementById('navOrders');
+if (navOrders) {
+navOrders.setAttribute('aria-label', hasOrderNotice ? '주문 (받을 선물 또는 전달 가능)' : '주문');
 }
 const canUpgrade =
 (!state.upgrades.expanded && state.coins >= EXPAND_COST) ||
@@ -3006,9 +3350,13 @@ const upgradeDot = document.getElementById('upgradeDot');
 if (upgradeDot) {
 upgradeDot.style.display = canUpgrade ? 'inline-block' : 'none';
 }
-const upgradeTabBtn = document.getElementById('tabBtnUpgrades');
-if (upgradeTabBtn) {
-upgradeTabBtn.setAttribute('aria-label', canUpgrade ? '업그레이드 (구매 가능 항목 있음)' : '업그레이드');
+const upgradeSubDot = document.getElementById('upgradeSubDot');
+if (upgradeSubDot) {
+upgradeSubDot.style.display = canUpgrade ? 'inline-block' : 'none';
+}
+const navShop = document.getElementById('navShop');
+if (navShop) {
+navShop.setAttribute('aria-label', canUpgrade ? '가게·도감 (구매 가능 항목 있음)' : '가게·도감');
 }
 }
 function renderAll() {
@@ -3092,7 +3440,12 @@ frag.appendChild(cell);
 gridEl.appendChild(frag);
 }
 const selectedTier = selectedIdx !== null ? state.grid[selectedIdx] : 0;
-const coachPair = (state.stats.totalMerges === 0 && selectedIdx === null) ? findCoachPair() : null;
+const onboardingActive = Boolean(!state.tutorial.dismissed && !isTutorialAllDone());
+const activeStep = onboardingActive ? getActiveTutorialStep() : 0;
+const readyOrderIdx = getFirstReadyOrderIndex();
+const needsBoardMergeCoach = Boolean(onboardingActive && (activeStep === 1 || (activeStep === 3 && readyOrderIdx === -1)));
+const fallbackCoachPair = needsBoardMergeCoach ? findCoachPairForStep() : null;
+const coachPair = (needsBoardMergeCoach && selectedIdx === null) ? fallbackCoachPair : null;
 for (let i = 0; i < state.grid.length; i++) {
 const tier = state.grid[i];
 const row = Math.floor(i / state.cols) + 1;
@@ -3104,7 +3457,8 @@ cell.setAttribute('aria-colindex', String(col));
 cell.setAttribute('aria-selected', selectedIdx === i ? 'true' : 'false');
 if (tier === 0) {
 cell.classList.add('empty');
-cell.classList.remove('filled', 'selected', 'merge-hint', 'coach-pair', 'anim-pop', 'anim-fresh-pop');
+cell.classList.remove('filled', 'selected', 'merge-hint', 'coach-pair', 'coach-merge-target', 'anim-pop', 'anim-fresh-pop');
+cell.removeAttribute('data-coach');
 if (cell._tier !== 0) {
 cell.style.background = '';
 cell.style.borderColor = '';
@@ -3117,11 +3471,26 @@ cell.setAttribute('aria-label', row + '행 ' + col + '열, 빈 칸');
 const it = ITEMS[tier];
 const isOrderTarget = hasActiveOrderForTier(tier);
 const canMergeWithSel = selectedTier > 0 && selectedTier < MAX_TIER && tier === selectedTier && selectedIdx !== i;
+const isCoachPair0 = Boolean(coachPair && i === coachPair[0]);
+const isCoachPair1 = Boolean(coachPair && i === coachPair[1]);
+const isCoachMergeNow = Boolean(needsBoardMergeCoach && selectedIdx !== null && canMergeWithSel);
 cell.classList.remove('empty');
 cell.classList.add('filled');
 cell.classList.toggle('selected', selectedIdx === i);
 cell.classList.toggle('merge-hint', selectedIdx !== i && canMergeWithSel);
-cell.classList.toggle('coach-pair', Boolean(selectedIdx !== i && !canMergeWithSel && coachPair && (i === coachPair[0] || i === coachPair[1])));
+cell.classList.toggle('coach-pair', isCoachPair0 || isCoachPair1);
+cell.classList.toggle('coach-merge-target', isCoachMergeNow);
+if (isCoachPair0) {
+cell.setAttribute('data-coach', '① 탭');
+} else if (isCoachPair1) {
+cell.setAttribute('data-coach', '② 합체');
+} else if (needsBoardMergeCoach && selectedIdx === i) {
+cell.setAttribute('data-coach', '선택됨');
+} else if (isCoachMergeNow) {
+cell.setAttribute('data-coach', '② 여기 탭!');
+} else {
+cell.removeAttribute('data-coach');
+}
 if (cell._tier !== tier || cell._orderTarget !== isOrderTarget) {
 cell.style.background = it.bg;
 cell.style.borderColor = it.bd;
@@ -3178,15 +3547,27 @@ const spawnSub = document.getElementById('spawnBtnSub');
 if (empties.length === 0) {
 spawnBtn.disabled = true;
 spawnMain.textContent = '🧊 냉장고가 가득 찼어요!';
-spawnSub.textContent = '같은 재료를 합치거나 선택 후 정리해 주세요';
+spawnSub.textContent = '같은 재료를 합치거나 탭해서 팔아주세요';
 } else if (state.energy <= 0) {
 spawnBtn.disabled = true;
-spawnMain.textContent = '⚡ 에너지 충전 대기 중… (' + formatCountdown(nextMs) + ')';
-spawnSub.textContent = '업그레이드 탭의 비상 장보기로 바로 충전 가능';
+spawnMain.textContent = '⚡ 체력 충전 대기 중… (' + formatCountdown(nextMs) + ')';
+spawnSub.textContent = '가게 탭에서 체력을 바로 충전할 수 있어요';
 } else {
 spawnBtn.disabled = false;
-spawnMain.textContent = '🥬 냉장고에서 재료 꺼내기 (-1⚡)';
-spawnSub.textContent = '5분당 에너지 1 충전 · 신선 재료(Lv.2) 확률 ' + getFreshChance() + '%';
+spawnMain.textContent = '🥬 재료 꺼내기 (-1⚡)';
+spawnSub.textContent = '5분마다 +1 충전 · 가끔 2단계 바로 등장 (' + getFreshChance() + '%)';
+}
+applyProgressiveDisclosure(getGame2Stage());
+const shouldCoachSpawn = Boolean(
+onboardingActive &&
+!spawnBtn.disabled &&
+(activeStep === 2 || (activeStep === 3 && readyOrderIdx === -1 && !fallbackCoachPair))
+);
+spawnBtn.classList.toggle('coach-focus', shouldCoachSpawn);
+if (shouldCoachSpawn) {
+spawnBtn.setAttribute('data-coach', '👆 여기 눌러서 꺼내기!');
+} else {
+spawnBtn.removeAttribute('data-coach');
 }
 updateTomorrowBanner();
 checkChallengeProgress();
@@ -3200,44 +3581,27 @@ dirtyTabs.card = true;
 renderActiveTab(cachedLeagueSnap);
 }
 function renderActiveTab(cachedSnap) {
-if (!dirtyTabs[activeTab]) return;
-if (activeTab === 'orders') {
+if (activeView === 'orders' && dirtyTabs.orders) {
 renderOrders();
 renderDailyGiftUI();
 renderOrderFortuneCard(getTodayFortune());
-} else if (activeTab === 'upgrades') {
+dirtyTabs.orders = false;
+} else if (activeView === 'shop') {
+if (activeShopSub === 'upgrades' && dirtyTabs.upgrades) {
 renderUpgrades();
-} else if (activeTab === 'dex') {
+dirtyTabs.upgrades = false;
+} else if (activeShopSub === 'dex' && dirtyTabs.dex) {
 renderDex();
-} else if (activeTab === 'card') {
+dirtyTabs.dex = false;
+}
+} else if (activeView === 'card' && dirtyTabs.card) {
 renderSocialTabUI(cachedSnap);
 renderStatsAndCard();
+dirtyTabs.card = false;
 }
-dirtyTabs[activeTab] = false;
 }
 function updateTomorrowBanner() {
-const todayDayNum = state.daily.attended ? Math.max(1, state.daily.streak) : state.daily.streak + 1;
-const todayGift = getDailyGiftForDay(todayDayNum);
-const nextDayNum = state.daily.attended ? state.daily.streak + 1 : state.daily.streak + 2;
-const nextGift = getDailyGiftForDay(nextDayNum);
-const midnightStr = getTimeUntilMidnightStr();
-const banner = document.getElementById('tomorrowBanner');
-const bannerMain = document.getElementById('tomorrowBannerMain');
-const bannerSub = document.getElementById('tomorrowBannerSub');
-if (banner && bannerMain && bannerSub) {
-banner.classList.toggle('claimable', !state.daily.attended);
-if (!state.daily.attended) {
-bannerMain.textContent = '🎁 오늘의 장보기 선물 받기 (' + todayGift.label + ')';
-bannerSub.textContent = '탭하면 즉시 수령! · 내일(D+' + nextDayNum + ') 예고: ' + nextGift.label;
-} else {
-const lack = Math.max(0, state.maxEnergy - state.energy);
-const fullMin = lack > 0 ? Math.ceil((lack * ENERGY_INTERVAL_MS - Math.max(0, Date.now() - state.lastEnergyAt)) / 60000) : 0;
-bannerMain.innerHTML = '🌅 내일(' + nextDayNum + '일차) 장보기 선물 예고: ' + nextGift.label + ' · 자정까지 <span id="tomorrowCountdown">' + midnightStr + '</span>';
-bannerSub.textContent = lack > 0
-? '⚡ 에너지 완충까지 약 ' + Math.max(1, fullMin) + '분 (5분당 +1 자동 충전)'
-: '⚡ 에너지 가득 참! 지금 바로 머지해 보세요';
-}
-}
+/* relocated to Orders view gift card */
 }
 function renderDailyGiftUI() {
 const todayDayNum = state.daily.attended ? Math.max(1, state.daily.streak) : state.daily.streak + 1;
@@ -3303,22 +3667,61 @@ tLine.innerHTML = '🌅 내일(' + nextDayNum + '일차) 예고: <strong>' + nex
 }
 }
 function renderDetailBar() {
+const barEl = document.getElementById('detailBar');
 const emojiEl = document.getElementById('detailEmoji');
 const nameEl = document.getElementById('detailName');
 const descEl = document.getElementById('detailDesc');
 const actionsEl = document.getElementById('detailActions');
 actionsEl.innerHTML = '';
+const onboardingActive = Boolean(!state.tutorial.dismissed && !isTutorialAllDone());
+const activeStep = onboardingActive ? getActiveTutorialStep() : 0;
 if (selectedIdx === null || !state.grid[selectedIdx]) {
+if (barEl) barEl.classList.remove('open');
 emojiEl.textContent = '👆';
+if (onboardingActive) {
+const readyIdx = getFirstReadyOrderIndex();
+const pair = (activeStep === 1 || (activeStep === 3 && readyIdx === -1)) ? findCoachPairForStep() : null;
+if (activeStep === 1) {
+nameEl.textContent = 'STEP 1 · 같은 재료 합치기';
+descEl.textContent = '반짝이는 🥬 2개를 차례로 탭하거나 드래그해 🧅로 합쳐보세요!';
+} else if (activeStep === 2) {
+nameEl.textContent = 'STEP 2 · 재료 꺼내기';
+descEl.textContent = '아래 [🥬 냉장고에서 재료 꺼내기]를 눌러 새 재료를 뽑아보세요!';
+} else if (readyIdx !== -1) {
+nameEl.textContent = 'STEP 3 · 요리 전달 준비 완료!';
+descEl.textContent = '보드 위 반짝이는 [전달!] 칩을 눌러 첫 주문 보상을 받으세요!';
+} else if (pair) {
+const pTier = state.grid[pair[0]];
+nameEl.textContent = 'STEP 3 · 첫 주문 재료 만들기';
+descEl.textContent = '반짝이는 ' + ITEMS[pTier].emoji + '+' + ITEMS[pTier].emoji + '를 합쳐 ' + ITEMS[pTier + 1].emoji + ' Lv.' + (pTier + 1) + '을 만들어 보세요!';
+} else {
 nameEl.textContent = '재료를 선택해 보세요';
 descEl.textContent = '같은 재료끼리 드래그 또는 연속 탭으로 합체 · 드래그로 자리 바꾸기';
+}
+} else {
+nameEl.textContent = '재료를 선택해 보세요';
+descEl.textContent = '같은 재료끼리 드래그 또는 연속 탭으로 합체 · 드래그로 자리 바꾸기';
+}
 return;
 }
+if (barEl) barEl.classList.add('open');
 const tier = state.grid[selectedIdx];
 const it = ITEMS[tier];
 emojiEl.textContent = it.emoji;
-nameEl.textContent = 'Lv.' + tier + ' ' + it.name;
+nameEl.textContent = tier + '단계 · ' + it.name;
 descEl.textContent = it.desc;
+if (onboardingActive && tier < MAX_TIER) {
+let hasMatchOnBoard = false;
+for (let i = 0; i < state.grid.length; i++) {
+if (i !== selectedIdx && state.grid[i] === tier) {
+hasMatchOnBoard = true;
+break;
+}
+}
+if (hasMatchOnBoard) {
+descEl.textContent = '👉 반짝이는 [② 여기 탭!] 칸을 한 번 더 누르거나 드래그해 합쳐보세요!';
+}
+}
 const dexBtn = document.createElement('button');
 dexBtn.type = 'button';
 dexBtn.className = 'mini-btn';
@@ -3337,9 +3740,9 @@ return !o.done && getOrderReqs(o).indexOf(tier) !== -1 && Boolean(findCellsForOr
 if (readyOrderIdx !== -1) {
 const btn = document.createElement('button');
 btn.type = 'button';
-btn.className = 'mini-btn deliver';
-btn.textContent = '주문 납품';
-btn.setAttribute('aria-label', (state.daily.orders[readyOrderIdx].title || it.name) + ' 주문 납품하기');
+btn.className = 'mini-btn deliver' + (activeStep === 3 ? ' coach-focus' : '');
+btn.textContent = '전달하기!';
+btn.setAttribute('aria-label', (state.daily.orders[readyOrderIdx].title || it.name) + ' 요리 전달하기');
 btn.addEventListener('click', function () {
 deliverOrder(readyOrderIdx, selectedIdx);
 });
@@ -3360,8 +3763,8 @@ sellBtn.textContent = '완성! +' + COMPLETE_REWARD;
 sellBtn.setAttribute('aria-label', 'Lv.' + tier + ' ' + it.name + ' 완성하고 ' + COMPLETE_REWARD + '코인 받기');
 } else {
 sellBtn.className = 'mini-btn sell';
-sellBtn.textContent = '정리 +' + it.sell;
-sellBtn.setAttribute('aria-label', 'Lv.' + tier + ' ' + it.name + ' 정리하고 ' + it.sell + '코인 받기');
+sellBtn.textContent = '팔기 (+' + it.sell + ')';
+sellBtn.setAttribute('aria-label', tier + '단계 ' + it.name + ' 팔고 ' + it.sell + '코인 받기');
 }
 sellBtn.addEventListener('click', function () {
 sellOrCompleteTile(selectedIdx);
@@ -3420,10 +3823,10 @@ btn.disabled = true;
 btn.textContent = '완료됨';
 } else if (hasAllItems) {
 btn.disabled = false;
-btn.textContent = '납품하기';
+btn.textContent = '전달하기';
 } else {
 btn.disabled = true;
-btn.textContent = reqs.length >= 2 ? '모으는 중' : '제작 필요';
+btn.textContent = reqs.length >= 2 ? '모으는 중' : '만드는 중';
 }
 btn.addEventListener('click', function () {
 deliverOrder(idx);
@@ -3455,8 +3858,8 @@ const capMax = capLv >= ENERGY_CAP_COSTS.length;
 const capCost = capMax ? 0 : ENERGY_CAP_COSTS[capLv];
 list.appendChild(makeUpgradeRow(
 '⚡',
-'에너지 상한 +5 (' + state.maxEnergy + ' → ' + (capMax ? 'MAX' : state.maxEnergy + 5) + ')',
-capMax ? '최대 상한(50) 달성!' : '구매 시 현재 에너지도 즉시 +5 충전',
+'최대 체력 늘리기 +5 (' + state.maxEnergy + ' → ' + (capMax ? 'MAX' : state.maxEnergy + 5) + ')',
+capMax ? '최대 체력(50) 달성!' : '사면 지금 체력도 바로 +5 채워져요',
 capMax ? '완료' : capCost + '코인',
 capMax || state.coins < capCost,
 buyEnergyCap
@@ -3466,8 +3869,8 @@ const fMax = fLv >= FRESH_COSTS.length;
 const fCost = fMax ? 0 : FRESH_COSTS[fLv];
 list.appendChild(makeUpgradeRow(
 '🧅',
-'신선 재료 확률 +10% (현재 ' + getFreshChance() + '%)',
-fMax ? '최대 확률(' + (10 + FRESH_COSTS.length * 10) + '%) 달성!' : '재료 꺼낼 때 Lv.2가 바로 나올 확률 증가',
+'2단계 재료 바로 등장 확률 +10% (지금 ' + getFreshChance() + '%)',
+fMax ? '최대 확률(' + (10 + FRESH_COSTS.length * 10) + '%) 달성!' : '꺼낼 때 2단계 재료가 바로 나올 확률이 올라가요',
 fMax ? '완료' : fCost + '코인',
 fMax || state.coins < fCost,
 buyFreshBonus
@@ -3475,7 +3878,7 @@ buyFreshBonus
 const remainRefill = Math.max(0, REFILL_DAILY_LIMIT - state.daily.refillUsed);
 list.appendChild(makeUpgradeRow(
 '🛒',
-'비상 장보기 (+' + REFILL_ENERGY + ' 에너지)',
+'체력 바로 충전 (+' + REFILL_ENERGY + '⚡)',
 '오늘 남은 횟수: ' + remainRefill + '/' + REFILL_DAILY_LIMIT + '회',
 remainRefill > 0 ? REFILL_COST + '코인' : '소진',
 remainRefill <= 0 || state.coins < REFILL_COST,
@@ -3585,7 +3988,7 @@ function renderStatsAndCard() {
 document.getElementById('statMergesVal').textContent = state.stats.totalMerges + '회';
 document.getElementById('statDishesVal').textContent = state.stats.dishesCompleted + '회';
 document.getElementById('statOrdersVal').textContent = state.stats.ordersCompleted + '건';
-document.getElementById('statMaxTierVal').textContent = 'Lv.' + state.stats.maxTier + ' ' + ITEMS[state.stats.maxTier].emoji;
+document.getElementById('statMaxTierVal').textContent = state.stats.maxTier + '단계 ' + ITEMS[state.stats.maxTier].emoji;
 const cardCanvas = document.getElementById('cardCanvas');
 if (cardCanvas) {
 cardCanvas.setAttribute(
@@ -3736,7 +4139,7 @@ ctx.fillText(b.value, x + 14, y + 37);
 ctx.fillStyle = '#64748b';
 ctx.font = 'bold 12px sans-serif';
 ctx.textAlign = 'center';
-ctx.fillText('냉장고 파먹기 머지 · 자취 셰프 리그 ' + snap.myRank + '위 (상위 ' + snap.topPct + '%) · 실패 없는 요리 퍼즐', w / 2, h - 36);
+ctx.fillText('냉장고 파먹기 머지 · 오늘의 셰프 순위 ' + snap.myRank + '위 (상위 ' + snap.topPct + '%) · 실패 없는 요리 퍼즐', w / 2, h - 36);
 ctx.textAlign = 'left';
 }
 function getCellIdxFromPoint(clientX, clientY) {
@@ -3947,7 +4350,7 @@ const snap = getLeagueSnapshot();
 const myNick = sanitizeNickname(state.social && state.social.nickname, '익명 자취러');
 const uniqueDone = Array.isArray(state.stats.uniqueOrdersDone) ? state.stats.uniqueOrdersDone.length : 0;
 const baseText = '🧊 [냉장고 파먹기 머지] ' + copy.headline + '\n'
-+ myNick + ' · 자취 셰프 리그 ' + snap.myRank + '위 (상위 ' + snap.topPct + '%)\n'
++ myNick + ' · 오늘의 셰프 순위 ' + snap.myRank + '위 (상위 ' + snap.topPct + '%)\n'
 + copy.quote + '\n'
 + '도감 ' + state.discovered.length + '/' + MAX_TIER
 + ' · 총 머지 ' + state.stats.totalMerges + '회 · 완료 주문 ' + state.stats.ordersCompleted + '건 (' + uniqueDone + '/' + ORDER_CATALOG.length + '종) · 연속 장보기 ' + state.daily.streak + '일\n'
@@ -4009,7 +4412,12 @@ focusedCellIdx = 0;
 mergeCombo = 0;
 lastMergeAt = 0;
 yeolooMood = 'idle';
-yeolooText = '초기화 완료! 새 냉장고를 채워볼까요?';
+yeolooText = '반짝이는 🥬 2개를 차례로 탭하거나 드래그해 합쳐보세요!';
+tutorialReopened = false;
+lastUnlockedStage = 0;
+activeView = 'play';
+activeShopSub = 'upgrades';
+switchView('play', false);
 activeDexTier = 1;
 activeFlashEventId = null;
 activeFlashResolved = false;
@@ -4058,23 +4466,91 @@ if (!toFocus.disabled) toFocus.focus();
 }
 }
 }
-function switchTab(target, moveFocus) {
-activeTab = target;
+function switchShopSub(subTarget) {
+activeShopSub = subTarget === 'dex' ? 'dex' : 'upgrades';
+const uBtn = document.getElementById('subBtnUpgrades');
+const dBtn = document.getElementById('subBtnDex');
+const uPanel = document.getElementById('subUpgrades');
+const dPanel = document.getElementById('subDex');
+if (uBtn) {
+uBtn.classList.toggle('active', activeShopSub === 'upgrades');
+uBtn.setAttribute('aria-selected', activeShopSub === 'upgrades' ? 'true' : 'false');
+}
+if (dBtn) {
+dBtn.classList.toggle('active', activeShopSub === 'dex');
+dBtn.setAttribute('aria-selected', activeShopSub === 'dex' ? 'true' : 'false');
+}
+if (uPanel) uPanel.classList.toggle('active', activeShopSub === 'upgrades');
+if (dPanel) dPanel.classList.toggle('active', activeShopSub === 'dex');
+if (activeShopSub === 'upgrades' && dirtyTabs.upgrades) {
+renderUpgrades();
+dirtyTabs.upgrades = false;
+} else if (activeShopSub === 'dex' && dirtyTabs.dex) {
+renderDex();
+dirtyTabs.dex = false;
+}
+}
+function switchView(view, moveFocus) {
+const stage = getGame2Stage();
+if ((view === 'shop' || view === 'card') && stage < 2) {
+showToast('재료 합치기와 꺼내기를 1번씩 해보면 열려요!');
+return;
+}
+if (view === 'orders' && stage < 1) {
+showToast('먼저 같은 재료 2개를 합쳐보세요!');
+return;
+}
+const allowed = ['play', 'orders', 'shop', 'card'];
+const nextView = allowed.indexOf(view) !== -1 ? view : 'play';
+activeView = nextView;
+activeTab = nextView === 'shop' ? activeShopSub : nextView;
+if (document.body && document.body.classList) {
+document.body.classList.toggle('on-play', nextView === 'play');
+}
 let activeBtn = null;
-document.querySelectorAll('.tab-btn').forEach(function (b) {
-const isActive = b.getAttribute('data-tab') === target;
+document.querySelectorAll('.nav-btn').forEach(function (b) {
+const isActive = b.getAttribute('data-view') === nextView;
 b.classList.toggle('active', isActive);
 b.setAttribute('aria-selected', isActive ? 'true' : 'false');
 b.setAttribute('tabindex', isActive ? '0' : '-1');
 if (isActive) activeBtn = b;
 });
-document.getElementById('tabOrders').classList.toggle('active', target === 'orders');
-document.getElementById('tabUpgrades').classList.toggle('active', target === 'upgrades');
-document.getElementById('tabDex').classList.toggle('active', target === 'dex');
-document.getElementById('tabCard').classList.toggle('active', target === 'card');
-renderActiveTab();
+['viewPlay', 'viewOrders', 'viewShop', 'viewCard'].forEach(function (id) {
+const el = document.getElementById(id);
+if (el) el.classList.toggle('active', el.getAttribute('data-view') === nextView);
+});
+if (nextView === 'orders') {
+if (dirtyTabs.orders) {
+renderOrders();
+renderDailyGiftUI();
+renderOrderFortuneCard(getTodayFortune());
+dirtyTabs.orders = false;
+}
+} else if (nextView === 'shop') {
+switchShopSub(activeShopSub);
+} else if (nextView === 'card') {
+if (dirtyTabs.card) {
+renderSocialTabUI();
+renderStatsAndCard();
+dirtyTabs.card = false;
+}
+}
+window.scrollTo({ top: 0, behavior: 'auto' });
 if (moveFocus && activeBtn && typeof activeBtn.focus === 'function') {
 activeBtn.focus();
+}
+}
+function switchTab(target, moveFocus) {
+if (target === 'upgrades') {
+activeShopSub = 'upgrades';
+switchView('shop', moveFocus);
+} else if (target === 'dex') {
+activeShopSub = 'dex';
+switchView('shop', moveFocus);
+} else if (target === 'orders' || target === 'card' || target === 'play') {
+switchView(target, moveFocus);
+} else {
+switchView('play', moveFocus);
 }
 }
 function bindEvents() {
@@ -4145,31 +4621,29 @@ if (typeof nextEl.focus === 'function') nextEl.focus();
 });
 window.addEventListener('pointerup', handleBoardPointerUp);
 window.addEventListener('pointercancel', handleBoardPointerCancel);
-document.getElementById('spawnBtn').addEventListener('click', spawnItem);
-document.getElementById('giftClaimBtn').addEventListener('click', claimDailyGift);
-document.getElementById('tomorrowBanner').addEventListener('click', function () {
-if (!state.daily.attended) {
-claimDailyGift();
-} else {
-SoundFX.uiTap();
-switchTab('orders');
-document.getElementById('tabBtnOrders').scrollIntoView({ behavior: 'smooth', block: 'center' });
+const spawnBtnEl = document.getElementById('spawnBtn');
+spawnBtnEl.addEventListener('click', function (e) {
+if (!spawnBtnEl.disabled) spawnBtnRipple(spawnBtnEl, e);
+spawnItem();
+});
+const yeolooWrapEl = document.getElementById('yeolooWrap');
+if (yeolooWrapEl) {
+yeolooWrapEl.addEventListener('click', pokeYeoloo);
+yeolooWrapEl.addEventListener('keydown', function (e) {
+if (e.key === 'Enter' || e.key === ' ') {
+e.preventDefault();
+pokeYeoloo();
 }
 });
+}
+document.getElementById('giftClaimBtn').addEventListener('click', claimDailyGift);
 document.getElementById('refreshOrdersBtn').addEventListener('click', refreshBonusOrders);
 document.getElementById('downloadCardBtn').addEventListener('click', downloadCard);
 document.getElementById('shareCardBtn').addEventListener('click', shareCard);
-document.getElementById('fortunePillBtn').addEventListener('click', drawTodayFortune);
 document.getElementById('orderFortuneBtn').addEventListener('click', drawTodayFortune);
 document.getElementById('fortuneShareBtn').addEventListener('click', shareTodayFortune);
 document.getElementById('fortuneCloseBtn').addEventListener('click', function () {
 closeModal('fortuneModal');
-});
-document.getElementById('rankPillBtn').addEventListener('click', function () {
-SoundFX.uiTap();
-switchTab('card');
-const el = document.getElementById('leagueCard') || document.getElementById('tabBtnCard');
-if (el && typeof el.scrollIntoView === 'function') el.scrollIntoView({ behavior: 'smooth', block: 'center' });
 });
 document.getElementById('flashEventAlertBtn').addEventListener('click', function () {
 SoundFX.uiTap();
@@ -4212,33 +4686,48 @@ startNpcRivalChallenge();
 });
 document.getElementById('tutorialCloseBtn').addEventListener('click', function () {
 state.tutorial.dismissed = true;
+tutorialReopened = false;
 saveState();
-updateTutorialAndGoalStrip();
-});
-document.getElementById('tutStepMerge').addEventListener('click', function () {
-const pair = findCoachPair();
-if (pair) {
-selectedIdx = pair[0];
-focusedCellIdx = pair[0];
 renderAll();
-const cellEl = document.querySelector('#boardGrid .cell[data-idx="' + pair[0] + '"]');
-if (cellEl && typeof cellEl.focus === 'function') cellEl.focus();
-showToast('초록색으로 반짝이는 같은 재료를 한 번 더 탭해 보세요!');
-} else {
-spawnItem();
+});
+function triggerTutorialStepGuide(step) {
+if (step === 0) {
+tutorialReopened = false;
+renderAll();
+return;
 }
+if (step === 1) {
+const pair = findCoachPairForStep();
+if (!focusCoachPairOnBoard(pair, '반짝이는 [② 여기 탭!] 칸을 한 번 더 눌러 합쳐보세요!')) {
+highlightTargetEl(document.getElementById('spawnBtn'));
+}
+return;
+}
+if (step === 2) {
+highlightTargetEl(document.getElementById('spawnBtn'));
+return;
+}
+const readyIdx = getFirstReadyOrderIndex();
+if (readyIdx !== -1) {
+const readyChip = document.querySelector('#goalStrip .goal-chip.ready');
+if (readyChip) {
+highlightTargetEl(readyChip);
+showToast('반짝이는 [전달!] 칩을 눌러 첫 주문을 완료하세요!');
+return;
+}
+}
+const pair = findCoachPairForStep();
+if (pair) {
+const pTier = state.grid[pair[0]];
+focusCoachPairOnBoard(pair, ITEMS[pTier].emoji + '+' + ITEMS[pTier].emoji + '를 합쳐 첫 주문 재료(' + ITEMS[pTier + 1].emoji + ' Lv.' + (pTier + 1) + ')를 만들어 보세요!');
+} else {
+highlightTargetEl(document.getElementById('spawnBtn'));
+}
+}
+document.getElementById('tutorialNowCta').addEventListener('click', function () {
+triggerTutorialStepGuide(getActiveTutorialStep());
 });
-document.getElementById('tutStepSpawn').addEventListener('click', function () {
-const spawnBtn = document.getElementById('spawnBtn');
-spawnBtn.scrollIntoView({ behavior: 'smooth', block: 'center' });
-if (typeof spawnBtn.focus === 'function' && !spawnBtn.disabled) spawnBtn.focus();
-});
-document.getElementById('tutStepOrder').addEventListener('click', function () {
-switchTab('orders');
-const tabBtn = document.getElementById('tabBtnOrders');
-tabBtn.scrollIntoView({ behavior: 'smooth', block: 'center' });
-if (typeof tabBtn.focus === 'function') tabBtn.focus();
-});
+// (compact 1-line coach bar uses tutorialNowCta directly)
 document.getElementById('soundToggleBtn').addEventListener('click', function () {
 state.settings.soundOn = !state.settings.soundOn;
 scheduleSave();
@@ -4267,9 +4756,11 @@ closeModal('settingsModal');
 });
 document.getElementById('reopenTutorialBtn').addEventListener('click', function () {
 state.tutorial.dismissed = false;
+tutorialReopened = true;
 saveState();
 closeModal('settingsModal');
-updateTutorialAndGoalStrip();
+switchView('play');
+renderAll();
 window.scrollTo({ top: 0, behavior: 'smooth' });
 });
 document.getElementById('copyBackupBtn').addEventListener('click', copyBackupCode);
@@ -4340,29 +4831,35 @@ e.preventDefault();
 spawnItem();
 }
 });
-const tabNav = document.querySelector('.tab-nav');
-if (tabNav) {
-tabNav.addEventListener('keydown', function (e) {
-const tabs = Array.prototype.slice.call(document.querySelectorAll('.tab-btn'));
-if (!tabs.length) return;
-const curIdx = tabs.indexOf(document.activeElement);
+const bottomNav = document.getElementById('bottomNav');
+if (bottomNav) {
+bottomNav.addEventListener('keydown', function (e) {
+const btns = Array.prototype.slice.call(bottomNav.querySelectorAll('.nav-btn'));
+if (!btns.length) return;
+const curIdx = btns.indexOf(document.activeElement);
 if (curIdx === -1) return;
 let nextIdx = -1;
-if (e.key === 'ArrowRight') nextIdx = (curIdx + 1) % tabs.length;
-else if (e.key === 'ArrowLeft') nextIdx = (curIdx - 1 + tabs.length) % tabs.length;
+if (e.key === 'ArrowRight') nextIdx = (curIdx + 1) % btns.length;
+else if (e.key === 'ArrowLeft') nextIdx = (curIdx - 1 + btns.length) % btns.length;
 else if (e.key === 'Home') nextIdx = 0;
-else if (e.key === 'End') nextIdx = tabs.length - 1;
+else if (e.key === 'End') nextIdx = btns.length - 1;
 if (nextIdx !== -1) {
 e.preventDefault();
 SoundFX.uiTap();
-switchTab(tabs[nextIdx].getAttribute('data-tab'), true);
+switchView(btns[nextIdx].getAttribute('data-view'), true);
 }
 });
 }
-document.querySelectorAll('.tab-btn').forEach(function (btn) {
+document.querySelectorAll('.nav-btn').forEach(function (btn) {
 btn.addEventListener('click', function () {
 SoundFX.uiTap();
-switchTab(btn.getAttribute('data-tab'));
+switchView(btn.getAttribute('data-view'));
+});
+});
+document.querySelectorAll('.sub-tab-btn').forEach(function (btn) {
+btn.addEventListener('click', function () {
+SoundFX.uiTap();
+switchShopSub(btn.getAttribute('data-sub'));
 });
 });
 window.addEventListener('beforeunload', saveState);
@@ -4419,6 +4916,7 @@ if (gained > 0) {
 setYeoloo('idle', '쉬는 동안 에너지 +' + gained + ' 충전되었어요!');
 }
 renderAll();
+isInitialRender = false;
 if (recoveredFromBackup) {
 saveState();
 showToast('백업 데이터에서 냉장고 상태를 자동 복구했어요.');
@@ -4435,8 +4933,6 @@ renderAll();
 return;
 }
 const midnightStr = getTimeUntilMidnightStr();
-const cd1 = document.getElementById('tomorrowCountdown');
-if (cd1) cd1.textContent = midnightStr;
 const cd2 = document.getElementById('giftMidnightText');
 if (cd2) cd2.textContent = midnightStr;
 const gainedNow = syncEnergy();
