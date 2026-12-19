@@ -769,6 +769,12 @@ background:var(--primary-soft);opacity:0.55;z-index:0;pointer-events:none;
 .toggle-row{min-height:36px}
 .action-card{padding:8px 9px;gap:6px}
 }
+
+/* gomnek never collapse: 캐릭터 최소 크기 보장 (MAX/배너 붐빔에서도 사라지지 않게) */
+@media (max-width:600px){
+.gomnek-wrap{flex:0 0 auto !important;min-width:96px;min-height:96px}
+.stage-card{min-height:340px}
+}
 </style>
 </head>
 <body>
