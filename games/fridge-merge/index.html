@@ -1765,7 +1765,7 @@ let focusedCellIdx = 0;
 let lastModalTrigger = null;
 let activeDexTier = 1;
 let yeolooMood = 'idle';
-let yeolooText = '반짝이는 🥬 2개를 차례로 탭하거나 드래그해 합쳐보세요!';
+let yeolooText = '반짝이는 같은 재료 2개를 차례로 탭하거나 드래그해 합쳐보세요!';
 let tutorialReopened = false;
 let isInitialRender = true;
 let toastTimer = null;
@@ -4402,7 +4402,7 @@ const readyIdx = getFirstReadyOrderIndex();
 const pair = (activeStep === 1 || (activeStep === 3 && readyIdx === -1)) ? findCoachPairForStep() : null;
 if (activeStep === 1) {
 nameEl.textContent = 'STEP 1 · 같은 재료 합치기';
-descEl.textContent = '반짝이는 🥬 2개를 차례로 탭하거나 드래그해 🧅로 합쳐보세요!';
+descEl.textContent = '반짝이는 같은 재료 2개를 차례로 탭하거나 드래그해 합쳐보세요!';
 } else if (activeStep === 2) {
 nameEl.textContent = 'STEP 2 · 재료 꺼내기';
 descEl.textContent = '아래 [🥬 냉장고에서 재료 꺼내기]를 눌러 새 재료를 뽑아보세요!';
@@ -5131,7 +5131,7 @@ focusedCellIdx = 0;
 mergeCombo = 0;
 lastMergeAt = 0;
 yeolooMood = 'idle';
-yeolooText = '반짝이는 🥬 2개를 차례로 탭하거나 드래그해 합쳐보세요!';
+yeolooText = '반짝이는 같은 재료 2개를 차례로 탭하거나 드래그해 합쳐보세요!';
 tutorialReopened = false;
 lastUnlockedStage = 0;
 activeView = 'play';
