@@ -603,6 +603,88 @@ body.dark .ftue-bubble{background:#2C2621;color:#FAF2E6;border-color:#FF7D45}
 @media (prefers-reduced-motion: reduce){
 .ftue-hand-inner,.ftue-tap-ring,.btn-tactile.combo-hot{animation:none !important}
 }
+
+/* === Mobile one-screen fit (2026-12-20 실기기 피드백) ===
+   핵심 UI(재화·이벤트·캐릭터·카드·액션·하단 탭)가 스크롤 없이 한 화면에 들어오게 압축.
+   플레이 탭은 100dvh 고정 + 내부 flex 축소, 나머지 탭은 내부 스크롤. */
+@media (max-width:600px){
+html,body{height:100%;overflow:hidden}
+.app{height:100vh;height:100dvh;min-height:0;padding:calc(8px + env(safe-area-inset-top,0px)) 10px calc(68px + env(safe-area-inset-bottom,0px));gap:7px;overflow:hidden}
+#mainContent{flex:1 1 auto;min-height:0}
+.view-panel.active{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.view-panel.active::-webkit-scrollbar{display:none}
+#viewPlay{overflow:hidden;gap:7px}
+.header{padding:8px 10px;gap:6px;flex-shrink:0}
+.brand{gap:8px}
+.brand-icon{width:32px;height:32px;font-size:17px}
+.brand h1{font-size:16px}
+.header-actions{gap:5px}
+.icon-btn{min-width:36px;min-height:36px;font-size:14px;padding:0 6px}
+.resource-bar{gap:6px}
+.res-pill{flex-direction:column;align-items:flex-start;justify-content:center;gap:0;padding:4px 8px;min-width:0}
+.res-label{font-size:9.5px;line-height:1.2;white-space:nowrap}
+.res-val{font-size:clamp(11.5px,3.7vw,14px);line-height:1.25;white-space:nowrap;overflow:visible;text-overflow:clip;letter-spacing:-0.03em;max-width:100%}
+.tutorial-card{padding:7px 10px;flex-shrink:0}
+.event-alert-btn,.flash-alert-btn{min-height:40px;padding:6px 11px;flex-shrink:0}
+.challenge-banner{flex-shrink:0}
+.bottom-nav{bottom:calc(6px + env(safe-area-inset-bottom,0px));padding:5px}
+.nav-btn{min-height:46px;font-size:10.5px;gap:1px}
+.nav-icon{font-size:17px}
+}
+
+@media (max-width:600px){
+.resource-bar{grid-template-columns:minmax(0,1.15fr) minmax(0,0.72fr) minmax(0,1.13fr)}
+.resource-bar.no-stone{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+.stage-card{flex:1 1 auto;min-height:0;padding:9px 11px;gap:5px;justify-content:center}
+.stage-top-bar{flex-shrink:0}
+.speech-bubble{min-height:30px;padding:5px 11px;font-size:12.5px;flex-shrink:0}
+.gomnek-wrap{width:min(138px,17dvh,38vw);height:min(138px,17dvh,38vw);flex:0 1 auto;min-height:52px}
+.id-card{padding:8px 11px;gap:5px;flex-shrink:0}
+.id-card.no-top{padding-top:8px}
+.id-rank-title{font-size:20px}
+.id-next-arrow{font-size:11px}
+.id-title-row{margin-top:0}
+.id-stat{padding:5px 4px}
+.id-stat-label{font-size:9.5px}
+.id-stat-val{font-size:12px;margin-top:1px}
+.goal-progress-box{padding:4px 0 0;gap:3px}
+.action-card{padding:9px 10px;gap:7px;flex-shrink:0}
+.toggle-row{min-height:44px;padding:6px 11px}
+.toggle-row-title{font-size:12.5px}
+.toggle-row-desc{font-size:10.5px}
+.btn-hero{min-height:54px;font-size:17px}
+.btn-sub-label{font-size:11px}
+.btn-tactile{min-height:48px;font-size:15.5px}
+}
+@media (max-width:600px) and (max-height:740px){
+.gomnek-wrap{width:min(104px,14dvh,32vw);height:min(104px,14dvh,32vw)}
+.btn-hero{min-height:50px}
+.btn-tactile{min-height:44px}
+.toggle-row{min-height:40px}
+}
+
+@media (max-width:600px){
+.res-label{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+}
+@media (max-width:600px) and (max-height:700px){
+.app{padding-bottom:calc(62px + env(safe-area-inset-bottom,0px))}
+.header{padding:7px 10px;gap:5px}
+.icon-btn{min-width:32px;min-height:32px}
+.brand-icon{width:30px;height:30px}
+.nav-btn{min-height:42px}
+.event-alert-btn,.flash-alert-btn{min-height:36px}
+}
+
+@media (max-width:600px) and (max-height:700px){
+.speech-bubble{min-height:26px;font-size:12px;padding:4px 10px}
+.id-rank-title{font-size:18px}
+.goal-progress-box{display:none}
+.toggle-row{min-height:38px}
+.toggle-row-desc{display:none}
+.btn-hero{min-height:48px}
+.btn-tactile{min-height:42px}
+.action-card{padding:8px 10px;gap:6px}
+}
 </style>
 </head>
 <body>
