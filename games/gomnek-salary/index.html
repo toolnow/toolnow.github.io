@@ -678,7 +678,6 @@ html,body{height:100%;overflow:hidden}
 @media (max-width:600px) and (max-height:700px){
 .speech-bubble{min-height:26px;font-size:12px;padding:4px 10px}
 .id-rank-title{font-size:18px}
-.goal-progress-box{display:none}
 .toggle-row{min-height:38px}
 .toggle-row-desc{display:none}
 .btn-hero{min-height:48px}
@@ -772,31 +771,32 @@ background:var(--primary-soft);opacity:0.55;z-index:0;pointer-events:none;
 
 /* === Bottom clearance & responsive stage floor (2026-12-20 fix) ===
    하단 '일해서 돈 벌기' 버튼(#workBtn)이 탭바(#bottomNav)에 가려지지 않도록
-   고정 min-height:340px / overflow:hidden 조합을 완화하고 탭바 여백을 확보한다. */
+   탭바 여백을 확보하고, stage-card의 size containment/축소로 사원증 하단이
+   잘리거나 스크롤이 막히지 않게 자연 높이 + #viewPlay 스크롤을 보장한다. */
 .app{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 body.stage-0 .app,body.stage-1 .app{padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}
 @media (max-width:600px){
 .app{padding-bottom:calc(82px + env(safe-area-inset-bottom,0px))}
 body.stage-0 .app,body.stage-1 .app{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px))}
-#viewPlay{overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:6px}
+#viewPlay{overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:8px}
 #viewPlay::-webkit-scrollbar{display:none}
 .action-card{padding-bottom:12px}
-/* gomnek never collapse: 캐릭터 최소 크기(96px)는 보장하되, 좁은 높이에서도 stage-card와 함께 축소 */
-.gomnek-wrap{flex:0 0 auto !important;min-width:96px;min-height:96px;width:min(248px,68cqw,max(96px,calc(100cqh - 215px)));height:min(248px,68cqw,max(96px,calc(100cqh - 215px)))}
-.stage-card{min-height:268px}
+/* stage-card는 내용 높이를 무시하는 container-type:size와 축소(flex-shrink:1)를 해제해 사원증 전체를 보장 */
+.stage-card{container-type:normal;flex:1 0 auto;min-height:auto;justify-content:center;padding:12px 12px 11px;gap:6px}
+/* gomnek never collapse: 캐릭터 최소 크기(96px)는 보장하되 뷰포트 높이에 맞춰 비례 축소 */
+.gomnek-wrap{flex:0 0 auto !important;min-width:96px;min-height:96px;width:clamp(96px,16dvh,148px);height:clamp(96px,16dvh,148px)}
 }
 @media (max-width:600px) and (max-height:740px){
-.stage-card{min-height:252px}
-.gomnek-wrap{width:min(220px,64cqw,max(96px,calc(100cqh - 205px)));height:min(220px,64cqw,max(96px,calc(100cqh - 205px)))}
+.gomnek-wrap{width:clamp(96px,14dvh,118px);height:clamp(96px,14dvh,118px)}
 }
 @media (max-width:600px) and (max-height:700px){
 .app{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
-.stage-card{min-height:232px}
-.gomnek-wrap{width:min(200px,62cqw,max(96px,calc(100cqh - 182px)));height:min(200px,62cqw,max(96px,calc(100cqh - 182px)))}
+.stage-card{padding:10px 11px 10px;gap:5px}
+.gomnek-wrap{width:clamp(96px,13.5dvh,108px);height:clamp(96px,13.5dvh,108px)}
 }
 @media (max-width:600px) and (max-height:640px){
-.stage-card{min-height:216px}
-.gomnek-wrap{width:min(180px,58cqw,max(96px,calc(100cqh - 166px)));height:min(180px,58cqw,max(96px,calc(100cqh - 166px)))}
+.stage-card{padding:9px 10px 9px;gap:4px}
+.gomnek-wrap{width:96px;height:96px}
 }
 </style>
 </head>
