@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>AI에게 묻고, 내가 설명한다 — 무료 샘플</title>
+<meta name="description" content="검색과 요약을 넘어 내 실력으로 남기는 질문 3단계 · 복습 · 프로젝트 학습법. 전체 목차와 2부 1~3장 샘플 원고.">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/nav.css">
+<style>
+:root{--bg:#f1f7f4;--card:#ffffff;--ink:#132a21;--ink-soft:#415f53;--line:#d4e4dc;--accent:#12372a;--mint-soft:#e8f5ef;--yellow:#ffd84d;--yellow-soft:#fff9db;--yellow-line:#f0dc82}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;overflow-x:hidden}
+body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;line-height:1.75;color:var(--ink);background:var(--bg);word-break:keep-all;overflow-wrap:break-word}
+.wrap{max-width:760px;margin:0 auto;padding:24px 18px 56px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px 26px;box-shadow:0 2px 12px rgba(18,55,42,.05)}
+.back-link{margin:0 0 18px;font-size:.9rem}
+.back-link a{color:var(--accent);text-decoration:none;font-weight:600}
+.back-link a:hover{text-decoration:underline}
+
+.hero{display:grid;grid-template-columns:210px 1fr;gap:26px;align-items:center;padding-bottom:26px;margin-bottom:28px;border-bottom:1px solid var(--line)}
+.cover-frame{width:100%;max-width:210px;margin:0 auto;border-radius:10px;overflow:hidden;box-shadow:0 10px 26px rgba(18,55,42,.16);border:1px solid rgba(18,55,42,.14);background:#e8f5ef}
+.cover-frame img{display:block;width:100%;height:auto}
+.eyebrow{display:inline-block;margin:0 0 10px;padding:4px 10px;border-radius:999px;background:var(--accent);color:#e8f5ef;font-size:.78rem;font-weight:700;letter-spacing:.03em}
+.book-title{margin:0 0 10px;font-size:1.75rem;line-height:1.32;letter-spacing:-.02em;color:var(--accent)}
+.book-title .hl{background:linear-gradient(transparent 58%,var(--yellow) 58%,var(--yellow) 95%,transparent 95%);padding:0 3px}
+.book-sub{margin:0 0 16px;font-size:.98rem;line-height:1.6;color:var(--ink-soft)}
+.meta-list{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.meta-list li{padding:5px 11px;border-radius:8px;background:var(--mint-soft);border:1px solid var(--line);font-size:.86rem;color:var(--ink)}
+.meta-list strong{color:var(--accent)}
+.one-line{margin:14px 0 0;font-size:.9rem;color:var(--ink-soft);padding-left:12px;border-left:3px solid var(--yellow)}
+
+.section{margin:32px 0 0}
+.section-head{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:6px;margin:0 0 14px;padding-bottom:8px;border-bottom:2px solid var(--accent)}
+.section-head h2{margin:0;font-size:1.22rem;color:var(--accent)}
+.section-head .tag{font-size:.82rem;font-weight:700;color:var(--accent);background:var(--yellow);padding:2px 9px;border-radius:999px}
+
+.toc-box{background:#f7fbf9;border:1px solid var(--line);border-radius:12px;padding:20px 22px}
+.toc-bookend{margin:0 0 12px;font-size:.94rem;font-weight:700;color:var(--accent)}
+.toc-bookend.end{margin:16px 0 0;padding-top:12px;border-top:1px dashed var(--line)}
+.toc-part{margin:14px 0 0}
+.toc-part:first-of-type{margin-top:8px}
+.toc-part h3{margin:0 0 6px;font-size:.96rem;color:var(--accent);display:flex;align-items:center;gap:6px}
+.toc-part h3::before{content:"";display:inline-block;width:6px;height:14px;border-radius:2px;background:var(--yellow);border:1px solid var(--accent);flex:0 0 auto}
+.toc-part ol,.toc-part ul{margin:0;padding-left:22px;font-size:.92rem;color:#274438}
+.toc-part li{margin:3px 0}
+.toc-part li.is-sample{font-weight:700;color:var(--accent)}
+.sample-pill{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;background:var(--yellow);color:var(--accent);font-size:.74rem;font-weight:700;vertical-align:middle}
+
+.manuscript h3{margin:0 0 16px;font-size:1.2rem;line-height:1.45;color:var(--accent)}
+.manuscript p{margin:0 0 16px;font-size:.99rem;line-height:1.85;color:#132a21}
+.checklist{margin:24px 0 0;background:var(--yellow-soft);border:1px solid var(--yellow-line);border-radius:12px;padding:18px 20px}
+.checklist h4{margin:0 0 10px;font-size:.98rem;color:var(--accent)}
+.checklist ul{margin:0;padding:0;list-style:none;font-size:.93rem;color:#253d33}
+.checklist li{margin:7px 0;line-height:1.6}
+
+.validation-box{margin:34px 0 0;padding:20px 22px;border-radius:12px;background:var(--accent);color:#e8f5ef;text-align:center}
+.validation-box p{margin:0;font-size:.98rem;line-height:1.65;font-weight:600}
+.validation-box .sub{margin:8px 0 0;font-size:.82rem;font-weight:400;color:rgba(232,245,239,.82)}
+
+@media (max-width:600px){
+  .wrap{padding:14px 12px 44px}
+  .card{padding:20px 16px;border-radius:14px}
+  .hero{grid-template-columns:1fr;gap:18px;text-align:left}
+  .cover-frame{max-width:220px}
+  .book-title{font-size:1.48rem}
+  .book-sub{font-size:.93rem}
+  .toc-box{padding:16px 15px}
+  .manuscript h3{font-size:1.1rem}
+  .manuscript p{font-size:.96rem;line-height:1.8}
+  .checklist{padding:16px 15px}
+  .validation-box{padding:18px 16px}
+}
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NJL173HHPY"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-NJL173HHPY');
+</script>
+</head>
+<body>
+<header class="tn-header">
+  <div class="tn-header-in">
+    <a class="tn-brand" href="/"><span class="tn-mark">H</span><span class="brand-text">오늘의 핫클릭</span></a>
+    <nav class="tn-nav" aria-label="주요 메뉴">
+      <a href="/">홈</a>
+      <a href="/kr/">한국어 글</a>
+      <a href="/en/">English</a>
+      <a href="/tools/">도구</a>
+      <a href="/games/">게임</a>
+      <a href="/ebook/" aria-current="page">전자책</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <article class="card">
+    <p class="back-link"><a href="/ebook/">← 전자책 목록으로</a></p>
+
+    <header class="hero">
+      <div class="cover-frame">
+        <img src="cover.png" width="1200" height="1800" alt="AI에게 묻고, 내가 설명한다 표지">
+      </div>
+      <div>
+        <p class="eyebrow">무료 샘플 공개 · 30일 학습 루틴 포함</p>
+        <h1 class="book-title">AI에게 묻고, <span class="hl">내가 설명한다</span></h1>
+        <p class="book-sub">검색과 요약을 넘어 내 실력으로 남기는 질문 3단계 · 복습 · 프로젝트 학습법</p>
+        <ul class="meta-list">
+          <li><strong>예상 가격</strong> 3,900원</li>
+          <li><strong>예상 분량</strong> 42~48쪽</li>
+          <li><strong>구성</strong> 6부 + 부록 3종</li>
+        </ul>
+        <p class="one-line">답을 받는 데서 끝내지 않는다. 질문을 세 번에 나눠 묻고, 내 말로 설명하고, 프로젝트 하나로 묶는 30일 학습 루틴.</p>
+      </div>
+    </header>
+
+    <section class="section" aria-labelledby="toc-title">
+      <div class="section-head">
+        <h2 id="toc-title">전체 목차</h2>
+        <span class="tag">프롤로그 ~ 에필로그 · 부록 3종</span>
+      </div>
+      <div class="toc-box">
+        <p class="toc-bookend">프롤로그 — AI가 답을 대신해 주는 시대에, 공부는 무엇을 남기나</p>
+
+        <div class="toc-part">
+          <h3>1부. '검색하는 사람'과 '배우는 사람'의 차이</h3>
+          <ol>
+            <li>AI에게서 답을 받으면 왜 빨리 잊히는가</li>
+            <li>요약 버튼은 공부를 대신하지 않는다</li>
+            <li>모르는 것을 아는 척하게 만드는 함정</li>
+            <li>배움의 목표를 '설명할 수 있음'으로 바꾸기</li>
+          </ol>
+        </div>
+
+        <div class="toc-part">
+          <h3>2부. 질문 3단계</h3>
+          <ol>
+            <li class="is-sample">1단계: 내가 모르는 부분을 정확히 짚는 질문 <span class="sample-pill">아래 샘플</span></li>
+            <li class="is-sample">2단계: 예시·비유·반례까지 요청하는 질문 <span class="sample-pill">아래 샘플</span></li>
+            <li class="is-sample">3단계: 내가 설명하고 틀린 곳을 지적받는 질문 <span class="sample-pill">아래 샘플</span></li>
+            <li>질문을 재사용 템플릿으로 남기는 법</li>
+          </ol>
+        </div>
+
+        <div class="toc-part">
+          <h3>3부. 잊지 않게 남기는 복습 루틴</h3>
+          <ol>
+            <li>24시간·7일·30일, 세 번의 복습</li>
+            <li>한 장 요약 노트: 내 말로 세 문장</li>
+            <li>인출 연습: 답을 가리고 스스로 묻기</li>
+            <li>오답 노트와 AI에게 다시 묻는 순서</li>
+          </ol>
+        </div>
+
+        <div class="toc-part">
+          <h3>4부. 프로젝트 하나로 끝내는 실전 학습</h3>
+          <ol>
+            <li>2주 프로젝트 설계: 결과물을 먼저 정한다</li>
+            <li>작은 프로젝트 예시 3개 (엑셀 자동화 / 가계부 분석 / 영어 글쓰기)</li>
+            <li>AI에게 역할을 나눠 주는 법: 선생님·반대자·검수자</li>
+            <li>결과물을 공개하고 피드백 받기</li>
+          </ol>
+        </div>
+
+        <div class="toc-part">
+          <h3>5부. 과목별 적용법</h3>
+          <ol>
+            <li>업무 스킬(엑셀·코딩·디자인): 만들면서 묻기</li>
+            <li>어학: 번역 대신 설명을 듣고 다시 쓰기</li>
+            <li>자격증·시험: 출제자처럼 문제 내 달라고 하기</li>
+            <li>독서: 요약 대신 질문 카드 만들기</li>
+          </ol>
+        </div>
+
+        <div class="toc-part">
+          <h3>6부. 오래 유지하는 30일 학습 루틴</h3>
+          <ol>
+            <li>하루 20분 배움 일지</li>
+            <li>일주일 단위 점검표</li>
+            <li>AI에 기대는 시간을 줄이는 단계적 방법</li>
+          </ol>
+        </div>
+
+        <div class="toc-part">
+          <h3>부록</h3>
+          <ul>
+            <li>A. 질문 템플릿 20개</li>
+            <li>B. 30일 루틴 체크표</li>
+            <li>C. 프로젝트 기획 한 장 양식</li>
+          </ul>
+        </div>
+
+        <p class="toc-bookend end">에필로그 — AI는 선생님이 아니라 같이 공부하는 동료로</p>
+      </div>
+    </section>
+
+    <section class="section manuscript" aria-labelledby="sample-title">
+      <div class="section-head">
+        <h2 id="sample-title">샘플 원고</h2>
+        <span class="tag">완성형 1편 미리보기</span>
+      </div>
+
+      <h3>2부 1~3장. 질문 3단계 — 짚고, 확인하고, 내가 설명한다</h3>
+
+      <p>AI에게 "엑셀 함수 알려줘"라고 물으면 대개 열 개가 넘는 함수 이름이 쏟아진다. 읽는 동안에는 다 아는 것 같지만, 다음 날 스프레드시트를 열면 손이 멈춘다. 화면에 붙여 넣은 수식은 내 것이 아니기 때문이다. 예전에는 AI가 준 설명을 그대로 메모장에 옮겨 적었다. 정리한 기분은 들었는데, 일주일 뒤 비슷한 질문을 다시 검색하고 있었다. 읽기만 하고 설명하지 않으면 남는 건 "봤다"는 느낌뿐이다. 그래서 나는 질문을 세 번으로 나눠서 하기로 했다.</p>
+
+      <p>1단계는 내가 지금 뭘 모르는지 짚어 주는 질문이다. "VLOOKUP 함수가 뭐야?"가 아니라 "내 표에서 A열 이름을 기준으로 B열 연락처를 찾고 싶어. 하나만 먼저 배운다면 XLOOKUP과 INDEX-MATCH 중 어느 쪽부터가 좋아?"라고 묻는다. 질문 속에 내 상황이 들어가면, 돌아오는 답은 교과서가 아니라 내게 맞는 순서로 바뀐다. 질문에 내 표의 예시 행 두 개를 붙여 주면, 답이 내 자료에 그대로 적용되는지도 바로 확인할 수 있다.</p>
+
+      <p>2단계는 이해했는지 확인하는 질문이다. 같은 개념을 다른 비유로 설명해 달라고 하고, 헷갈리는 반례를 하나 대 달라고 한다. "성적 순위가 같고 동점자가 있으면 VLOOKUP이 왜 문제가 돼?"라고 물으면 오류 상황을 미리 보게 된다. "초등학생에게 설명하듯이 다시 말해 줘"라고 한 번 더 물으면, 용어가 쉬워지면서 내가 놓친 구멍이 드러난다. 답을 외우는 것과 어디서 깨지는지 아는 것은 다른 실력이다.</p>
+
+      <p>3단계가 가장 중요하다. 이번에는 내가 설명할 차례다. "내가 이해한 걸로 다시 설명해 볼게. 틀린 부분만 짚어 줘." 하고 세 문장으로 말한다. AI가 "거의 맞지만 ~가 빠졌다"고 답하면, 그 한 줄이 오늘 내가 진짜 배운 것이다. 처음에는 말로 하기가 어색해서 메모장에 먼저 적어 붙여 넣었다. AI가 칭찬을 길게 늘어놓으면 "틀린 부분만"이라고 한 번 더 잘라서 말한다. 답을 받고 끝내는 대신 내 말로 되돌려 주는 이 순서를 바꾸고 나서, 스프레드시트 앞에서 손이 움직이기 시작했다.</p>
+
+      <div class="checklist">
+        <h4>□ 오늘 배운 것을 내 것으로 바꾸는 질문 체크리스트</h4>
+        <ul>
+          <li>☐ 질문에 내 상황(가진 자료, 목표, 내 수준)을 한 줄이라도 넣었나?</li>
+          <li>☐ "왜 그런가요?"라고 한 번 되물었나?</li>
+          <li>☐ 배운 내용을 AI에게 세 문장으로 내 말로 설명해 봤나?</li>
+          <li>☐ 틀렸다고 지적받은 부분을 따로 한 줄 적었나?</li>
+          <li>☐ 반대 경우나 예외 상황을 한 가지 물어봤나?</li>
+          <li>☐ 오늘 배운 것을 누군가에게 한 문장으로 말할 수 있나?</li>
+          <li>☐ 24시간 뒤에 답을 가리고 다시 설명해 볼 시간을 잡았나?</li>
+        </ul>
+      </div>
+    </section>
+
+    <aside class="validation-box" aria-label="출간 전 수요 검증 안내">
+      <p>이 책이 나오면 읽고 싶은지 댓글로 알려 주세요.</p>
+      <p class="sub">출간 전 수요 검증용 샘플 페이지이며, 현재 결제·판매 페이지가 아닙니다.</p>
+    </aside>
+  </article>
+</main>
+</body>
+</html>
