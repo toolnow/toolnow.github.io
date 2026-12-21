@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+export PYTHONDONTWRITEBYTECODE=1
+
+REPO_ROOT="$(git rev-parse --show-toplevel)"
+cd "$REPO_ROOT"
+
+STAGED="$(git diff --cached --name-only)"
+
+if printf '%s\n' "$STAGED" | grep -qE '^(ebook/|scripts/(ebooks\.json|sync_ebooks\.py|sync_site\.py)$)'; then
+  echo "[pre-commit] ebook 변경 감지 -> ebook/index.html 자동 갱신 실행"
+  python3 scripts/sync_ebooks.py --build
+
+  if ! git diff --quiet -- ebook/index.html || [[ -n "$(git ls-files --others --exclude-standard -- ebook/index.html)" ]]; then
+    git add ebook/index.html
+    echo "[pre-commit] ebook/index.html 자동 갱신 및 스테이징 완료"
+  fi
+
+  python3 scripts/sync_site.py --check
+fi

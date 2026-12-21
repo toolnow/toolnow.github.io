@@ -20,6 +20,12 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlparse
 
+_SCRIPTS_DIR = str(Path(__file__).resolve().parent)
+if _SCRIPTS_DIR not in sys.path:
+    sys.path.insert(0, _SCRIPTS_DIR)
+
+from sync_ebooks import build_ebook_index, check_ebooks, find_noindex_ebook_urls, iter_sample_dirs
+
 ROOT = Path(__file__).resolve().parent.parent
 SITE_URL = "https://toolnow.github.io"
 LASTMOD_NEW = "2026-12-21"
@@ -377,7 +383,7 @@ def replace_header_footer(text: str, lang: str, active: str | None) -> str:
 def inject_or_replace_topic_nav(text: str, nav_html: str, anchor_pattern: str) -> str:
     existing_re = re.compile(r'<nav class="topic-nav[^"]*"[^>]*>.*?</nav>', re.S)
     if existing_re.search(text):
-        return existing_re.sub(nav_html, text, count=1)
+        return existing_re.sub(nav_html.lstrip(), text, count=1)
     new_text, count = re.subn(
         anchor_pattern,
         lambda m: m.group(0) + nav_html,
@@ -395,9 +401,10 @@ def sync_sitemap(topics: list[dict]) -> None:
     text = sitemap_path.read_text(encoding="utf-8")
     existing_locs = set(re.findall(r"<loc>(.*?)</loc>", text))
 
-    # Ensure noindex sample stays excluded
-    if f"{SITE_URL}/ebook/living-30-sample/" in existing_locs:
-        raise ValueError("noindex sample URL should not be in sitemap.xml")
+    # Ensure noindex ebook samples stay excluded
+    for noindex_url in find_noindex_ebook_urls():
+        if noindex_url in existing_locs:
+            raise ValueError(f"noindex sample URL should not be in sitemap.xml: {noindex_url}")
 
     to_add = []
     for rel in SITEMAP_REQUIRED_NEW:
@@ -433,6 +440,11 @@ def build() -> None:
         out_path.parent.mkdir(parents=True, exist_ok=True)
         out_path.write_text(render_topic_page(topic, topics, matched), encoding="utf-8")
         print(f"  - {topic['name']} ({topic['slug']}): {len(matched)} posts")
+
+    # 1b. Auto-discover and regenerate ebook/index.html
+    ebooks, ebook_changed = build_ebook_index(render_header("ko", "ebook"), render_footer("ko"))
+    ebook_state = "updated" if ebook_changed else "unchanged"
+    print(f"Ebook index {ebook_state} ({len(ebooks)} samples: {', '.join(e['slug'] for e in ebooks)})")
 
     # 2. Sync headers/footers & topic nav across blog pages
     blog_targets: list[tuple[str, str, str | None]] = [
@@ -574,6 +586,11 @@ def check() -> int:
 
     email_re = re.compile(r"(@gmail\.|@naver\.|@daum\.|@kakao\.)", re.I)
 
+    ebook_sample_files = {
+        str((d / "index.html").relative_to(ROOT)) for d in iter_sample_dirs()
+    }
+    standalone_files = set(STANDALONE_NAV_FILES) | ebook_sample_files
+
     for rel in all_html:
         path = ROOT / rel
         text = path.read_text(encoding="utf-8")
@@ -609,11 +626,14 @@ def check() -> int:
                 errors.append(f"[FORM] {rel}: missing Google Form URL")
 
         # 5. Standalone page checks
-        if rel in STANDALONE_NAV_FILES:
+        if rel in standalone_files:
             if "/assets/nav.css" not in parser.stylesheets:
                 errors.append(f"[CSS] {rel}: missing /assets/nav.css")
             if parser.nav_hrefs[:6] != REQUIRED_NAV_HREFS:
                 errors.append(f"[NAV] {rel}: nav hrefs {parser.nav_hrefs} != {REQUIRED_NAV_HREFS}")
+
+    # 5b. Ebook listing sync & cover checks
+    errors.extend(check_ebooks(render_header("ko", "ebook"), render_footer("ko")))
 
     # 6. Check sitemap.xml validity and URL coverage
     sitemap_path = ROOT / "sitemap.xml"
@@ -628,8 +648,9 @@ def check() -> int:
         for url in ORIGINAL_SITEMAP_URLS + expected_new:
             if url not in loc_set:
                 errors.append(f"[SITEMAP] missing URL {url}")
-        if f"{SITE_URL}/ebook/living-30-sample/" in loc_set:
-            errors.append("[SITEMAP] noindex URL ebook/living-30-sample/ must not be included")
+        for noindex_url in find_noindex_ebook_urls():
+            if noindex_url in loc_set:
+                errors.append(f"[SITEMAP] noindex URL {noindex_url} must not be included")
         sitemap_count = len(locs)
     except ET.ParseError as exc:
         errors.append(f"[SITEMAP] invalid XML: {exc}")
@@ -638,7 +659,10 @@ def check() -> int:
     # 7. Ensure excluded gomnek file wasn't accidentally checked/required
     skipped = [r for r in EXCLUDED_FROM_NAV_CHECK if r in all_html]
 
-    print(f"Checked {len(all_html)} HTML files ({len(blog_pages)} blog/listing/topic, {len(STANDALONE_NAV_FILES)} standalone).")
+    print(
+        f"Checked {len(all_html)} HTML files ({len(blog_pages)} blog/listing/topic, "
+        f"{len(standalone_files)} standalone, {len(ebook_sample_files)} ebook samples)."
+    )
     print(f"Skipped nav injection (preserved): {', '.join(skipped) if skipped else 'none'}")
     print(f"Sitemap URLs: {sitemap_count}")
     if errors:

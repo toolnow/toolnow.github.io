@@ -1,0 +1,20 @@
+{
+  "_comment": "Optional ebook catalog ordering and metadata overrides for /ebook/. New folders under ebook/<slug>/index.html are auto-discovered even without an entry here. Run: python3 scripts/sync_ebooks.py (or python3 scripts/sync_site.py)",
+  "ebooks": [
+    {
+      "slug": "ai-agent-sample"
+    },
+    {
+      "slug": "social-sample"
+    },
+    {
+      "slug": "ai-learning-sample"
+    },
+    {
+      "slug": "living-30-sample",
+      "badge": "무료 샘플 공개 · 정식 출간 준비 중",
+      "title": "오늘 당장 따라 하는 자취·살림 30일 치트키 (무료 샘플 · Day 8)",
+      "description": "욕실 실리콘·타일 곰팡이 제거 & 재발 방지 체크리스트. 전체 30일 본편 출간 전 독자 수요를 확인하기 위해 1편을 무료로 공개하고 있습니다."
+    }
+  ]
+}
