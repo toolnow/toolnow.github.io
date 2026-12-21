@@ -1,0 +1,272 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>이미지 압축·리사이즈 - toolnow</title><meta name="description" content="서버 업로드 없이 브라우저에서 이미지를 압축하고 크기를 줄입니다. JPEG·WebP·PNG 변환 및 EXIF 자동 제거를 지원합니다.">
+<link rel="canonical" href="https://toolnow.github.io/tools/image-compress.html"><style>*{box-sizing:border-box}body{margin:0;font-family:-apple-system,'Malgun Gothic',sans-serif;background:#f6f7f9;color:#191f28}.wrap{max-width:560px;margin:0 auto;padding:24px 16px 48px}h1{font-size:26px;margin:8px 0 4px}.sub{color:#6b7684;font-size:14px;margin-bottom:20px}.card{background:#fff;border-radius:16px;padding:20px;box-shadow:0 1px 4px rgba(0,0,0,.06)}label{display:block;font-size:14px;font-weight:600;margin:14px 0 6px}input,textarea,select{width:100%;padding:12px;border:1px solid #e5e8eb;border-radius:10px;font-size:16px}input[type="range"]{padding:0;border:0;background:transparent;cursor:pointer}button{width:100%;margin-top:16px;padding:14px;border:0;border-radius:12px;background:#3182f6;color:#fff;font-size:16px;font-weight:700;cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}.result{margin-top:16px;background:#eef5ff;border-radius:12px;padding:16px;text-align:center;font-size:16px;font-weight:700;color:#1b64da;word-break:break-all;line-height:1.5}h2{font-size:18px;margin:28px 0 8px}p{font-size:14px;line-height:1.7;color:#333d4b}a{color:#3182f6}.dropzone{border:2px dashed #cbd5e1;border-radius:12px;padding:28px 16px;text-align:center;color:#4e5968;font-size:14px;line-height:1.6;cursor:pointer;background:#fafbfc;transition:background-color .15s ease,border-color .15s ease}.dropzone:hover,.dropzone:focus-visible,.dropzone.dragover{background:#eef5ff;border-color:#3182f6;color:#1b64da;outline:none}.dropzone strong{display:block;font-size:15px;margin-bottom:4px;color:inherit}.meta-box{margin-top:12px;background:#f8fafc;border:1px solid #e5e8eb;border-radius:10px;padding:12px 14px;font-size:13.5px;color:#333d4b;line-height:1.6;word-break:break-all}.meta-box[hidden],.hint[hidden],.error[hidden],#resultArea[hidden]{display:none}.hint{margin-top:6px;font-size:12.5px;color:#6b7684;line-height:1.5}.error{margin-top:12px;background:#fff1f2;border:1px solid #fecdd3;border-radius:10px;padding:10px 12px;font-size:13.5px;color:#be123c;line-height:1.5}.preview-wrap{margin-top:12px;text-align:center}#previewImg{max-width:100%;height:auto;border-radius:10px;border:1px solid #e5e8eb;display:block;margin:0 auto}.download-btn{display:block;width:100%;margin-top:12px;padding:14px;border-radius:12px;background:#1b64da;color:#fff;font-size:16px;font-weight:700;text-align:center;text-decoration:none}.download-btn:hover{opacity:.92}@media (prefers-color-scheme:dark){body{background:#12110f;color:#eeeae3}.sub{color:#b4aea4}.card{background:#1a1917;box-shadow:0 1px 4px rgba(0,0,0,.35)}input,textarea,select{background:#12110f;color:#eeeae3;border-color:#2e2b27}input[type="range"]{background:transparent}.dropzone{background:#151412;border-color:#3a3631;color:#b4aea4}.dropzone:hover,.dropzone:focus-visible,.dropzone.dragover{background:#1e2633;border-color:#60a5fa;color:#93c5fd}.meta-box{background:#151412;border-color:#2e2b27;color:#d6d1c8}.result{background:#172235;color:#93c5fd}.hint{color:#9c968c}.error{background:#2a1419;border-color:#5c202c;color:#fda4af}#previewImg{border-color:#2e2b27}p{color:#cdc7bd}a{color:#60a5fa}}</style><!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NJL173HHPY"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-NJL173HHPY');
+</script>
+<link rel="stylesheet" href="/assets/nav.css">
+</head>
+<body>
+<header class="tn-header">
+  <div class="tn-header-in">
+    <a class="tn-brand" href="/"><span class="tn-mark">H</span><span class="tn-brand-text">오늘의 핫클릭</span></a>
+    <nav class="tn-nav" aria-label="주요 메뉴">
+      <a href="/">홈</a>
+      <a href="/kr/">한국어 글</a>
+      <a href="/en/">English</a>
+      <a href="/tools/" aria-current="page">도구</a>
+      <a href="/games/">게임</a>
+      <a href="/ebook/">전자책</a>
+    </nav>
+  </div>
+</header>
+<div class="wrap"><p><a href="/tools/">← 도구 모음</a></p><h1>이미지 압축·리사이즈</h1><div class="sub">브라우저에서 바로 이미지 용량과 해상도를 줄입니다.</div>
+<div class="card">
+<div id="dropzone" class="dropzone" role="button" tabindex="0" aria-label="이미지 파일 선택 또는 드래그앤드롭">
+<strong>이미지를 끌어다 놓거나 클릭해 선택하세요</strong>
+<span>JPG, PNG, WebP 등 브라우저가 지원하는 이미지 파일</span>
+</div>
+<input id="fileInput" type="file" accept="image/*" hidden>
+<div id="origInfo" class="meta-box" hidden></div>
+<div id="errMsg" class="error" hidden></div>
+<label for="maxWidth">최대 가로폭 (px, 0이면 원본 유지)</label>
+<input id="maxWidth" type="number" min="0" step="1" value="1920">
+<label for="quality">품질 (<span id="qualityVal">80</span>%)</label>
+<input id="quality" type="range" min="10" max="100" step="1" value="80">
+<div id="pngHint" class="hint" hidden>PNG는 무손실 형식이라 품질 슬라이더가 적용되지 않습니다.</div>
+<label for="format">출력 형식</label>
+<select id="format">
+<option value="image/jpeg" selected>JPEG (.jpg)</option>
+<option value="image/webp">WebP (.webp)</option>
+<option value="image/png">PNG (.png)</option>
+</select>
+<button id="compressBtn" type="button" disabled>압축 실행</button>
+<div id="resultArea" hidden>
+<div class="result" id="resultText"></div>
+<div class="preview-wrap"><img id="previewImg" alt="압축 결과 미리보기"></div>
+<a id="downloadBtn" class="download-btn" download>압축 이미지 다운로드</a>
+</div>
+</div>
+<h2>사용법</h2>
+<p>블로그·카페·게시판의 첨부 용량 제한을 맞출 때나, 메신저·이메일로 고해상도 사진을 가볍게 보낼 때 사용합니다. 웹페이지 로딩 속도를 높이기 위해 이미지를 WebP나 JPEG로 변환하고 해상도를 줄일 때도 유용합니다.</p>
+<p>선택한 이미지는 서버로 업로드되지 않고 브라우저 안에서만 처리됩니다.</p>
+<p>이미지를 캔버스에 다시 그려 저장하는 과정에서 촬영 기기·위치정보(GPS) 등 EXIF 메타데이터가 자동으로 제거됩니다.</p>
+</div>
+<script>
+(function(){
+  var dropzone = document.getElementById('dropzone');
+  var fileInput = document.getElementById('fileInput');
+  var origInfo = document.getElementById('origInfo');
+  var errMsg = document.getElementById('errMsg');
+  var maxWidthInput = document.getElementById('maxWidth');
+  var qualityInput = document.getElementById('quality');
+  var qualityVal = document.getElementById('qualityVal');
+  var pngHint = document.getElementById('pngHint');
+  var formatSelect = document.getElementById('format');
+  var compressBtn = document.getElementById('compressBtn');
+  var resultArea = document.getElementById('resultArea');
+  var resultText = document.getElementById('resultText');
+  var previewImg = document.getElementById('previewImg');
+  var downloadBtn = document.getElementById('downloadBtn');
+
+  var currentImg = null;
+  var origSize = 0;
+  var origName = '';
+  var srcUrl = null;
+  var outUrl = null;
+
+  function formatBytes(bytes){
+    if(bytes < 1024) return bytes + ' B';
+    if(bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+    return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+  }
+
+  function showError(msg){
+    errMsg.textContent = msg;
+    errMsg.hidden = false;
+  }
+
+  function clearError(){
+    errMsg.textContent = '';
+    errMsg.hidden = true;
+  }
+
+  function updateFormatState(){
+    var isPng = formatSelect.value === 'image/png';
+    qualityInput.disabled = isPng;
+    pngHint.hidden = !isPng;
+  }
+
+  function handleFile(file){
+    clearError();
+    if(!file){
+      return;
+    }
+    if(!file.type || file.type.indexOf('image/') !== 0){
+      showError('이미지 파일만 선택할 수 있습니다.');
+      return;
+    }
+    if(srcUrl){
+      URL.revokeObjectURL(srcUrl);
+      srcUrl = null;
+    }
+    if(outUrl){
+      URL.revokeObjectURL(outUrl);
+      outUrl = null;
+    }
+    resultArea.hidden = true;
+    previewImg.removeAttribute('src');
+    downloadBtn.removeAttribute('href');
+    currentImg = null;
+    compressBtn.disabled = true;
+
+    var url = URL.createObjectURL(file);
+    srcUrl = url;
+    var img = new Image();
+    img.onload = function(){
+      currentImg = img;
+      origSize = file.size;
+      origName = file.name || 'image';
+      origInfo.textContent = '원본: ' + origName + ' · ' + img.naturalWidth + ' × ' + img.naturalHeight + ' px · ' + formatBytes(origSize);
+      origInfo.hidden = false;
+      compressBtn.disabled = false;
+    };
+    img.onerror = function(){
+      URL.revokeObjectURL(url);
+      if(srcUrl === url) srcUrl = null;
+      origInfo.hidden = true;
+      showError('이미지를 불러오지 못했습니다. 다른 파일을 선택해 주세요.');
+    };
+    img.src = url;
+  }
+
+  function getBaseName(name){
+    var dot = name.lastIndexOf('.');
+    return dot > 0 ? name.slice(0, dot) : name;
+  }
+
+  function getExt(mime){
+    if(mime === 'image/webp') return 'webp';
+    if(mime === 'image/png') return 'png';
+    return 'jpg';
+  }
+
+  function compress(){
+    clearError();
+    if(!currentImg){
+      showError('먼저 이미지 파일을 선택해 주세요.');
+      return;
+    }
+    var maxW = parseInt(maxWidthInput.value, 10);
+    if(isNaN(maxW) || maxW < 0) maxW = 0;
+
+    var outW = currentImg.naturalWidth;
+    var outH = currentImg.naturalHeight;
+    if(maxW > 0 && outW > maxW){
+      outH = Math.max(1, Math.round(outH * (maxW / outW)));
+      outW = maxW;
+    }
+
+    var mime = formatSelect.value;
+    var q = parseInt(qualityInput.value, 10) / 100;
+    if(isNaN(q) || q < 0.1 || q > 1) q = 0.8;
+
+    var canvas = document.createElement('canvas');
+    canvas.width = outW;
+    canvas.height = outH;
+    var ctx = canvas.getContext('2d');
+    if(!ctx){
+      showError('브라우저가 캔버스 처리를 지원하지 않습니다.');
+      return;
+    }
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+    if(mime === 'image/jpeg'){
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, outW, outH);
+    }
+    ctx.drawImage(currentImg, 0, 0, outW, outH);
+
+    compressBtn.disabled = true;
+    canvas.toBlob(function(blob){
+      compressBtn.disabled = false;
+      if(!blob){
+        showError('이미지 압축에 실패했습니다. 다른 출력 형식을 시도해 주세요.');
+        return;
+      }
+      if(outUrl){
+        URL.revokeObjectURL(outUrl);
+      }
+      outUrl = URL.createObjectURL(blob);
+
+      var diff = origSize - blob.size;
+      var rateText;
+      if(origSize <= 0 || diff === 0){
+        rateText = '0.0% 변화';
+      } else if(diff > 0){
+        rateText = (diff / origSize * 100).toFixed(1) + '% 절감';
+      } else {
+        rateText = '+' + ((-diff) / origSize * 100).toFixed(1) + '% 증가';
+      }
+
+      var actualMime = blob.type || mime;
+      var ext = getExt(actualMime);
+      var outFilename = getBaseName(origName) + '-compressed.' + ext;
+
+      resultText.textContent = outW + ' × ' + outH + ' px · ' + formatBytes(blob.size) + ' (' + rateText + ')';
+      previewImg.src = outUrl;
+      downloadBtn.href = outUrl;
+      downloadBtn.download = outFilename;
+      resultArea.hidden = false;
+    }, mime, mime === 'image/png' ? undefined : q);
+  }
+
+  dropzone.addEventListener('click', function(){
+    fileInput.click();
+  });
+  dropzone.addEventListener('keydown', function(e){
+    if(e.key === 'Enter' || e.key === ' '){
+      e.preventDefault();
+      fileInput.click();
+    }
+  });
+  fileInput.addEventListener('change', function(){
+    if(fileInput.files && fileInput.files[0]){
+      handleFile(fileInput.files[0]);
+    }
+  });
+
+  ['dragenter', 'dragover'].forEach(function(evt){
+    dropzone.addEventListener(evt, function(e){
+      e.preventDefault();
+      e.stopPropagation();
+      dropzone.classList.add('dragover');
+    });
+  });
+  ['dragleave', 'drop'].forEach(function(evt){
+    dropzone.addEventListener(evt, function(e){
+      e.preventDefault();
+      e.stopPropagation();
+      dropzone.classList.remove('dragover');
+    });
+  });
+  dropzone.addEventListener('drop', function(e){
+    if(e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]){
+      handleFile(e.dataTransfer.files[0]);
+    }
+  });
+
+  qualityInput.addEventListener('input', function(){
+    qualityVal.textContent = qualityInput.value;
+  });
+  formatSelect.addEventListener('change', updateFormatState);
+  compressBtn.addEventListener('click', compress);
+
+  updateFormatState();
+})();
+</script>
+</body></html>
