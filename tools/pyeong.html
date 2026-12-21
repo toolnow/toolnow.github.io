@@ -8,7 +8,22 @@
   gtag('js', new Date());
   gtag('config', 'G-NJL173HHPY');
 </script>
+<link rel="stylesheet" href="/assets/nav.css">
 </head>
-<body><div class="wrap"><p><a href="/tools/">← 도구 모음</a></p><h1>평수 변환기</h1><div class="sub">평과 제곱미터(㎡)를 서로 변환합니다.</div>
+<body>
+<header class="tn-header">
+  <div class="tn-header-in">
+    <a class="tn-brand" href="/"><span class="tn-mark">H</span><span class="tn-brand-text">오늘의 핫클릭</span></a>
+    <nav class="tn-nav" aria-label="주요 메뉴">
+      <a href="/">홈</a>
+      <a href="/kr/">한국어 글</a>
+      <a href="/en/">English</a>
+      <a href="/tools/" aria-current="page">도구</a>
+      <a href="/games/">게임</a>
+      <a href="/ebook/">전자책</a>
+    </nav>
+  </div>
+</header>
+<div class="wrap"><p><a href="/tools/">← 도구 모음</a></p><h1>평수 변환기</h1><div class="sub">평과 제곱미터(㎡)를 서로 변환합니다.</div>
 <div class="card"><label>평</label><input id="p" type="number" oninput="c1()"><label>제곱미터(㎡)</label><input id="m" type="number" oninput="c2()"></div><h2>사용법</h2><p>1평은 약 3.3058㎡입니다. 아파트 전용면적 84㎡는 약 25.4평입니다.</p>
 <p>입력한 내용은 서버로 전송되지 않고 브라우저 안에서만 처리됩니다.</p></div><script>function c1(){document.getElementById('m').value=(document.getElementById('p').value*3.3058).toFixed(2)}function c2(){document.getElementById('p').value=(document.getElementById('m').value/3.3058).toFixed(2)}</script></body></html>

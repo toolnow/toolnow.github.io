@@ -8,7 +8,22 @@
   gtag('js', new Date());
   gtag('config', 'G-NJL173HHPY');
 </script>
+<link rel="stylesheet" href="/assets/nav.css">
 </head>
-<body><div class="wrap"><p><a href="/tools/">← 도구 모음</a></p><h1>색상코드 변환기</h1><div class="sub">HEX와 RGB 색상코드를 서로 변환합니다.</div>
+<body>
+<header class="tn-header">
+  <div class="tn-header-in">
+    <a class="tn-brand" href="/"><span class="tn-mark">H</span><span class="tn-brand-text">오늘의 핫클릭</span></a>
+    <nav class="tn-nav" aria-label="주요 메뉴">
+      <a href="/">홈</a>
+      <a href="/kr/">한국어 글</a>
+      <a href="/en/">English</a>
+      <a href="/tools/" aria-current="page">도구</a>
+      <a href="/games/">게임</a>
+      <a href="/ebook/">전자책</a>
+    </nav>
+  </div>
+</header>
+<div class="wrap"><p><a href="/tools/">← 도구 모음</a></p><h1>색상코드 변환기</h1><div class="sub">HEX와 RGB 색상코드를 서로 변환합니다.</div>
 <div class="card"><label>HEX</label><input id="h" type="text" placeholder="#3182f6" oninput="c1()"><label>RGB</label><input id="r" type="text" placeholder="49, 130, 246" oninput="c2()"><div class="result" id="p">미리보기</div></div><h2>사용법</h2><p>디자인 작업에서 색상코드를 바꿔 쓸 때 사용합니다.</p>
 <p>입력한 내용은 서버로 전송되지 않고 브라우저 안에서만 처리됩니다.</p></div><script>function c1(){var h=document.getElementById('h').value.replace('#','');if(h.length==6){var r=parseInt(h.substr(0,2),16),g=parseInt(h.substr(2,2),16),b=parseInt(h.substr(4,2),16);document.getElementById('r').value=r+', '+g+', '+b;document.getElementById('p').style.background='#'+h}}function c2(){var p=document.getElementById('r').value.split(',').map(Number);if(p.length==3){var h='#'+p.map(function(x){return x.toString(16).padStart(2,'0')}).join('');document.getElementById('h').value=h;document.getElementById('p').style.background=h}}</script></body></html>

@@ -1,0 +1,29 @@
+{
+  "_comment": "Draft topic classification rules for KR blog posts. Original post tags/articleSection are NOT mutated. Cheese can adjust tag lists or explicit_slugs below, then re-run: python3 scripts/sync_site.py",
+  "topics": [
+    {
+      "slug": "money-tax",
+      "name": "돈·세금",
+      "description": "세금·환율·연말정산·연금·최저임금처럼 지갑에 바로 닿는 돈을 숫자로 정리합니다.",
+      "tags": ["돈·세금", "절세·금융", "주식·경제", "연말정산", "세금", "환율"]
+    },
+    {
+      "slug": "subsidy",
+      "name": "지원금",
+      "description": "근로장려금·정부 지원금·정책 수당의 소득 요건과 신청 시점을 공식 자료로 정리합니다.",
+      "tags": ["지원금", "근로장려금", "보조금", "청년지원금", "장려금"]
+    },
+    {
+      "slug": "life-numbers",
+      "name": "생활 숫자",
+      "description": "일상 요금·마일리지·임금·수면 연구처럼 생활 속 숫자와 기준을 정리합니다.",
+      "tags": ["생활 숫자", "건강·수면", "여행", "마일리지", "최저임금"]
+    },
+    {
+      "slug": "ai-sidehustle",
+      "name": "AI·부업",
+      "description": "AI 도구 활용과 부업·수익화 관련 숫자와 실전 비교를 정리합니다.",
+      "tags": ["AI·부업", "IT·AI", "AI", "부업"]
+    }
+  ]
+}

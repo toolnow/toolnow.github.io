@@ -584,7 +584,7 @@ max-width:min(calc(100vw - 24px),348px);
 .ftue-avatar{width:34px;height:34px;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;background:#FFF0E6;border:2px solid #FF6B2B}
 .ftue-bubble-text{font-size:var(--fs-md);line-height:1.25;font-family:var(--font-display);font-weight:400;word-break:keep-all}
 .ftue-skip-btn{
-position:fixed;top:max(12px,env(safe-area-inset-top,12px));right:12px;z-index:970;
+position:fixed;top:max(108px,calc(env(safe-area-inset-top,0px) + 108px));right:20px;z-index:970;
 pointer-events:auto;
 min-height:36px;padding:0 14px;border-radius:999px;
 background:#FFFDF8;color:#2B2118;border:2.5px solid #FFFFFF;
@@ -3832,6 +3832,13 @@ if (ring) {
 ring.style.left = tx + 'px';
 ring.style.top = ty + 'px';
 }
+const headerEl = document.querySelector('.header');
+const headerRect = headerEl && typeof headerEl.getBoundingClientRect === 'function' ? headerEl.getBoundingClientRect() : null;
+const skipBtn = document.getElementById('ftueSkipBtn');
+if (skipBtn && headerRect && headerRect.height > 0) {
+skipBtn.style.top = Math.round(headerRect.bottom + 14) + 'px';
+skipBtn.style.right = Math.max(12, Math.round(vw - headerRect.right + 10)) + 'px';
+}
 const bubble = document.getElementById('ftueBubble');
 const bubbleTxt = document.getElementById('ftueBubbleText');
 if (bubble) {
@@ -3839,10 +3846,8 @@ if (bubbleTxt) { bubbleTxt.textContent = ftueCurrentMsg; } else { bubble.textCon
 const bubbleH = bubble.offsetHeight || 56;
 const idCardEl = document.getElementById('idCard');
 const statsEl = document.querySelector('.id-stats-grid');
-const headerEl = document.querySelector('.header');
 const idRect = idCardEl && typeof idCardEl.getBoundingClientRect === 'function' ? idCardEl.getBoundingClientRect() : null;
 const statsRect = statsEl && typeof statsEl.getBoundingClientRect === 'function' ? statsEl.getBoundingClientRect() : null;
-const headerRect = headerEl && typeof headerEl.getBoundingClientRect === 'function' ? headerEl.getBoundingClientRect() : null;
 const protectedBottom = (statsRect && statsRect.height > 0)
 ? Math.max(statsRect.bottom, idRect ? idRect.bottom : 0)
 : (idRect ? idRect.bottom : 0);
@@ -3858,7 +3863,9 @@ if (!overlapsCard) {
 bubble.style.top = 'auto';
 bubble.style.bottom = Math.min(vh - bubbleH - 12, preferredBottomPx) + 'px';
 } else {
-const safeTop = headerRect ? Math.round(headerRect.bottom + 10) : 12;
+const safeTop = (skipBtn && headerRect && headerRect.height > 0)
+? Math.round(headerRect.bottom + 14 + (skipBtn.offsetHeight || 36) + 8)
+: (headerRect ? Math.round(headerRect.bottom + 10) : 12);
 bubble.style.top = safeTop + 'px';
 bubble.style.bottom = 'auto';
 }

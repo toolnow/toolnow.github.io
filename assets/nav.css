@@ -1,0 +1,186 @@
+/* toolnow shared navigation stylesheet for standalone pages
+   All selectors are strictly prefixed with .tn- to avoid colliding with
+   page-specific .wrap, .nav, header, or button rules. */
+
+.tn-header {
+  --tn-bg: #fbfaf7;
+  --tn-ink: #1a1a1a;
+  --tn-ink-soft: #4a4a4a;
+  --tn-line: #e6e2da;
+  --tn-accent: #b23a2f;
+  --tn-accent-soft: #f6ece9;
+
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  background: var(--tn-bg);
+  background: color-mix(in srgb, var(--tn-bg) 90%, transparent);
+  -webkit-backdrop-filter: saturate(140%) blur(8px);
+  backdrop-filter: saturate(140%) blur(8px);
+  border-bottom: 1px solid var(--tn-line);
+  font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard",
+               "Malgun Gothic", "Noto Sans KR", "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.3;
+  text-align: left;
+}
+
+.tn-header *,
+.tn-header *::before,
+.tn-header *::after {
+  box-sizing: border-box;
+}
+
+@media (prefers-color-scheme: dark) {
+  .tn-header {
+    --tn-bg: #12110f;
+    --tn-ink: #eeeae3;
+    --tn-ink-soft: #cdc7bd;
+    --tn-line: #2e2b27;
+    --tn-accent: #e0685a;
+    --tn-accent-soft: #2a1f1d;
+  }
+}
+
+body.dark .tn-header {
+  --tn-bg: #12110f;
+  --tn-ink: #eeeae3;
+  --tn-ink-soft: #cdc7bd;
+  --tn-line: #2e2b27;
+  --tn-accent: #e0685a;
+  --tn-accent-soft: #2a1f1d;
+}
+
+.tn-header--static {
+  position: static;
+}
+
+.tn-header-in {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 8px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.tn-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--tn-ink);
+  font-weight: 800;
+  font-size: 16px;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+.tn-brand:hover {
+  text-decoration: none;
+  color: var(--tn-ink);
+}
+
+.tn-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: var(--tn-accent);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 900;
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1;
+}
+
+.tn-brand-text {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--tn-ink);
+}
+
+.tn-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  overflow-x: auto;
+  flex-wrap: nowrap;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.tn-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.tn-nav a {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  padding: 5px 9px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--tn-ink-soft);
+  text-decoration: none;
+  line-height: 1.3;
+  transition: color 0.12s ease, background-color 0.12s ease;
+}
+
+.tn-nav a:hover {
+  color: var(--tn-accent);
+  background: var(--tn-accent-soft);
+  text-decoration: none;
+}
+
+.tn-nav a[aria-current="page"] {
+  color: var(--tn-accent);
+  background: var(--tn-accent-soft);
+  font-weight: 700;
+}
+
+.tn-nav a:focus-visible,
+.tn-brand:focus-visible {
+  outline: 2px solid var(--tn-accent);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+@media (max-width: 639px) {
+  .tn-header-in {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+    padding: 8px 14px 8px;
+  }
+
+  .tn-brand,
+  .tn-brand-text {
+    font-size: 15px;
+  }
+
+  .tn-mark {
+    width: 24px;
+    height: 24px;
+    font-size: 13px;
+  }
+
+  .tn-nav {
+    padding-bottom: 2px;
+    gap: 4px;
+  }
+
+  .tn-nav a {
+    font-size: 13px;
+    padding: 5px 8px;
+  }
+}

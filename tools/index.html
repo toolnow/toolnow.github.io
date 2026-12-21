@@ -10,24 +10,29 @@
 <meta property="og:description" content="자동차세 연납 계산기, QR코드 생성기 등 무료 도구를 설치 없이 바로 사용하세요.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://toolnow.github.io/tools/">
+<link rel="stylesheet" href="/assets/nav.css">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;background:#f6f7f9;color:#191f28}
-header{background:#fff;border-bottom:1px solid #e5e8eb}
-.nav{max-width:720px;margin:0 auto;padding:14px 16px;display:flex;align-items:center;gap:18px}
-.logo{font-weight:800;font-size:18px;color:#191f28;text-decoration:none}.logo span{color:#3182f6}
-.nav a.menu{color:#4e5968;text-decoration:none;font-size:14px;font-weight:600}
-.nav a.menu.on{color:#3182f6}
+:root{--bg:#f6f7f9;--card:#fff;--ink:#191f28;--muted:#6b7684;--muted-2:#8b95a1;--border:#eef0f2;--border-hover:#c9ddfb;--shadow:0 1px 4px rgba(0,0,0,.05);--accent:#3182f6}
+@media (prefers-color-scheme: dark){
+  :root{--bg:#12110f;--card:#1a1917;--ink:#eeeae3;--muted:#b4aea4;--muted-2:#9c968c;--border:#2e2b27;--border-hover:#e0685a;--shadow:0 1px 4px rgba(0,0,0,.35);--accent:#e0685a}
+}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;background:var(--bg);color:var(--ink)}
 .wrap{max-width:720px;margin:0 auto;padding:28px 16px 56px}
-h1{font-size:26px;margin:0 0 6px;letter-spacing:-.02em}.sub{color:#6b7684;font-size:14px;margin-bottom:22px;line-height:1.6}
+h1{font-size:26px;margin:0 0 6px;letter-spacing:-.02em}.sub{color:var(--muted);font-size:14px;margin-bottom:22px;line-height:1.6}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:34px 0 12px}
+.sec-head h2{font-size:20px;margin:0;letter-spacing:-.01em}
+.sec-head a{font-size:13.5px;color:var(--accent);text-decoration:none;font-weight:600;white-space:nowrap}
+.sec-head a:hover{text-decoration:underline}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
-a.tool{display:block;background:#fff;border-radius:16px;padding:20px;text-decoration:none;color:inherit;box-shadow:0 1px 4px rgba(0,0,0,.05);border:1px solid #eef0f2}
-a.tool:hover{border-color:#c9ddfb}
+a.tool{display:block;background:var(--card);border-radius:16px;padding:20px;text-decoration:none;color:inherit;box-shadow:var(--shadow);border:1px solid var(--border)}
+a.tool:hover{border-color:var(--border-hover)}
 .tool .icon{font-size:26px;margin-bottom:10px}
-.tool h2{font-size:17px;margin:0 0 6px}
-.tool p{font-size:13.5px;color:#6b7684;line-height:1.6;margin:0}
-.note{font-size:13px;color:#8b95a1;line-height:1.7;margin-top:26px}
-footer{max-width:720px;margin:0 auto;padding:0 16px 40px;font-size:13px;color:#8b95a1}
-footer a{color:#6b7684}
+.tool h2,.tool h3{font-size:17px;margin:0 0 6px}
+.tool p{font-size:13.5px;color:var(--muted);line-height:1.6;margin:0}
+.note{font-size:13px;color:var(--muted-2);line-height:1.7;margin-top:26px}
+footer{max-width:720px;margin:0 auto;padding:0 16px 40px;font-size:13px;color:var(--muted-2);display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}
+footer a{color:var(--muted);text-decoration:none}
+footer a:hover{text-decoration:underline}
 </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-NJL173HHPY"></script>
@@ -39,11 +44,19 @@ footer a{color:#6b7684}
 </script>
 </head>
 <body>
-<header><div class="nav">
-<a class="logo" href="/">tool<span>now</span></a>
-<a class="menu" href="/kr/">블로그</a>
-<a class="menu on" href="/tools/">도구</a>
-</div></header>
+<header class="tn-header">
+  <div class="tn-header-in">
+    <a class="tn-brand" href="/"><span class="tn-mark">H</span><span class="tn-brand-text">오늘의 핫클릭</span></a>
+    <nav class="tn-nav" aria-label="주요 메뉴">
+      <a href="/">홈</a>
+      <a href="/kr/">한국어 글</a>
+      <a href="/en/">English</a>
+      <a href="/tools/" aria-current="page">도구</a>
+      <a href="/games/">게임</a>
+      <a href="/ebook/">전자책</a>
+    </nav>
+  </div>
+</header>
 <div class="wrap">
 <h1>무료 도구 모음</h1>
 <div class="sub">일상에서 자주 찾는 계산과 도구를 설치 없이 바로 사용합니다. 새 도구는 계속 추가됩니다.</div>
@@ -77,12 +90,23 @@ footer a{color:#6b7684}
 <a class="tool" href="/tools/linebreak.html"><div class="icon">📱</div><h2>인스타 줄바꿈 변환기</h2><p>줄바꿈이 유지되게 변환합니다.</p></a>
 <a class="tool" href="/tools/color.html"><div class="icon">🎨</div><h2>색상코드 변환기</h2><p>HEX와 RGB를 서로 변환합니다.</p></a>
 <a class="tool" href="/tools/lotto.html"><div class="icon">🎱</div><h2>로또 번호 생성기</h2><p>로또 번호를 무작위로 뽑습니다.</p></a>
-<a class="tool" href="/games/gomnek-salary/"><div class="icon">🐻</div><h2>곰넥의 월급 강화</h2><p>사원증을 강화해 직급을 올리는 방치형 게임입니다.</p></a>
-<a class="tool" href="/games/fridge-merge/"><div class="icon">🧊</div><h2>냉장고 파먹기 머지</h2><p>재료를 합쳐 한 상을 완성하는 머지 퍼즐입니다.</p></a>
 <a class="tool" href="/tools/pomodoro.html"><div class="icon">🍅</div><h2>뽀모도로 타이머</h2><p>25분 집중 타이머입니다.</p></a>
+</div>
+<div class="sec-head"><h2>웹 게임</h2><a href="/games/">게임 목록 전체 보기 →</a></div>
+<div class="grid">
+<a class="tool" href="/games/gomnek-salary/"><div class="icon">🐻</div><h3>곰넥의 월급 강화</h3><p>사원증을 강화해 직급을 올리는 방치형 게임입니다.</p></a>
+<a class="tool" href="/games/fridge-merge/"><div class="icon">🧊</div><h3>냉장고 파먹기 머지</h3><p>재료를 합쳐 한 상을 완성하는 머지 퍼즐입니다.</p></a>
 </div>
 <p class="note">각 계산기는 간이 계산입니다. 세금, 회사 규정, 개인 조건에 따라 실제 금액과 다를 수 있으니 중요한 결정 전에는 공식 기관 자료로 한 번 더 확인하세요.</p>
 </div>
-<footer><a href="/">toolnow 홈</a> · <a href="/about.html">운영 소개</a> · <a href="/privacy.html">개인정보처리방침</a></footer>
+<footer>
+<a href="/">홈</a> ·
+<a href="/tools/">도구</a> ·
+<a href="/games/">게임</a> ·
+<a href="/ebook/">전자책</a> ·
+<a href="/about.html">운영 소개</a> ·
+<a href="/privacy.html">개인정보처리방침</a> ·
+<a href="/contact.html">문의</a>
+</footer>
 </body>
 </html>

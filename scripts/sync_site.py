@@ -1,0 +1,666 @@
+#!/usr/bin/env python3
+"""Sync toolnow.github.io navigation, topic pages, and sitemap, or check invariants.
+
+Usage:
+  python3 scripts/sync_site.py          # build/sync (default)
+  python3 scripts/sync_site.py --build  # build/sync
+  python3 scripts/sync_site.py --check  # verify links, tags, nav, sitemap, emails
+"""
+
+from __future__ import annotations
+
+import argparse
+import html
+import json
+import os
+import re
+import sys
+import xml.etree.ElementTree as ET
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import urlparse
+
+ROOT = Path(__file__).resolve().parent.parent
+SITE_URL = "https://toolnow.github.io"
+LASTMOD_NEW = "2026-12-21"
+GA_ID = "G-NJL173HHPY"
+ADSENSE_PUB = "ca-pub-2694553387439067"
+CONTACT_FORM_URL = (
+    "https://docs.google.com/forms/d/e/"
+    "1FAIpQLScdqpwgHN504PyEHRrAZAf2QIJmN2fx7eoooh_JvZ176yFseg/viewform"
+)
+
+TOP_NAV_KO = [
+    ("/", "홈", "home"),
+    ("/kr/", "한국어 글", "kr"),
+    ("/en/", "English", "en"),
+    ("/tools/", "도구", "tools"),
+    ("/games/", "게임", "games"),
+    ("/ebook/", "전자책", "ebook"),
+]
+
+TOP_NAV_EN = [
+    ("/", "Home", "home"),
+    ("/kr/", "Korean", "kr"),
+    ("/en/", "English", "en"),
+    ("/tools/", "Tools", "tools"),
+    ("/games/", "Games", "games"),
+    ("/ebook/", "Ebook", "ebook"),
+]
+
+REQUIRED_NAV_HREFS = ["/", "/kr/", "/en/", "/tools/", "/games/", "/ebook/"]
+
+SITEMAP_REQUIRED_NEW = [
+    "/games/",
+    "/ebook/",
+]
+
+EXCLUDED_FROM_NAV_CHECK = {
+    "games/gomnek-salary/index.html",  # preserved uncommitted edit; excluded per brief
+}
+
+STANDALONE_NAV_FILES = [
+    "tools/index.html",
+    "tools/age.html",
+    "tools/car-tax.html",
+    "tools/char-count.html",
+    "tools/color.html",
+    "tools/date-calculator/index.html",
+    "tools/linebreak.html",
+    "tools/lotto.html",
+    "tools/password.html",
+    "tools/percent.html",
+    "tools/pomodoro.html",
+    "tools/pyeong.html",
+    "tools/qr.html",
+    "tools/severance-pay-calculator/index.html",
+    "tools/split.html",
+    "ebook/living-30-sample/index.html",
+    "games/fridge-merge/index.html",
+]
+
+ORIGINAL_SITEMAP_URLS = [
+    f"{SITE_URL}/",
+    f"{SITE_URL}/kr/",
+    f"{SITE_URL}/en/",
+    f"{SITE_URL}/about.html",
+    f"{SITE_URL}/privacy.html",
+    f"{SITE_URL}/contact.html",
+    f"{SITE_URL}/kr/posts/2026-12-18-eitc-2027-expansion/",
+    f"{SITE_URL}/en/posts/2026-12-18-eitc-2027-expansion/",
+    f"{SITE_URL}/kr/posts/2026-12-17-asiana-miles-guide/",
+    f"{SITE_URL}/en/posts/2026-12-17-asiana-miles-guide/",
+    f"{SITE_URL}/kr/posts/2026-12-16-minimum-wage-2027/",
+    f"{SITE_URL}/en/posts/2026-12-16-minimum-wage-2027/",
+    f"{SITE_URL}/kr/posts/2026-12-15-year-end-tax-preview-1218/",
+    f"{SITE_URL}/en/posts/2026-12-15-year-end-tax-preview-1218/",
+    f"{SITE_URL}/kr/posts/2026-12-14-bedtime-rumination/",
+    f"{SITE_URL}/en/posts/2026-12-14-bedtime-rumination/",
+    f"{SITE_URL}/kr/posts/2026-12-13-dec31-car-tax-pension-900/",
+    f"{SITE_URL}/en/posts/2026-12-13-dec31-car-tax-pension-900/",
+    f"{SITE_URL}/kr/posts/2026-12-12-won-yen-820/",
+    f"{SITE_URL}/en/posts/2026-12-12-won-yen-820/",
+    f"{SITE_URL}/kr/posts/2026-12-11-rent-tax-credit-1400/",
+    f"{SITE_URL}/en/posts/2026-12-11-rent-tax-credit-1400/",
+    f"{SITE_URL}/tools/",
+    f"{SITE_URL}/tools/car-tax.html",
+    f"{SITE_URL}/tools/qr.html",
+    f"{SITE_URL}/tools/severance-pay-calculator/",
+    f"{SITE_URL}/tools/date-calculator/",
+    f"{SITE_URL}/tools/char-count.html",
+    f"{SITE_URL}/tools/age.html",
+    f"{SITE_URL}/tools/pyeong.html",
+    f"{SITE_URL}/tools/percent.html",
+    f"{SITE_URL}/tools/password.html",
+    f"{SITE_URL}/tools/split.html",
+    f"{SITE_URL}/tools/linebreak.html",
+    f"{SITE_URL}/tools/color.html",
+    f"{SITE_URL}/tools/lotto.html",
+    f"{SITE_URL}/tools/pomodoro.html",
+    f"{SITE_URL}/games/gomnek-salary/",
+    f"{SITE_URL}/games/fridge-merge/",
+]
+
+
+def load_topics() -> list[dict]:
+    data = json.loads((ROOT / "scripts" / "topics.json").read_text(encoding="utf-8"))
+    return data["topics"]
+
+
+def format_ko_date(iso_date: str) -> str:
+    m = re.match(r"^(\d{4})-(\d{2})-(\d{2})$", iso_date.strip())
+    if not m:
+        return iso_date
+    y, mo, d = int(m.group(1)), int(m.group(2)), int(m.group(3))
+    return f"{y}년 {mo}월 {d}일"
+
+
+def parse_kr_posts() -> list[dict]:
+    posts = []
+    for path in sorted((ROOT / "kr" / "posts").glob("*/index.html")):
+        slug = path.parent.name
+        text = path.read_text(encoding="utf-8")
+        m = re.search(
+            r'<script type="application/ld\+json">(.*?)</script>',
+            text,
+            re.S,
+        )
+        if not m:
+            raise ValueError(f"Missing JSON-LD in {path.relative_to(ROOT)}")
+        ld = json.loads(m.group(1))
+        tags = ld.get("articleSection") or []
+        if isinstance(tags, str):
+            tags = [tags]
+        posts.append(
+            {
+                "slug": slug,
+                "url": f"/kr/posts/{slug}/",
+                "date": ld.get("datePublished", ""),
+                "title": ld.get("headline", slug),
+                "description": ld.get("description", ""),
+                "tags": [str(t).strip() for t in tags],
+            }
+        )
+    posts.sort(key=lambda p: (p["date"], p["slug"]), reverse=True)
+    return posts
+
+
+def match_posts_for_topic(posts: list[dict], topic: dict) -> list[dict]:
+    tag_set = set(topic.get("tags", []))
+    explicit_slugs = set(topic.get("explicit_slugs", []))
+    matched = []
+    for post in posts:
+        if post["slug"] in explicit_slugs or any(t in tag_set for t in post["tags"]):
+            matched.append(post)
+    return matched
+
+
+def render_header(lang: str, active: str | None) -> str:
+    if lang == "en":
+        brand = "Today&#x27;s HotClick"
+        aria = "Primary navigation"
+        items = TOP_NAV_EN
+    else:
+        brand = "오늘의 핫클릭"
+        aria = "주요 메뉴"
+        items = TOP_NAV_KO
+
+    links = []
+    for href, label, key in items:
+        cur = ' aria-current="page"' if active == key else ""
+        links.append(f'      <a href="{href}"{cur}>{label}</a>')
+    links_html = "\n".join(links)
+    return (
+        '<header class="site-header">\n'
+        '  <div class="wrap header-in">\n'
+        f'    <a class="brand" href="/"><span class="mark">H</span><span class="brand-text">{brand}</span></a>\n'
+        f'    <nav class="nav" aria-label="{aria}">\n'
+        f"{links_html}\n"
+        "    </nav>\n"
+        "  </div>\n"
+        "</header>"
+    )
+
+
+def render_footer(lang: str) -> str:
+    if lang == "en":
+        return (
+            '<footer class="site-footer">\n'
+            '  <div class="wrap">\n'
+            '    <p class="f-brand">Today&#x27;s HotClick</p>\n'
+            '    <p class="f-links">\n'
+            '      <a href="/">Home</a>\n'
+            '      <a href="/kr/">Korean</a>\n'
+            '      <a href="/en/">English</a>\n'
+            '      <a href="/tools/">Tools</a>\n'
+            '      <a href="/games/">Games</a>\n'
+            '      <a href="/ebook/">Ebook</a>\n'
+            '      <a href="/about.html">About</a>\n'
+            '      <a href="/privacy.html">Privacy</a>\n'
+            '      <a href="/contact.html">Contact</a>\n'
+            '      <a href="/sitemap.xml">Sitemap</a>\n'
+            "    </p>\n"
+            f'    <p class="f-note">Contact us via the <a href="{CONTACT_FORM_URL}" target="_blank" rel="noopener">contact form</a>.</p>\n'
+            '    <p class="f-copy">© 2026 Today&#x27;s HotClick. Articles summarize published reporting and statistics. Not investment advice.</p>\n'
+            "  </div>\n"
+            "</footer>"
+        )
+    return (
+        '<footer class="site-footer">\n'
+        '  <div class="wrap">\n'
+        '    <p class="f-brand">오늘의 핫클릭</p>\n'
+        '    <p class="f-links">\n'
+        '      <a href="/">홈</a>\n'
+        '      <a href="/kr/">한국어 글</a>\n'
+        '      <a href="/en/">English</a>\n'
+        '      <a href="/tools/">도구</a>\n'
+        '      <a href="/games/">게임</a>\n'
+        '      <a href="/ebook/">전자책</a>\n'
+        '      <a href="/about.html">소개</a>\n'
+        '      <a href="/privacy.html">개인정보처리방침</a>\n'
+        '      <a href="/contact.html">문의</a>\n'
+        '      <a href="/sitemap.xml">Sitemap</a>\n'
+        "    </p>\n"
+        f'    <p class="f-note">문의는 <a href="{CONTACT_FORM_URL}" target="_blank" rel="noopener">문의 폼</a>에서 받습니다.</p>\n'
+        '    <p class="f-copy">© 2026 오늘의 핫클릭. 본문은 공개 보도·통계를 정리한 것이며 투자 권유가 아닙니다.</p>\n'
+        "  </div>\n"
+        "</footer>"
+    )
+
+
+def render_topic_nav(topics: list[dict], active_slug: str | None, extra_class: str = "") -> str:
+    cls = f"topic-nav {extra_class}".strip()
+    parts = []
+    all_cur = ' aria-current="page"' if active_slug == "all" else ""
+    parts.append(f'<a href="/kr/"{all_cur}>전체</a>')
+    for t in topics:
+        cur = ' aria-current="page"' if active_slug == t["slug"] else ""
+        parts.append(f'<a href="/kr/topics/{t["slug"]}/"{cur}>{html.escape(t["name"])}</a>')
+    return f'<nav class="{cls}" aria-label="블로그 주제">{"".join(parts)}</nav>'
+
+
+def render_topic_page(topic: dict, topics: list[dict], posts: list[dict]) -> str:
+    slug = topic["slug"]
+    name = topic["name"]
+    desc = topic["description"]
+    canonical = f"{SITE_URL}/kr/topics/{slug}/"
+    title_esc = html.escape(f"{name} — 오늘의 핫클릭")
+    desc_esc = html.escape(desc)
+    name_esc = html.escape(name)
+
+    json_ld = json.dumps(
+        {
+            "@context": "https://schema.org",
+            "@type": "CollectionPage",
+            "name": f"{name} — 오늘의 핫클릭",
+            "description": desc,
+            "url": canonical,
+            "inLanguage": "ko-KR",
+        },
+        ensure_ascii=False,
+        indent=1,
+    )
+
+    if posts:
+        items = []
+        for p in posts:
+            items.append(
+                f'<li><a href="{p["url"]}">'
+                f'<span class="row-date">{html.escape(format_ko_date(p["date"]))}</span>'
+                f'<span class="row-title">{html.escape(p["title"])}</span>'
+                f'<span class="row-desc">{html.escape(p["description"])}</span>'
+                f"</a></li>"
+            )
+        body_html = f'<ul class="post-list">{"".join(items)}</ul>'
+    else:
+        body_html = (
+            '<section class="empty-topic">'
+            '<span class="status-badge">준비 중</span>'
+            f"<h2>{name_esc} 글을 준비하고 있습니다</h2>"
+            "<p>아직 이 주제로 분류된 발행 글이 없습니다. 새 글이 발행되면 태그 메타데이터에 따라 이 목록에 자동으로 추가됩니다.</p>"
+            '<p><a href="/kr/">전체 한국어 글 보기 →</a></p>'
+            "</section>"
+        )
+
+    return f"""<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title_esc}</title>
+<meta name="description" content="{desc_esc}">
+<link rel="canonical" href="{canonical}">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="google-adsense-account" content="{ADSENSE_PUB}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="오늘의 핫클릭">
+<meta property="og:title" content="{title_esc}">
+<meta property="og:description" content="{desc_esc}">
+<meta property="og:url" content="{canonical}">
+<meta property="og:image" content="{SITE_URL}/assets/images/og-cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="alternate" type="application/rss+xml" title="RSS" href="/feed.xml">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={ADSENSE_PUB}" crossorigin="anonymous"></script>
+<script type="application/ld+json">{json_ld}</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){{dataLayer.push(arguments);}}
+  gtag('js', new Date());
+  gtag('config', '{GA_ID}');
+</script>
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기 / Skip to content</a>
+{render_header("ko", "kr")}
+<main id="main" class="wrap">
+<nav class="crumb"><a href="/">홈</a> › <a href="/kr/">한국어 글</a> › {name_esc}</nav>
+<h1 class="page-title">{name_esc}</h1>
+<p class="lede">{desc_esc}</p>
+{render_topic_nav(topics, slug)}
+{body_html}
+<p class="back"><a href="/kr/">← 한국어 글 전체 목록</a></p>
+</main>
+{render_footer("ko")}
+</body>
+</html>
+"""
+
+
+def replace_header_footer(text: str, lang: str, active: str | None) -> str:
+    header_html = render_header(lang, active)
+    footer_html = render_footer(lang)
+    text_new, h_count = re.subn(
+        r'<header class="site-header">.*?</header>',
+        header_html,
+        text,
+        count=1,
+        flags=re.S,
+    )
+    if h_count != 1:
+        raise ValueError("Expected exactly one <header class=\"site-header\"> block")
+    text_new, f_count = re.subn(
+        r'<footer class="site-footer">.*?</footer>',
+        footer_html,
+        text_new,
+        count=1,
+        flags=re.S,
+    )
+    if f_count != 1:
+        raise ValueError("Expected exactly one <footer class=\"site-footer\"> block")
+    return text_new
+
+
+def inject_or_replace_topic_nav(text: str, nav_html: str, anchor_pattern: str) -> str:
+    existing_re = re.compile(r'<nav class="topic-nav[^"]*"[^>]*>.*?</nav>', re.S)
+    if existing_re.search(text):
+        return existing_re.sub(nav_html, text, count=1)
+    new_text, count = re.subn(
+        anchor_pattern,
+        lambda m: m.group(0) + nav_html,
+        text,
+        count=1,
+        flags=re.S,
+    )
+    if count != 1:
+        raise ValueError(f"Could not find anchor pattern: {anchor_pattern}")
+    return new_text
+
+
+def sync_sitemap(topics: list[dict]) -> None:
+    sitemap_path = ROOT / "sitemap.xml"
+    text = sitemap_path.read_text(encoding="utf-8")
+    existing_locs = set(re.findall(r"<loc>(.*?)</loc>", text))
+
+    # Ensure noindex sample stays excluded
+    if f"{SITE_URL}/ebook/living-30-sample/" in existing_locs:
+        raise ValueError("noindex sample URL should not be in sitemap.xml")
+
+    to_add = []
+    for rel in SITEMAP_REQUIRED_NEW:
+        full = f"{SITE_URL}{rel}"
+        if full not in existing_locs:
+            to_add.append(
+                f"  <url><loc>{full}</loc><lastmod>{LASTMOD_NEW}</lastmod>"
+                f"<changefreq>weekly</changefreq><priority>0.8</priority></url>"
+            )
+    for t in topics:
+        full = f"{SITE_URL}/kr/topics/{t['slug']}/"
+        if full not in existing_locs:
+            to_add.append(
+                f"  <url><loc>{full}</loc><lastmod>{LASTMOD_NEW}</lastmod>"
+                f"<changefreq>weekly</changefreq><priority>0.7</priority></url>"
+            )
+
+    if to_add:
+        block = "\n".join(to_add) + "\n</urlset>"
+        text = re.sub(r"\s*</urlset>\s*$", "\n" + block, text)
+        sitemap_path.write_text(text, encoding="utf-8")
+
+
+def build() -> None:
+    topics = load_topics()
+    posts = parse_kr_posts()
+
+    # 1. Generate topic pages
+    print("Topic classification (from scripts/topics.json):")
+    for topic in topics:
+        matched = match_posts_for_topic(posts, topic)
+        out_path = ROOT / "kr" / "topics" / topic["slug"] / "index.html"
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        out_path.write_text(render_topic_page(topic, topics, matched), encoding="utf-8")
+        print(f"  - {topic['name']} ({topic['slug']}): {len(matched)} posts")
+
+    # 2. Sync headers/footers & topic nav across blog pages
+    blog_targets: list[tuple[str, str, str | None]] = [
+        ("index.html", "ko", "home"),
+        ("kr/index.html", "ko", "kr"),
+        ("en/index.html", "en", "en"),
+        ("about.html", "ko", None),
+        ("contact.html", "ko", None),
+        ("privacy.html", "ko", None),
+        ("404.html", "ko", None),
+        ("games/index.html", "ko", "games"),
+        ("ebook/index.html", "ko", "ebook"),
+    ]
+    for p in sorted((ROOT / "kr" / "posts").glob("*/index.html")):
+        blog_targets.append((str(p.relative_to(ROOT)), "ko", "kr"))
+    for p in sorted((ROOT / "en" / "posts").glob("*/index.html")):
+        blog_targets.append((str(p.relative_to(ROOT)), "en", "en"))
+
+    for rel, lang, active in blog_targets:
+        path = ROOT / rel
+        if not path.exists():
+            print(f"  [skip missing] {rel}")
+            continue
+        text = path.read_text(encoding="utf-8")
+        updated = replace_header_footer(text, lang, active)
+
+        if rel == "index.html":
+            nav_html = "\n  " + render_topic_nav(topics, None, extra_class="topic-strip")
+            updated = inject_or_replace_topic_nav(
+                updated,
+                nav_html,
+                r'<div class="block-head"><h2>최신 글 · 한국어</h2><a class="more" href="/kr/">전체 보기</a></div>',
+            )
+        elif rel == "kr/index.html":
+            nav_html = "\n" + render_topic_nav(topics, "all")
+            updated = inject_or_replace_topic_nav(
+                updated,
+                nav_html,
+                r'<p class="lede">.*?</p>',
+            )
+        elif rel.startswith("kr/posts/") and rel.endswith("/index.html"):
+            nav_html = "\n" + render_topic_nav(topics, None)
+            updated = inject_or_replace_topic_nav(
+                updated,
+                nav_html,
+                r'<nav class="crumb">.*?</nav>',
+            )
+
+        if updated != text:
+            path.write_text(updated, encoding="utf-8")
+
+    # 3. Sync sitemap.xml
+    sync_sitemap(topics)
+    print("Sync complete.")
+
+
+class LinkAndNavParser(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__()
+        self.all_hrefs: list[str] = []
+        self.nav_hrefs: list[str] = []
+        self.stylesheets: list[str] = []
+        self.has_canonical = False
+        self._in_nav = False
+        self._nav_depth = 0
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        ad = dict(attrs)
+        if tag == "a" and ad.get("href"):
+            href = ad["href"]
+            self.all_hrefs.append(href)
+            if self._in_nav:
+                self.nav_hrefs.append(href)
+        elif tag == "link":
+            rel = (ad.get("rel") or "").lower()
+            if rel == "canonical":
+                self.has_canonical = True
+            if rel == "stylesheet" and ad.get("href"):
+                self.stylesheets.append(ad["href"])
+        elif tag == "nav":
+            cls = ad.get("class") or ""
+            if cls in ("nav", "tn-nav") or "tn-nav" in cls.split() or "nav" in cls.split():
+                self._in_nav = True
+                self._nav_depth = 1
+        elif self._in_nav and tag == "nav":
+            self._nav_depth += 1
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag == "nav" and self._in_nav:
+            self._nav_depth -= 1
+            if self._nav_depth <= 0:
+                self._in_nav = False
+
+
+def resolve_local_path(href: str) -> bool:
+    if href.startswith(("http://", "https://", "mailto:", "tel:", "javascript:", "data:", "#")):
+        return True
+    parsed = urlparse(href)
+    path_str = parsed.path
+    if not path_str.startswith("/"):
+        return True
+    if path_str == "/":
+        return (ROOT / "index.html").is_file()
+    target = ROOT / path_str.lstrip("/")
+    if target.is_file():
+        return True
+    if (target / "index.html").is_file():
+        return True
+    return False
+
+
+def check() -> int:
+    topics = load_topics()
+    errors: list[str] = []
+    all_html = sorted(
+        str(p.relative_to(ROOT))
+        for p in ROOT.rglob("*.html")
+        if ".git" not in p.parts
+        and not p.name.startswith("google")
+    )
+
+    blog_pages = {
+        "index.html",
+        "kr/index.html",
+        "en/index.html",
+        "about.html",
+        "contact.html",
+        "privacy.html",
+        "404.html",
+        "games/index.html",
+        "ebook/index.html",
+    }
+    for p in (ROOT / "kr" / "posts").glob("*/index.html"):
+        blog_pages.add(str(p.relative_to(ROOT)))
+    for p in (ROOT / "en" / "posts").glob("*/index.html"):
+        blog_pages.add(str(p.relative_to(ROOT)))
+    for t in topics:
+        blog_pages.add(f"kr/topics/{t['slug']}/index.html")
+
+    email_re = re.compile(r"(@gmail\.|@naver\.|@daum\.|@kakao\.)", re.I)
+
+    for rel in all_html:
+        path = ROOT / rel
+        text = path.read_text(encoding="utf-8")
+
+        parser = LinkAndNavParser()
+        parser.feed(text)
+
+        # 1. Internal links resolve
+        for href in parser.all_hrefs:
+            if href.startswith("/") and not resolve_local_path(href):
+                errors.append(f"[404] {rel}: broken link {href}")
+
+        # 2. GA4 tag on every HTML page
+        if GA_ID not in text:
+            errors.append(f"[GA] {rel}: missing {GA_ID}")
+
+        # 3. Personal emails check
+        if email_re.search(text):
+            errors.append(f"[EMAIL] {rel}: matched personal email domain")
+        for m in re.finditer(r"mailto:", text, re.I):
+            if rel != "tools/qr.html":
+                errors.append(f"[MAILTO] {rel}: unexpected mailto: reference")
+
+        # 4. Blog/listing/topic page checks
+        if rel in blog_pages:
+            if ADSENSE_PUB not in text:
+                errors.append(f"[ADSENSE] {rel}: missing {ADSENSE_PUB}")
+            if not parser.has_canonical:
+                errors.append(f"[CANONICAL] {rel}: missing canonical link")
+            if parser.nav_hrefs[:6] != REQUIRED_NAV_HREFS:
+                errors.append(f"[NAV] {rel}: nav hrefs {parser.nav_hrefs} != {REQUIRED_NAV_HREFS}")
+            if CONTACT_FORM_URL not in text:
+                errors.append(f"[FORM] {rel}: missing Google Form URL")
+
+        # 5. Standalone page checks
+        if rel in STANDALONE_NAV_FILES:
+            if "/assets/nav.css" not in parser.stylesheets:
+                errors.append(f"[CSS] {rel}: missing /assets/nav.css")
+            if parser.nav_hrefs[:6] != REQUIRED_NAV_HREFS:
+                errors.append(f"[NAV] {rel}: nav hrefs {parser.nav_hrefs} != {REQUIRED_NAV_HREFS}")
+
+    # 6. Check sitemap.xml validity and URL coverage
+    sitemap_path = ROOT / "sitemap.xml"
+    try:
+        tree = ET.parse(sitemap_path)
+        ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+        locs = [el.text.strip() for el in tree.findall(".//sm:loc", ns) if el.text]
+        loc_set = set(locs)
+        expected_new = [f"{SITE_URL}/games/", f"{SITE_URL}/ebook/"] + [
+            f"{SITE_URL}/kr/topics/{t['slug']}/" for t in topics
+        ]
+        for url in ORIGINAL_SITEMAP_URLS + expected_new:
+            if url not in loc_set:
+                errors.append(f"[SITEMAP] missing URL {url}")
+        if f"{SITE_URL}/ebook/living-30-sample/" in loc_set:
+            errors.append("[SITEMAP] noindex URL ebook/living-30-sample/ must not be included")
+        sitemap_count = len(locs)
+    except ET.ParseError as exc:
+        errors.append(f"[SITEMAP] invalid XML: {exc}")
+        sitemap_count = 0
+
+    # 7. Ensure excluded gomnek file wasn't accidentally checked/required
+    skipped = [r for r in EXCLUDED_FROM_NAV_CHECK if r in all_html]
+
+    print(f"Checked {len(all_html)} HTML files ({len(blog_pages)} blog/listing/topic, {len(STANDALONE_NAV_FILES)} standalone).")
+    print(f"Skipped nav injection (preserved): {', '.join(skipped) if skipped else 'none'}")
+    print(f"Sitemap URLs: {sitemap_count}")
+    if errors:
+        print(f"FAILED with {len(errors)} error(s):")
+        for e in errors:
+            print("  " + e)
+        return 1
+    print("OK: all checks passed (0 errors).")
+    return 0
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description="Sync or check toolnow.github.io navigation & topics.")
+    group = ap.add_mutually_exclusive_group()
+    group.add_argument("--build", action="store_true", help="Build topic pages and sync nav/sitemap (default).")
+    group.add_argument("--check", action="store_true", help="Verify site invariants without modifying files.")
+    args = ap.parse_args()
+    if args.check:
+        return check()
+    build()
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

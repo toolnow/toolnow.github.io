@@ -8,7 +8,22 @@
   gtag('js', new Date());
   gtag('config', 'G-NJL173HHPY');
 </script>
+<link rel="stylesheet" href="/assets/nav.css">
 </head>
-<body><div class="wrap"><p><a href="/tools/">← 도구 모음</a></p><h1>로또 번호 생성기</h1><div class="sub">로또 6/45 번호를 무작위로 뽑습니다.</div>
+<body>
+<header class="tn-header">
+  <div class="tn-header-in">
+    <a class="tn-brand" href="/"><span class="tn-mark">H</span><span class="tn-brand-text">오늘의 핫클릭</span></a>
+    <nav class="tn-nav" aria-label="주요 메뉴">
+      <a href="/">홈</a>
+      <a href="/kr/">한국어 글</a>
+      <a href="/en/">English</a>
+      <a href="/tools/" aria-current="page">도구</a>
+      <a href="/games/">게임</a>
+      <a href="/ebook/">전자책</a>
+    </nav>
+  </div>
+</header>
+<div class="wrap"><p><a href="/tools/">← 도구 모음</a></p><h1>로또 번호 생성기</h1><div class="sub">로또 6/45 번호를 무작위로 뽑습니다.</div>
 <div class="card"><button onclick="c()">번호 뽑기</button><div class="result" id="r"></div></div><h2>사용법</h2><p>재미로 뽑는 무작위 번호입니다. 당첨 확률은 어떤 번호를 골라도 같습니다.</p>
 <p>입력한 내용은 서버로 전송되지 않고 브라우저 안에서만 처리됩니다.</p></div><script>function c(){var s=new Set();while(s.size<6)s.add(1+Math.floor(Math.random()*45));document.getElementById('r').textContent=[...s].sort(function(a,b){return a-b}).join(' · ')}</script></body></html>

@@ -8,7 +8,22 @@
   gtag('js', new Date());
   gtag('config', 'G-NJL173HHPY');
 </script>
+<link rel="stylesheet" href="/assets/nav.css">
 </head>
-<body><div class="wrap"><p><a href="/tools/">← 도구 모음</a></p><h1>글자수 세기</h1><div class="sub">공백 포함·제외 글자수와 바이트를 바로 셉니다.</div>
+<body>
+<header class="tn-header">
+  <div class="tn-header-in">
+    <a class="tn-brand" href="/"><span class="tn-mark">H</span><span class="tn-brand-text">오늘의 핫클릭</span></a>
+    <nav class="tn-nav" aria-label="주요 메뉴">
+      <a href="/">홈</a>
+      <a href="/kr/">한국어 글</a>
+      <a href="/en/">English</a>
+      <a href="/tools/" aria-current="page">도구</a>
+      <a href="/games/">게임</a>
+      <a href="/ebook/">전자책</a>
+    </nav>
+  </div>
+</header>
+<div class="wrap"><p><a href="/tools/">← 도구 모음</a></p><h1>글자수 세기</h1><div class="sub">공백 포함·제외 글자수와 바이트를 바로 셉니다.</div>
 <div class="card"><label>텍스트</label><textarea id="t" rows="8" oninput="c()"></textarea><div class="result" id="r">0자</div></div><h2>사용법</h2><p>자기소개서, 보고서, SNS 글자수 제한을 확인할 때 붙여넣기만 하면 됩니다.</p>
 <p>입력한 내용은 서버로 전송되지 않고 브라우저 안에서만 처리됩니다.</p></div><script>function c(){var v=document.getElementById('t').value;var no=v.replace(/\s/g,'').length;var bytes=new Blob([v]).size;document.getElementById('r').textContent='공백 포함 '+v.length+'자 · 공백 제외 '+no+'자 · '+bytes+'바이트'}</script></body></html>

@@ -8,7 +8,22 @@
   gtag('js', new Date());
   gtag('config', 'G-NJL173HHPY');
 </script>
+<link rel="stylesheet" href="/assets/nav.css">
 </head>
-<body><div class="wrap"><p><a href="/tools/">← 도구 모음</a></p><h1>뽀모도로 타이머</h1><div class="sub">25분 집중, 5분 휴식 타이머입니다.</div>
+<body>
+<header class="tn-header">
+  <div class="tn-header-in">
+    <a class="tn-brand" href="/"><span class="tn-mark">H</span><span class="tn-brand-text">오늘의 핫클릭</span></a>
+    <nav class="tn-nav" aria-label="주요 메뉴">
+      <a href="/">홈</a>
+      <a href="/kr/">한국어 글</a>
+      <a href="/en/">English</a>
+      <a href="/tools/" aria-current="page">도구</a>
+      <a href="/games/">게임</a>
+      <a href="/ebook/">전자책</a>
+    </nav>
+  </div>
+</header>
+<div class="wrap"><p><a href="/tools/">← 도구 모음</a></p><h1>뽀모도로 타이머</h1><div class="sub">25분 집중, 5분 휴식 타이머입니다.</div>
 <div class="card"><div class="result" id="r">25:00</div><button onclick="s()">시작 / 일시정지</button><button onclick="reset()">초기화</button></div><h2>사용법</h2><p>25분 집중하고 5분 쉬는 뽀모도로 기법용 타이머입니다. 탭을 열어 두면 됩니다.</p>
 <p>입력한 내용은 서버로 전송되지 않고 브라우저 안에서만 처리됩니다.</p></div><script>var left=1500,timer=null;function show(){document.getElementById('r').textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0')}function s(){if(timer){clearInterval(timer);timer=null}else{timer=setInterval(function(){left--;show();if(left<=0){clearInterval(timer);timer=null;alert('25분 집중 완료! 5분 쉬세요.')}},1000)}}function reset(){clearInterval(timer);timer=null;left=1500;show()}</script></body></html>
