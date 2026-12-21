@@ -419,7 +419,7 @@ body.onboarding-active .btn-tactile.coach-focus{box-shadow:inset 0 3px 0 rgba(25
 position:fixed;
 border-radius:20px;
 border:3px solid #FFC524;
-box-shadow:0 0 0 9999px rgba(24,18,12,0.46),0 0 0 4px rgba(255,197,36,0.42);
+box-shadow:0 0 0 9999px rgba(24,18,12,0.34),0 0 0 4px rgba(255,197,36,0.46);
 pointer-events:none;
 transition:left 0.2s cubic-bezier(0.22,1,0.36,1),top 0.2s cubic-bezier(0.22,1,0.36,1),width 0.2s cubic-bezier(0.22,1,0.36,1),height 0.2s cubic-bezier(0.22,1,0.36,1);
 }
@@ -576,12 +576,13 @@ body.onboarding-active.ftue-showing #gomnekPokeHint{display:none !important}
 /* FTUE guide character mini avatar + always-visible skip button */
 .ftue-bubble{
 display:flex;align-items:center;gap:8px;text-align:left;
-padding:10px 14px;border:3px solid #FF6B2B;background:#FFFDF8;color:#2B2118;
-box-shadow:0 4px 0 #B83D0A,0 10px 24px rgba(0,0,0,0.28);
-max-width:min(92vw,344px);
+width:max-content;
+padding:8px 13px;border:3px solid #FF6B2B;background:#FFFDF8;color:#2B2118;
+box-shadow:0 4px 0 #B83D0A,0 10px 24px rgba(0,0,0,0.24);
+max-width:min(calc(100vw - 24px),348px);
 }
-.ftue-avatar{width:36px;height:36px;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;background:#FFF0E6;border:2px solid #FF6B2B}
-.ftue-bubble-text{font-size:var(--fs-md);line-height:1.3;font-family:var(--font-display);font-weight:400}
+.ftue-avatar{width:34px;height:34px;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;background:#FFF0E6;border:2px solid #FF6B2B}
+.ftue-bubble-text{font-size:var(--fs-md);line-height:1.25;font-family:var(--font-display);font-weight:400;word-break:keep-all}
 .ftue-skip-btn{
 position:fixed;top:max(12px,env(safe-area-inset-top,12px));right:12px;z-index:970;
 pointer-events:auto;
@@ -604,199 +605,167 @@ body.dark .ftue-bubble{background:#2C2621;color:#FAF2E6;border-color:#FF7D45}
 .ftue-hand-inner,.ftue-tap-ring,.btn-tactile.combo-hot{animation:none !important}
 }
 
-/* === Mobile one-screen fit (2026-12-20 실기기 피드백) ===
-   핵심 UI(재화·이벤트·캐릭터·카드·액션·하단 탭)가 스크롤 없이 한 화면에 들어오게 압축.
-   플레이 탭은 100dvh 고정 + 내부 flex 축소, 나머지 탭은 내부 스크롤. */
-@media (max-width:600px){
-html,body{height:100%;overflow:hidden}
-.app{height:100vh;height:100dvh;min-height:0;padding:calc(8px + env(safe-area-inset-top,0px)) 10px calc(68px + env(safe-area-inset-bottom,0px));gap:7px;overflow:hidden}
-#mainContent{flex:1 1 auto;min-height:0}
-.view-panel.active{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none}
-.view-panel.active::-webkit-scrollbar{display:none}
-#viewPlay{overflow:hidden;gap:7px}
-.header{padding:8px 10px;gap:6px;flex-shrink:0}
-.brand{gap:8px}
-.brand-icon{width:32px;height:32px;font-size:17px}
-.brand h1{font-size:16px}
-.header-actions{gap:5px}
-.icon-btn{min-width:36px;min-height:36px;font-size:14px;padding:0 6px}
-.resource-bar{gap:6px}
-.res-pill{flex-direction:column;align-items:flex-start;justify-content:center;gap:0;padding:4px 8px;min-width:0}
-.res-label{font-size:9.5px;line-height:1.2;white-space:nowrap}
-.res-val{font-size:clamp(11.5px,3.7vw,14px);line-height:1.25;white-space:nowrap;overflow:visible;text-overflow:clip;letter-spacing:-0.03em;max-width:100%}
-.tutorial-card{padding:7px 10px;flex-shrink:0}
-.event-alert-btn,.flash-alert-btn{min-height:40px;padding:6px 11px;flex-shrink:0}
-.challenge-banner{flex-shrink:0}
-.bottom-nav{bottom:calc(6px + env(safe-area-inset-bottom,0px));padding:5px}
-.nav-btn{min-height:46px;font-size:10.5px;gap:1px}
-.nav-icon{font-size:17px}
-}
-
-@media (max-width:600px){
-.resource-bar{grid-template-columns:minmax(0,1.15fr) minmax(0,0.72fr) minmax(0,1.13fr)}
-.resource-bar.no-stone{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
-.stage-card{flex:1 1 auto;min-height:0;padding:9px 11px;gap:5px;justify-content:center}
-.stage-top-bar{flex-shrink:0}
-.speech-bubble{min-height:30px;padding:5px 11px;font-size:12.5px;flex-shrink:0}
-.gomnek-wrap{width:min(138px,17dvh,38vw);height:min(138px,17dvh,38vw);flex:0 1 auto;min-height:52px}
-.id-card{padding:8px 11px;gap:5px;flex-shrink:0}
-.id-card.no-top{padding-top:8px}
-.id-rank-title{font-size:20px}
-.id-next-arrow{font-size:11px}
-.id-title-row{margin-top:0}
-.id-stat{padding:5px 4px}
-.id-stat-label{font-size:9.5px}
-.id-stat-val{font-size:12px;margin-top:1px}
-.goal-progress-box{padding:4px 0 0;gap:3px}
-.action-card{padding:9px 10px;gap:7px;flex-shrink:0}
-.toggle-row{min-height:44px;padding:6px 11px}
-.toggle-row-title{font-size:12.5px}
-.toggle-row-desc{font-size:10.5px}
-.btn-hero{min-height:54px;font-size:17px}
-.btn-sub-label{font-size:11px}
-.btn-tactile{min-height:48px;font-size:15.5px}
-}
-@media (max-width:600px) and (max-height:740px){
-.gomnek-wrap{width:min(104px,14dvh,32vw);height:min(104px,14dvh,32vw)}
-.btn-hero{min-height:50px}
-.btn-tactile{min-height:44px}
-.toggle-row{min-height:40px}
-}
-
-@media (max-width:600px){
-.res-label{max-width:100%;overflow:hidden;text-overflow:ellipsis}
-}
-@media (max-width:600px) and (max-height:700px){
-.app{padding-bottom:calc(62px + env(safe-area-inset-bottom,0px))}
-.header{padding:7px 10px;gap:5px}
-.icon-btn{min-width:32px;min-height:32px}
-.brand-icon{width:30px;height:30px}
-.nav-btn{min-height:42px}
-.event-alert-btn,.flash-alert-btn{min-height:36px}
-}
-
-@media (max-width:600px) and (max-height:700px){
-.speech-bubble{min-height:26px;font-size:12px;padding:4px 10px}
-.id-rank-title{font-size:18px}
-.toggle-row{min-height:38px}
-.toggle-row-desc{display:none}
-.btn-hero{min-height:48px}
-.btn-tactile{min-height:42px}
-.action-card{padding:8px 10px;gap:6px}
-}
-
-/* === Mobile one-screen polish (2026-12-20 피드백) ===
-   한 화면은 유지하되, 남는 높이를 빈 공간으로 두지 않고 곰넥 크기로 돌린다.
-   스테이지 카드를 컨테이너로 삼아 캐릭터가 실제 남은 높이에 비례해 커지고,
-   이벤트·토글 등으로 화면이 붐비면 같은 비율로 줄어든다. */
-@media (max-width:600px){
-.app{gap:8px;padding-top:calc(10px + env(safe-area-inset-top,0px));padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
-#viewPlay{gap:8px}
-.header{padding:9px 11px;gap:7px;border-radius:20px}
-.brand-icon{width:34px;height:34px}
-.brand h1{font-size:17px}
-.icon-btn{min-width:37px;min-height:37px}
-.res-pill{padding:5px 9px;border-radius:12px}
-.res-label{font-size:10px}
-.res-val{font-size:14px}
-.tutorial-card{padding:8px 11px;border-radius:16px}
-.event-alert-btn,.flash-alert-btn{min-height:42px;border-radius:16px}
-.stage-card{
-flex:1 1 auto;min-height:0;container-type:size;
-padding:14px 12px 12px;gap:6px;justify-content:space-between;border-radius:20px;
-}
-.speech-bubble{
-min-height:34px;max-width:94%;padding:7px 16px;
-font-size:13px;border-radius:999px;flex-shrink:0;
-}
-.gomnek-wrap{
-width:min(200px,52vw,23dvh);height:min(200px,52vw,23dvh);
-width:min(248px,68cqw,max(128px,calc(100cqh - 215px)));height:min(248px,68cqw,max(128px,calc(100cqh - 215px)));
-flex:0 1 auto;min-height:0;margin:0 auto;
-}
-.gomnek-wrap::before{
-content:"";position:absolute;left:50%;top:50%;height:94%;max-width:94%;aspect-ratio:1;
-transform:translate(-50%,-52%);border-radius:50%;
-background:var(--primary-soft);opacity:0.55;z-index:0;pointer-events:none;
-}
-.gomnek-wrap::after{bottom:0;width:64%}
-.id-card{width:100%;margin-top:0;padding:10px 12px 9px;gap:6px;border-radius:16px;flex-shrink:0}
-.id-card.no-top{padding-top:10px}
-.id-rank-title{font-size:22px}
-.id-stat{padding:6px 4px;border-radius:11px}
-.id-stat-label{font-size:10px}
-.id-stat-val{font-size:13px}
-.id-title-pill{padding:3px 9px}
-.goal-progress-box{padding-top:5px;gap:3px}
-.action-card{padding:10px;gap:7px;border-radius:20px}
-.toggle-row{min-height:42px;padding:6px 11px;border-radius:14px}
-.btn-hero{min-height:56px;font-size:17.5px;border-radius:17px}
-.btn-tactile{min-height:48px;font-size:16px;border-radius:15px}
-}
-/* 키 큰 화면: 버튼·카드도 같이 키워 비율 유지 */
-@media (max-width:600px) and (min-height:820px){
-.speech-bubble{min-height:36px;font-size:13.5px}
-.id-card{padding:11px 12px 10px}
-.id-rank-title{font-size:23px}
-.id-stat{padding:7px 4px}
-.btn-hero{min-height:60px}
-.btn-tactile{min-height:52px}
-.toggle-row{min-height:44px}
-}
-/* 짧은 화면: 캐릭터 비율부터 낮춰 한 화면 유지 */
-@media (max-width:600px) and (max-height:740px){
-.stage-card{padding:11px 12px 10px}
-.gomnek-wrap{width:min(220px,64cqw,max(124px,calc(100cqh - 205px)));height:min(220px,64cqw,max(124px,calc(100cqh - 205px)))}
-.btn-hero{min-height:52px}
-.btn-tactile{min-height:46px}
-.toggle-row{min-height:40px}
-}
-@media (max-width:600px) and (max-height:700px){
-.gomnek-wrap{width:min(200px,62cqw,max(112px,calc(100cqh - 182px)));height:min(200px,62cqw,max(112px,calc(100cqh - 182px)))}
-.speech-bubble{min-height:28px;padding:5px 13px;font-size:12.5px}
-.id-rank-title{font-size:19px}
-.btn-hero{min-height:50px}
-.btn-tactile{min-height:44px}
-}
-@media (max-width:600px) and (max-height:640px){
-.header{padding:7px 10px;gap:5px}
-.gomnek-wrap{width:min(180px,58cqw,max(96px,calc(100cqh - 166px)));height:min(180px,58cqw,max(96px,calc(100cqh - 166px)))}
-.id-card{padding:8px 10px;gap:4px}
-.id-stat{padding:4px}
-.btn-hero{min-height:48px}
-.btn-tactile{min-height:42px}
-.toggle-row{min-height:36px}
-.action-card{padding:8px 9px;gap:6px}
-}
-
-/* === Bottom clearance & responsive stage floor (2026-12-20 fix) ===
-   하단 '일해서 돈 벌기' 버튼(#workBtn)이 탭바(#bottomNav)에 가려지지 않도록
-   탭바 여백을 확보하고, stage-card의 size containment/축소로 사원증 하단이
-   잘리거나 스크롤이 막히지 않게 자연 높이 + #viewPlay 스크롤을 보장한다. */
+/* === Unified One-Screen Redesign (2026-12-21) ===
+   모바일(<=600px)에서 390x700·390x844 모두 스크롤 없이 한 화면에 모든 핵심 UI를 담는다.
+   - 정보(사원증 비용·확률·실패 패널티·다음 목표·보호석 설명)는 숨기지 않고 유지.
+   - 곰넥 캐릭터를 크게·균형 있게 배치하고, 여유 높이에서는 중앙 수직 히어로 구성.
+   - 진행 막대 대비 강화 + 퍼센트 표기.
+   - FTUE 툴팁이 사원증 하단 값(.id-stats-grid)을 가리지 않도록 전용 여백 + 충돌 회피.
+   - 데스크톱(>600px)은 order:-1로 기존 세로 구성을 그대로 유지. */
+.stage-hero{width:100%;display:flex;flex-direction:column;align-items:center;gap:10px}
+.stage-hero-side{width:100%;display:flex;flex-direction:column;align-items:center;gap:10px;order:-1}
 .app{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 body.stage-0 .app,body.stage-1 .app{padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}
+body.ftue-showing #viewPlay.view-panel.active{animation:none}
+
 @media (max-width:600px){
-.app{padding-bottom:calc(82px + env(safe-area-inset-bottom,0px))}
-body.stage-0 .app,body.stage-1 .app{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px))}
-#viewPlay{overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:8px}
-#viewPlay::-webkit-scrollbar{display:none}
-.action-card{padding-bottom:12px}
-/* stage-card는 내용 높이를 무시하는 container-type:size와 축소(flex-shrink:1)를 해제해 사원증 전체를 보장 */
-.stage-card{container-type:normal;flex:1 0 auto;min-height:auto;justify-content:center;padding:12px 12px 11px;gap:6px}
-/* gomnek never collapse: 캐릭터 최소 크기(96px)는 보장하되 뷰포트 높이에 맞춰 비례 축소 */
-.gomnek-wrap{flex:0 0 auto !important;min-width:96px;min-height:96px;width:clamp(96px,16dvh,148px);height:clamp(96px,16dvh,148px)}
+html,body{height:100%;overflow:hidden}
+.app{height:100vh;height:100dvh;min-height:0;overflow:hidden;padding:calc(7px + env(safe-area-inset-top,0px)) 10px calc(68px + env(safe-area-inset-bottom,0px));gap:6px}
+body.stage-0 .app,body.stage-1 .app{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+#mainContent{flex:1 1 auto;min-height:0;gap:6px !important}
+.view-panel.active{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.view-panel.active::-webkit-scrollbar{display:none}
+#viewPlay{gap:6px;padding-bottom:4px}
+
+.header{padding:6px 10px;gap:5px;border-radius:17px;flex-shrink:0}
+.brand{gap:8px}
+.brand-icon{width:30px;height:30px;font-size:16px}
+.brand h1{font-size:16.5px}
+.header-actions{gap:5px}
+.icon-btn{min-width:34px;min-height:34px;font-size:14px;padding:0 6px}
+.resource-bar{grid-template-columns:minmax(0,1.15fr) minmax(0,0.72fr) minmax(0,1.13fr);gap:6px}
+.resource-bar.no-stone{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+.res-pill{flex-direction:column;align-items:flex-start;justify-content:center;gap:0;padding:4px 8px;border-width:1.5px;border-radius:11px;min-width:0}
+.res-label{font-size:9.5px;line-height:1.15;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.res-val{font-size:clamp(11.5px,3.7vw,14px);line-height:1.2;white-space:nowrap;overflow:visible;text-overflow:clip;letter-spacing:-0.03em;max-width:100%}
+
+.tutorial-card{padding:6px 10px;border-radius:14px;flex-shrink:0}
+.event-alert-btn,.flash-alert-btn{min-height:34px;padding:4px 10px;font-size:11.5px;border-radius:13px;flex-shrink:0}
+.challenge-banner{padding:6px 10px;gap:4px;border-radius:15px;flex-shrink:0}
+.challenge-title{font-size:12.5px;line-height:1.2}
+.challenge-sub{font-size:10.5px;line-height:1.2;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.challenge-mini-btn{min-height:26px;padding:0 8px;font-size:10.5px}
+.challenge-bar{height:7px;background:#E6D2BE;border:1px solid #C8B096}
+body.dark .challenge-bar{background:#181410;border-color:#5C4E41}
+.bottom-nav{bottom:calc(6px + env(safe-area-inset-bottom,0px));padding:5px;border-width:2px;border-radius:18px}
+.nav-btn{min-height:45px;font-size:10.5px;gap:1px;border-radius:12px}
+.nav-icon{font-size:17px}
+
+.stage-card{container-type:normal;position:relative;flex:1 0 auto;min-height:0;justify-content:center;padding:10px 11px;gap:8px;border-width:2px;border-radius:18px}
+.stage-hero{flex-direction:column;align-items:center;justify-content:center;gap:6px;flex:0 0 auto;width:100%}
+.stage-hero-side{order:0;flex:0 0 auto;width:100%;min-width:0;align-items:center;justify-content:center;gap:0}
+body.stage-0.onboarding-active.ftue-showing .stage-hero-side{display:none}
+body.stage-0.onboarding-active.ftue-showing .stage-card{padding-bottom:74px}
+.stage-top-bar{position:absolute;top:8px;left:10px;right:10px;flex-shrink:0;gap:6px;min-height:0;z-index:3;pointer-events:none}
+.stage-top-bar>*{pointer-events:auto}
+.stage-rank-tag.streak-pill{font-size:10.5px;padding:2px 7px;white-space:nowrap}
+.stage-speed-pill{min-height:26px;padding:0 9px;font-size:10.5px;white-space:nowrap;margin-left:auto}
+.speech-bubble{min-height:28px;max-width:100%;width:auto;padding:5px 12px;font-size:12px;line-height:1.25;text-align:center;justify-content:center;border-radius:14px;flex-shrink:0;word-break:keep-all}
+.speech-bubble::after{bottom:auto;top:-6px;left:50%;transform:translateX(-50%) rotate(45deg);width:10px;height:10px;border-right:0;border-bottom:0;border-left:2px solid;border-top:2px solid;border-left-color:inherit;border-top-color:inherit}
+
+.gomnek-wrap{flex:0 0 auto !important;min-width:96px;min-height:96px;width:clamp(176px,24dvh,206px);height:clamp(176px,24dvh,206px);margin:0}
+body.stage-0 .gomnek-wrap{width:clamp(206px,27.5dvh,236px);height:clamp(206px,27.5dvh,236px)}
+body.stage-3 .stage-card{padding:8px 10px;gap:6px}
+body.stage-3 .gomnek-wrap{width:clamp(146px,18.5dvh,162px);height:clamp(146px,18.5dvh,162px)}
+body.stage-3.has-alert-banner .gomnek-wrap{width:clamp(124px,16dvh,140px);height:clamp(124px,16dvh,140px)}
+body.stage-3.has-alert-banner .id-card{padding:6px 9px;gap:3.5px}
+body.stage-3.has-alert-banner .action-card{padding:6px 9px 8px;gap:5px}
+body.stage-3.has-alert-banner .btn-hero{min-height:48px;padding:3px 9px}
+body.stage-3.has-alert-banner .btn-tactile{min-height:42px;padding:2px 9px}
+.gomnek-wrap::before{content:"";position:absolute;left:50%;top:50%;height:92%;max-width:92%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:var(--primary-soft);opacity:0.9;z-index:0;pointer-events:none}
+.gomnek-wrap::after{bottom:2px;width:62%}
+
+.id-card{width:100%;margin-top:0;padding:8px 10px 8px;gap:5px;border-width:2px;border-top-width:5px;border-radius:14px;flex-shrink:0}
+.id-card::before{display:none}
+.id-card.no-top{padding-top:8px}
+.id-chip{font-size:9.5px;padding:1px 7px}
+.id-max{font-size:10.5px}
+.id-rank-title{font-size:21px;line-height:1.15;gap:6px}
+.id-level-badge{font-size:16px;padding:0 7px;border-radius:8px}
+.id-next-arrow{font-size:11px}
+.id-title-row{margin-top:0;flex-wrap:nowrap;gap:5px}
+.id-title-pill{padding:2px 8px;font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:0 1 auto}
+.buff-pill{padding:2px 7px;font-size:10px;flex-shrink:0}
+.id-stats-grid{gap:5px}
+.id-stat{padding:5px 4px;border-radius:10px}
+.id-stat-label{font-size:9.5px;line-height:1.15}
+.id-stat-val{font-size:12.5px;line-height:1.2;margin-top:1px}
+.goal-progress-box{padding:5px 0 0;gap:4px}
+.goal-progress-top{font-size:11px;line-height:1.2}
+.goal-progress-remain{font-weight:900;font-variant-numeric:tabular-nums;color:var(--primary)}
+.goal-progress-bar{height:10px;background:#E2D5C2;border:1.5px solid #BBA68A;border-radius:999px;overflow:hidden;box-shadow:inset 0 1px 2px rgba(43,33,24,0.16)}
+body.dark .goal-progress-bar{background:#14110E;border-color:#5C4E41;box-shadow:inset 0 1px 2px rgba(0,0,0,0.45)}
+.goal-progress-fill{height:100%;background:var(--primary);border-radius:999px;box-shadow:inset 0 2px 0 rgba(255,255,255,0.42),inset 0 -1.5px 0 rgba(184,61,10,0.38);transition:width 0.35s ease}
+
+.action-card{padding:7px 10px 9px;gap:6px;border-width:2px;border-radius:18px;flex-shrink:0}
+.toggle-row{min-height:36px;padding:4px 10px;border-radius:12px;gap:8px}
+.toggle-row-title{font-size:12px;line-height:1.2}
+.toggle-row-desc{display:block;font-size:10px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.switch-input{width:20px;height:20px}
+.btn-hero{min-height:52px;font-size:17px;border-radius:15px;padding:3px 10px;gap:1px;margin-bottom:2px}
+.btn-hero .btn-sub-label{font-size:11px;line-height:1.15}
+.btn-tactile{min-height:44px;font-size:14.5px;border-radius:13px;padding:2px 10px;gap:1px;line-height:1.15}
+.work-combo-row{font-size:10.5px;gap:6px;line-height:1.1}
+.combo-dot{width:8px;height:8px}
 }
+
 @media (max-width:600px) and (max-height:740px){
-.gomnek-wrap{width:clamp(96px,14dvh,118px);height:clamp(96px,14dvh,118px)}
+.app{padding:calc(6px + env(safe-area-inset-top,0px)) 10px calc(58px + env(safe-area-inset-bottom,0px));gap:5px}
+body.stage-0 .app,body.stage-1 .app{padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+#mainContent,#viewPlay{gap:5px !important}
+#viewPlay{padding-bottom:4px}
+.header{padding:5px 9px;gap:4px;border-radius:15px}
+.brand-icon{width:27px;height:27px;font-size:14.5px}
+.brand h1{font-size:15.5px}
+.icon-btn{min-width:30px;min-height:30px;font-size:13px}
+.res-pill{padding:3px 7px;border-radius:10px}
+.res-val{font-size:clamp(11px,3.5vw,13.5px)}
+.bottom-nav{bottom:calc(4px + env(safe-area-inset-bottom,0px));padding:4px;border-radius:16px}
+.nav-btn{min-height:40px;font-size:10px}
+.nav-icon{font-size:15.5px}
+.event-alert-btn,.flash-alert-btn{min-height:30px;padding:3px 9px;font-size:11px;border-radius:12px}
+.challenge-banner{padding:5px 9px;gap:3px;border-radius:13px}
+.challenge-title{font-size:12px}
+.challenge-sub{font-size:10px}
+.challenge-bar{height:6px}
+.stage-card{padding:7px 10px;gap:6px;border-radius:16px}
+body.stage-0.onboarding-active.ftue-showing .stage-card{padding-bottom:74px}
+body.stage-0 .gomnek-wrap{width:clamp(178px,26.5dvh,198px);height:clamp(178px,26.5dvh,198px)}
+.gomnek-wrap{width:clamp(150px,22.5dvh,172px);height:clamp(150px,22.5dvh,172px)}
+body.stage-3 .stage-hero{flex-direction:row;align-items:center;justify-content:center;gap:9px}
+body.stage-3 .stage-hero-side{flex:1 1 0;align-items:stretch;gap:5px}
+body.stage-3 .stage-top-bar{position:static;justify-content:flex-end;pointer-events:auto}
+body.stage-3 .speech-bubble{text-align:left;justify-content:flex-start;padding:5px 10px}
+body.stage-3 .speech-bubble::after{top:50%;bottom:auto;left:-6px;transform:translateY(-50%) rotate(45deg);border-top:0;border-right:0;border-left:2px solid;border-bottom:2px solid;border-left-color:inherit;border-bottom-color:inherit}
+body.stage-3 .stage-card{padding:6px 9px;gap:5px}
+body.stage-3 .gomnek-wrap{width:clamp(128px,19dvh,138px);height:clamp(128px,19dvh,138px)}
+body.stage-3.has-alert-banner .gomnek-wrap{width:clamp(112px,16.5dvh,120px);height:clamp(112px,16.5dvh,120px)}
+body.stage-3 .id-card{padding:5px 9px;gap:3px}
+body.stage-3 .action-card{padding:5px 9px 7px;gap:5px}
+body.stage-3 .toggle-row{min-height:31px;padding:2px 9px}
+body.stage-3 .btn-hero{min-height:46px;font-size:15.5px;padding:2px 8px;margin-bottom:1px}
+body.stage-3 .btn-tactile{min-height:40px;font-size:13.5px;padding:1px 8px}
+body.stage-3.has-alert-banner .challenge-banner{padding:4px 9px;gap:2px}
+body.stage-3.has-alert-banner .event-alert-btn,body.stage-3.has-alert-banner .flash-alert-btn{min-height:28px;padding:2px 9px}
+.speech-bubble{min-height:26px;padding:4px 10px;font-size:11.5px}
+.id-card{padding:6px 9px;gap:3.5px;border-radius:13px}
+.id-card.no-top{padding-top:6px}
+.id-rank-title{font-size:19px}
+.id-level-badge{font-size:14.5px}
+.id-stat{padding:3.5px 3px;border-radius:9px}
+.goal-progress-box{padding:4px 0 0;gap:3px}
+.goal-progress-bar{height:9px}
+.action-card{padding:6px 9px 8px;gap:5px;border-radius:16px}
+.toggle-row{min-height:33px;padding:3px 9px}
+.btn-hero{min-height:46px;font-size:16px;padding:2px 8px;margin-bottom:1px}
+.btn-tactile{min-height:40px;font-size:14px;padding:1px 8px}
 }
-@media (max-width:600px) and (max-height:700px){
-.app{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
-.stage-card{padding:10px 11px 10px;gap:5px}
-.gomnek-wrap{width:clamp(96px,13.5dvh,108px);height:clamp(96px,13.5dvh,108px)}
-}
+
 @media (max-width:600px) and (max-height:640px){
-.stage-card{padding:9px 10px 9px;gap:4px}
-.gomnek-wrap{width:96px;height:96px}
+.gomnek-wrap,body.stage-3 .gomnek-wrap{width:96px;height:96px}
+.stage-card{padding:6px 9px;gap:5px}
+.btn-hero{min-height:46px}
+.btn-tactile{min-height:40px}
 }
 </style>
 </head>
@@ -878,6 +847,11 @@ body.stage-0 .app,body.stage-1 .app{padding-bottom:calc(14px + env(safe-area-ins
 <section class="stage-card">
 <div id="stageFlash" class="stage-flash" aria-hidden="true"></div>
 <div id="stageFxLayer" class="stage-fx-layer" aria-hidden="true"><div id="stageParticlesBucket" class="fx-particles-bucket"></div></div>
+<div class="stage-hero">
+<div id="gomnekWrap" class="gomnek-wrap" role="button" tabindex="0" aria-label="곰넥 캐릭터 (눌러서 응원하기)">
+<span id="gomnekPokeHint" class="gomnek-poke-hint" aria-hidden="true">톡! 눌러보기</span>
+</div>
+<div class="stage-hero-side">
 <div id="stageTopBar" class="stage-top-bar empty">
 <span id="rankFloatBadge" class="stage-rank-tag streak-pill" style="display:none;">🔥 2연속</span>
 <button id="fastModeBtn" class="stage-speed-pill" type="button" aria-pressed="false" aria-keyshortcuts="F" style="display:none;">
@@ -885,8 +859,7 @@ body.stage-0 .app,body.stage-1 .app{padding-bottom:calc(14px + env(safe-area-ins
 </button>
 </div>
 <div id="speechBubble" class="speech-bubble" aria-live="polite" aria-atomic="true">오늘도 월급 지키러 출근했어요!</div>
-<div id="gomnekWrap" class="gomnek-wrap" role="button" tabindex="0" aria-label="곰넥 캐릭터 (눌러서 응원하기)">
-<span id="gomnekPokeHint" class="gomnek-poke-hint" aria-hidden="true">톡! 눌러보기</span>
+</div>
 </div>
 <div id="idCard" class="id-card no-top">
 <div id="idCardTop" class="id-card-top hidden">
@@ -3604,6 +3577,8 @@ const body = document.body;
 if (body && body.classList) {
 body.classList.toggle('stage-0', stage === 0);
 body.classList.toggle('stage-1', stage === 1);
+body.classList.toggle('stage-2', stage === 2);
+body.classList.toggle('stage-3', stage >= 3);
 body.classList.toggle('on-play', activeView === 'play');
 }
 const resBar = document.getElementById('resourceBar');
@@ -3665,11 +3640,10 @@ showToast('🛡️ [보호석 쓰기] 열림! +6부터 실패해도 하락을 �
 }
 lastUnlockedStage = stage;
 }
-function updateTutorialAndGoals() {
+function maybeGrantTutorialReward() {
 const step1 = state.stats.totalTries >= 1;
 const step2 = state.stats.totalClicks >= 1;
 const step3 = state.stats.totalTries >= 2 || state.maxLevel >= 2;
-const doneCount = (step1 ? 1 : 0) + (step2 ? 1 : 0) + (step3 ? 1 : 0);
 const allDone = step1 && step2 && step3;
 if (allDone && state.tutorial && !state.tutorial.rewardClaimed && !isInitialRender) {
 state.tutorial.rewardClaimed = true;
@@ -3689,6 +3663,14 @@ bumpValue('stoneVal');
 showToast('🎉 첫 걸음 완료! 보너스 +150G · 🛡️ 보호석 1개를 드렸어요!');
 trackEvent('tutorial_complete', { game: 'salary_enhance' });
 }
+}
+function updateTutorialAndGoals() {
+const step1 = state.stats.totalTries >= 1;
+const step2 = state.stats.totalClicks >= 1;
+const step3 = state.stats.totalTries >= 2 || state.maxLevel >= 2;
+const doneCount = (step1 ? 1 : 0) + (step2 ? 1 : 0) + (step3 ? 1 : 0);
+const allDone = step1 && step2 && step3;
+maybeGrantTutorialReward();
 const tutCard = document.getElementById('tutorialCard');
 const shouldHide = Boolean(!tutorialReopened && (state.tutorial.dismissed || allDone));
 if (tutCard) {
@@ -3766,6 +3748,12 @@ attendEl.classList.add('coach-focus');
 attendEl.setAttribute('data-coach', '👆 받기!');
 }
 }
+const flEl = document.getElementById('flashEventAlertBtn');
+const evEl = document.getElementById('eventAlertBtn');
+const hasAlert = Boolean((flEl && flEl.style.display !== 'none') || (evEl && evEl.style.display !== 'none'));
+if (document.body && document.body.classList) {
+document.body.classList.toggle('has-alert-banner', hasAlert);
+}
 updateFtueOverlay(onboardingActive, activeStep, allDone);
 const goalLabel = document.getElementById('goalProgressLabel');
 const goalRemain = document.getElementById('goalProgressRemain');
@@ -3791,7 +3779,7 @@ break;
 const pct = Math.max(0, Math.min(100, Math.round(((refLv - prevMs) / (nextMs - prevMs)) * 100)));
 const remain = nextMs - refLv;
 goalLabel.textContent = '🎯 다음 목표: ' + RANKS[nextMs].name + ' (+' + nextMs + ')';
-goalRemain.textContent = remain + '단계 남음';
+goalRemain.textContent = pct + '% · ' + remain + '단계 남음';
 goalFill.style.width = pct + '%';
 if (goalBar) goalBar.setAttribute('aria-valuenow', String(pct));
 }
@@ -3801,6 +3789,13 @@ let ftueTouchTimer = null;
 let ftueRaf = 0;
 let ftueCurrentTarget = null;
 let ftueCurrentMsg = '';
+function scheduleFtueReposition() {
+if (ftueRaf || typeof requestAnimationFrame !== 'function') return;
+ftueRaf = requestAnimationFrame(function () {
+ftueRaf = 0;
+positionFtueOverlay();
+});
+}
 function positionFtueOverlay() {
 const layer = document.getElementById('ftueLayer');
 if (!layer || !layer.classList || !layer.classList.contains('active')) return;
@@ -3825,8 +3820,8 @@ spot.style.top = Math.max(4, rect.top - pad) + 'px';
 spot.style.width = Math.min(vw - 8, rect.width + pad * 2) + 'px';
 spot.style.height = Math.min(vh - 8, rect.height + pad * 2) + 'px';
 }
-const tx = Math.max(28, Math.min(vw - 28, rect.left + rect.width * 0.52));
-const ty = Math.max(24, Math.min(vh - 24, rect.top + rect.height * 0.56));
+const tx = Math.max(28, Math.min(vw - 28, rect.left + rect.width * 0.78));
+const ty = Math.max(24, Math.min(vh - 24, rect.top + rect.height * 0.62));
 const hand = document.getElementById('ftueHand');
 if (hand) {
 hand.style.left = tx + 'px';
@@ -3841,13 +3836,32 @@ const bubble = document.getElementById('ftueBubble');
 const bubbleTxt = document.getElementById('ftueBubbleText');
 if (bubble) {
 if (bubbleTxt) { bubbleTxt.textContent = ftueCurrentMsg; } else { bubble.textContent = ftueCurrentMsg; }
+const bubbleH = bubble.offsetHeight || 56;
+const idCardEl = document.getElementById('idCard');
+const statsEl = document.querySelector('.id-stats-grid');
+const headerEl = document.querySelector('.header');
+const idRect = idCardEl && typeof idCardEl.getBoundingClientRect === 'function' ? idCardEl.getBoundingClientRect() : null;
+const statsRect = statsEl && typeof statsEl.getBoundingClientRect === 'function' ? statsEl.getBoundingClientRect() : null;
+const headerRect = headerEl && typeof headerEl.getBoundingClientRect === 'function' ? headerEl.getBoundingClientRect() : null;
+const protectedBottom = (statsRect && statsRect.height > 0)
+? Math.max(statsRect.bottom, idRect ? idRect.bottom : 0)
+: (idRect ? idRect.bottom : 0);
 const placeBelow = rect.top < 120;
 if (placeBelow) {
-bubble.style.top = Math.min(vh - 90, rect.bottom + 20) + 'px';
+bubble.style.top = Math.min(vh - bubbleH - 12, rect.bottom + 14) + 'px';
 bubble.style.bottom = 'auto';
 } else {
+const preferredBottomPx = vh - rect.top + 14;
+const preferredTop = vh - preferredBottomPx - bubbleH;
+const overlapsCard = protectedBottom > 0 && preferredTop < protectedBottom + 8;
+if (!overlapsCard) {
 bubble.style.top = 'auto';
-bubble.style.bottom = Math.min(vh - 80, vh - rect.top + 18) + 'px';
+bubble.style.bottom = Math.min(vh - bubbleH - 12, preferredBottomPx) + 'px';
+} else {
+const safeTop = headerRect ? Math.round(headerRect.bottom + 10) : 12;
+bubble.style.top = safeTop + 'px';
+bubble.style.bottom = 'auto';
+}
 }
 }
 }
@@ -3911,6 +3925,7 @@ ftueCurrentMsg = msg;
 layer.classList.add('active');
 if (document.body && document.body.classList) document.body.classList.add('ftue-showing');
 positionFtueOverlay();
+scheduleFtueReposition();
 }
 function updateAllUI() {
 checkDailyReset();
@@ -3938,7 +3953,7 @@ if (hapticBtn) {
 hapticBtn.textContent = state.settings.hapticOn ? '📳 진동 피드백: ON' : '📴 진동 피드백: OFF';
 hapticBtn.setAttribute('aria-pressed', state.settings.hapticOn ? 'true' : 'false');
 }
-updateTutorialAndGoals();
+maybeGrantTutorialReward();
 updateSaveStatusUI();
 document.getElementById('goldVal').textContent = formatNum(state.gold) + 'G';
 document.getElementById('stoneVal').textContent = formatNum(state.stones) + '개';
@@ -4155,6 +4170,7 @@ dirtyTabs.ranks = true;
 dirtyTabs.titles = true;
 dirtyTabs.card = true;
 renderActiveTab(cachedLeagueSnap);
+updateTutorialAndGoals();
 }
 function renderMissions() {
 const attendBtn = document.getElementById('attendClaimBtn');
@@ -5371,8 +5387,8 @@ renderStatsAndCard();
 dirtyTabs.card = false;
 }
 }
-updateTutorialAndGoals();
 window.scrollTo({ top: 0, behavior: 'auto' });
+updateTutorialAndGoals();
 if (moveFocus && activeBtn && typeof activeBtn.focus === 'function') {
 activeBtn.focus();
 }
@@ -5414,15 +5430,23 @@ layer.classList.remove('ftue-touching');
 positionFtueOverlay();
 }, 480);
 }, { passive: true });
-const scheduleFtueReposition = function () {
-if (ftueRaf || typeof requestAnimationFrame !== 'function') return;
-ftueRaf = requestAnimationFrame(function () {
-ftueRaf = 0;
-positionFtueOverlay();
-});
-};
 window.addEventListener('resize', scheduleFtueReposition, { passive: true });
 window.addEventListener('scroll', scheduleFtueReposition, { passive: true });
+if (document.fonts && document.fonts.ready && typeof document.fonts.ready.then === 'function') {
+document.fonts.ready.then(scheduleFtueReposition);
+}
+if (typeof ResizeObserver === 'function') {
+const ftueRo = new ResizeObserver(function () {
+const layer = document.getElementById('ftueLayer');
+if (layer && layer.classList && layer.classList.contains('active')) {
+scheduleFtueReposition();
+}
+});
+const appEl = document.querySelector('.app');
+const enhEl = document.getElementById('enhanceBtn');
+if (appEl) ftueRo.observe(appEl);
+if (enhEl) ftueRo.observe(enhEl);
+}
 function bindPressSquash(btn, soundFn) {
 if (!btn) return;
 const release = function () { btn.classList.remove('is-pressed'); };
