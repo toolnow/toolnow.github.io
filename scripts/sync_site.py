@@ -40,12 +40,24 @@ TOP_NAV_KO = [
     ("/", "홈", "home"),
     ("/kr/", "한국어 글", "kr"),
     ("/en/", "English", "en"),
+]
+
+TOP_NAV_EN = [
+    ("/", "Home", "home"),
+    ("/kr/", "Korean", "kr"),
+    ("/en/", "English", "en"),
+]
+
+SECTION_NAV_KO = [
+    ("/", "홈", "home"),
+    ("/kr/", "한국어 글", "kr"),
+    ("/en/", "English", "en"),
     ("/tools/", "도구", "tools"),
     ("/games/", "게임", "games"),
     ("/ebook/", "전자책", "ebook"),
 ]
 
-TOP_NAV_EN = [
+SECTION_NAV_EN = [
     ("/", "Home", "home"),
     ("/kr/", "Korean", "kr"),
     ("/en/", "English", "en"),
@@ -54,9 +66,13 @@ TOP_NAV_EN = [
     ("/ebook/", "Ebook", "ebook"),
 ]
 
-REQUIRED_NAV_HREFS = ["/", "/kr/", "/en/", "/tools/", "/games/", "/ebook/"]
+BLOG_NAV_HREFS = ["/", "/kr/", "/en/"]
+SECTION_NAV_HREFS = ["/", "/kr/", "/en/", "/tools/", "/games/", "/ebook/"]
+REQUIRED_NAV_HREFS = SECTION_NAV_HREFS
+FORBIDDEN_BLOG_HREFS = ("/tools/", "/games/", "/ebook/")
 
 SITEMAP_REQUIRED_NEW = [
+    "/tools/",
     "/games/",
     "/ebook/",
 ]
@@ -181,15 +197,17 @@ def match_posts_for_topic(posts: list[dict], topic: dict) -> list[dict]:
     return matched
 
 
-def render_header(lang: str, active: str | None) -> str:
+def render_header(lang: str, active: str | None, variant: str = "blog") -> str:
+    if variant not in ("blog", "section"):
+        raise ValueError(f"Unknown header variant: {variant}")
     if lang == "en":
         brand = "Today&#x27;s HotClick"
         aria = "Primary navigation"
-        items = TOP_NAV_EN
+        items = SECTION_NAV_EN if variant == "section" else TOP_NAV_EN
     else:
         brand = "오늘의 핫클릭"
         aria = "주요 메뉴"
-        items = TOP_NAV_KO
+        items = SECTION_NAV_KO if variant == "section" else TOP_NAV_KO
 
     links = []
     for href, label, key in items:
@@ -208,8 +226,17 @@ def render_header(lang: str, active: str | None) -> str:
     )
 
 
-def render_footer(lang: str) -> str:
+def render_footer(lang: str, variant: str = "blog") -> str:
+    if variant not in ("blog", "section"):
+        raise ValueError(f"Unknown footer variant: {variant}")
     if lang == "en":
+        section_links = (
+            '      <a href="/tools/">Tools</a>\n'
+            '      <a href="/games/">Games</a>\n'
+            '      <a href="/ebook/">Ebook</a>\n'
+            if variant == "section"
+            else ""
+        )
         return (
             '<footer class="site-footer">\n'
             '  <div class="wrap">\n'
@@ -218,9 +245,7 @@ def render_footer(lang: str) -> str:
             '      <a href="/">Home</a>\n'
             '      <a href="/kr/">Korean</a>\n'
             '      <a href="/en/">English</a>\n'
-            '      <a href="/tools/">Tools</a>\n'
-            '      <a href="/games/">Games</a>\n'
-            '      <a href="/ebook/">Ebook</a>\n'
+            f"{section_links}"
             '      <a href="/about.html">About</a>\n'
             '      <a href="/privacy.html">Privacy</a>\n'
             '      <a href="/contact.html">Contact</a>\n'
@@ -231,6 +256,13 @@ def render_footer(lang: str) -> str:
             "  </div>\n"
             "</footer>"
         )
+    section_links = (
+        '      <a href="/tools/">도구</a>\n'
+        '      <a href="/games/">게임</a>\n'
+        '      <a href="/ebook/">전자책</a>\n'
+        if variant == "section"
+        else ""
+    )
     return (
         '<footer class="site-footer">\n'
         '  <div class="wrap">\n'
@@ -239,9 +271,7 @@ def render_footer(lang: str) -> str:
         '      <a href="/">홈</a>\n'
         '      <a href="/kr/">한국어 글</a>\n'
         '      <a href="/en/">English</a>\n'
-        '      <a href="/tools/">도구</a>\n'
-        '      <a href="/games/">게임</a>\n'
-        '      <a href="/ebook/">전자책</a>\n'
+        f"{section_links}"
         '      <a href="/about.html">소개</a>\n'
         '      <a href="/privacy.html">개인정보처리방침</a>\n'
         '      <a href="/contact.html">문의</a>\n'
@@ -356,9 +386,9 @@ def render_topic_page(topic: dict, topics: list[dict], posts: list[dict]) -> str
 """
 
 
-def replace_header_footer(text: str, lang: str, active: str | None) -> str:
-    header_html = render_header(lang, active)
-    footer_html = render_footer(lang)
+def replace_header_footer(text: str, lang: str, active: str | None, variant: str = "blog") -> str:
+    header_html = render_header(lang, active, variant=variant)
+    footer_html = render_footer(lang, variant=variant)
     text_new, h_count = re.subn(
         r'<header class="site-header">.*?</header>',
         header_html,
@@ -441,8 +471,11 @@ def build() -> None:
         out_path.write_text(render_topic_page(topic, topics, matched), encoding="utf-8")
         print(f"  - {topic['name']} ({topic['slug']}): {len(matched)} posts")
 
-    # 1b. Auto-discover and regenerate ebook/index.html
-    ebooks, ebook_changed = build_ebook_index(render_header("ko", "ebook"), render_footer("ko"))
+    # 1b. Auto-discover and regenerate ebook/index.html (keep full section menu)
+    ebooks, ebook_changed = build_ebook_index(
+        render_header("ko", "ebook", variant="section"),
+        render_footer("ko", variant="section"),
+    )
     ebook_state = "updated" if ebook_changed else "unchanged"
     print(f"Ebook index {ebook_state} ({len(ebooks)} samples: {', '.join(e['slug'] for e in ebooks)})")
 
@@ -455,8 +488,6 @@ def build() -> None:
         ("contact.html", "ko", None),
         ("privacy.html", "ko", None),
         ("404.html", "ko", None),
-        ("games/index.html", "ko", "games"),
-        ("ebook/index.html", "ko", "ebook"),
     ]
     for p in sorted((ROOT / "kr" / "posts").glob("*/index.html")):
         blog_targets.append((str(p.relative_to(ROOT)), "ko", "kr"))
@@ -469,7 +500,7 @@ def build() -> None:
             print(f"  [skip missing] {rel}")
             continue
         text = path.read_text(encoding="utf-8")
-        updated = replace_header_footer(text, lang, active)
+        updated = replace_header_footer(text, lang, active, variant="blog")
 
         if rel == "index.html":
             nav_html = "\n  " + render_topic_nav(topics, None, extra_class="topic-strip")
@@ -574,8 +605,6 @@ def check() -> int:
         "contact.html",
         "privacy.html",
         "404.html",
-        "games/index.html",
-        "ebook/index.html",
     }
     for p in (ROOT / "kr" / "posts").glob("*/index.html"):
         blog_pages.add(str(p.relative_to(ROOT)))
@@ -584,7 +613,15 @@ def check() -> int:
     for t in topics:
         blog_pages.add(f"kr/topics/{t['slug']}/index.html")
 
+    section_listing_pages = {
+        "games/index.html",
+        "ebook/index.html",
+    }
+
     email_re = re.compile(r"(@gmail\.|@naver\.|@daum\.|@kakao\.)", re.I)
+    header_re = re.compile(r'<header class="site-header">.*?</header>', re.S)
+    footer_re = re.compile(r'<footer class="site-footer">.*?</footer>', re.S)
+    href_re = re.compile(r'''href=(?:"([^"]*)"|'([^']*)')''', re.I)
 
     ebook_sample_files = {
         str((d / "index.html").relative_to(ROOT)) for d in iter_sample_dirs()
@@ -614,26 +651,60 @@ def check() -> int:
             if rel != "tools/qr.html":
                 errors.append(f"[MAILTO] {rel}: unexpected mailto: reference")
 
-        # 4. Blog/listing/topic page checks
+        # 4. Blog/topic page checks (blog-only 3-item nav, no section links in header/footer)
         if rel in blog_pages:
             if ADSENSE_PUB not in text:
                 errors.append(f"[ADSENSE] {rel}: missing {ADSENSE_PUB}")
             if not parser.has_canonical:
                 errors.append(f"[CANONICAL] {rel}: missing canonical link")
-            if parser.nav_hrefs[:6] != REQUIRED_NAV_HREFS:
-                errors.append(f"[NAV] {rel}: nav hrefs {parser.nav_hrefs} != {REQUIRED_NAV_HREFS}")
+            if parser.nav_hrefs != BLOG_NAV_HREFS:
+                errors.append(f"[NAV] {rel}: nav hrefs {parser.nav_hrefs} != {BLOG_NAV_HREFS}")
+            if CONTACT_FORM_URL not in text:
+                errors.append(f"[FORM] {rel}: missing Google Form URL")
+            h_match = header_re.search(text)
+            f_match = footer_re.search(text)
+            if not h_match:
+                errors.append(f"[BLOG-MENU] {rel}: missing <header class=\"site-header\"> block")
+            if not f_match:
+                errors.append(f"[BLOG-MENU] {rel}: missing <footer class=\"site-footer\"> block")
+            for block_name, block_match in (("header", h_match), ("footer", f_match)):
+                if not block_match:
+                    continue
+                for hm in href_re.finditer(block_match.group(0)):
+                    href = hm.group(1) if hm.group(1) is not None else hm.group(2)
+                    if any(
+                        href == prefix.rstrip("/") or href.startswith(prefix)
+                        for prefix in FORBIDDEN_BLOG_HREFS
+                    ):
+                        errors.append(
+                            f"[BLOG-MENU] {rel}: forbidden link {href} in {block_name}"
+                        )
+
+        # 4b. Section listing page checks (full 6-item nav)
+        if rel in section_listing_pages:
+            if ADSENSE_PUB not in text:
+                errors.append(f"[ADSENSE] {rel}: missing {ADSENSE_PUB}")
+            if not parser.has_canonical:
+                errors.append(f"[CANONICAL] {rel}: missing canonical link")
+            if parser.nav_hrefs != SECTION_NAV_HREFS:
+                errors.append(f"[NAV] {rel}: nav hrefs {parser.nav_hrefs} != {SECTION_NAV_HREFS}")
             if CONTACT_FORM_URL not in text:
                 errors.append(f"[FORM] {rel}: missing Google Form URL")
 
-        # 5. Standalone page checks
+        # 5. Standalone page checks (full 6-item nav)
         if rel in standalone_files:
             if "/assets/nav.css" not in parser.stylesheets:
                 errors.append(f"[CSS] {rel}: missing /assets/nav.css")
-            if parser.nav_hrefs[:6] != REQUIRED_NAV_HREFS:
-                errors.append(f"[NAV] {rel}: nav hrefs {parser.nav_hrefs} != {REQUIRED_NAV_HREFS}")
+            if parser.nav_hrefs[:6] != SECTION_NAV_HREFS:
+                errors.append(f"[NAV] {rel}: nav hrefs {parser.nav_hrefs} != {SECTION_NAV_HREFS}")
 
     # 5b. Ebook listing sync & cover checks
-    errors.extend(check_ebooks(render_header("ko", "ebook"), render_footer("ko")))
+    errors.extend(
+        check_ebooks(
+            render_header("ko", "ebook", variant="section"),
+            render_footer("ko", variant="section"),
+        )
+    )
 
     # 6. Check sitemap.xml validity and URL coverage
     sitemap_path = ROOT / "sitemap.xml"
@@ -642,7 +713,7 @@ def check() -> int:
         ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
         locs = [el.text.strip() for el in tree.findall(".//sm:loc", ns) if el.text]
         loc_set = set(locs)
-        expected_new = [f"{SITE_URL}/games/", f"{SITE_URL}/ebook/"] + [
+        expected_new = [f"{SITE_URL}{rel}" for rel in SITEMAP_REQUIRED_NEW] + [
             f"{SITE_URL}/kr/topics/{t['slug']}/" for t in topics
         ]
         for url in ORIGINAL_SITEMAP_URLS + expected_new:
@@ -660,7 +731,8 @@ def check() -> int:
     skipped = [r for r in EXCLUDED_FROM_NAV_CHECK if r in all_html]
 
     print(
-        f"Checked {len(all_html)} HTML files ({len(blog_pages)} blog/listing/topic, "
+        f"Checked {len(all_html)} HTML files ({len(blog_pages)} blog/topic, "
+        f"{len(section_listing_pages)} section listings, "
         f"{len(standalone_files)} standalone, {len(ebook_sample_files)} ebook samples)."
     )
     print(f"Skipped nav injection (preserved): {', '.join(skipped) if skipped else 'none'}")

@@ -487,7 +487,7 @@ def _load_header_footer() -> tuple[str, str]:
         sys.path.insert(0, scripts_dir)
     from sync_site import render_footer, render_header
 
-    return render_header("ko", "ebook"), render_footer("ko")
+    return render_header("ko", "ebook", variant="section"), render_footer("ko", variant="section")
 
 
 def main() -> int:
