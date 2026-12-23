@@ -24,7 +24,13 @@ _SCRIPTS_DIR = str(Path(__file__).resolve().parent)
 if _SCRIPTS_DIR not in sys.path:
     sys.path.insert(0, _SCRIPTS_DIR)
 
-from sync_ebooks import build_ebook_index, check_ebooks, find_noindex_ebook_urls, iter_sample_dirs
+from sync_ebooks import (
+    build_ebook_index,
+    check_ebooks,
+    discover_ebooks,
+    find_noindex_ebook_urls,
+    iter_sample_dirs,
+)
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE_URL = "https://toolnow.github.io"
@@ -157,9 +163,9 @@ def format_ko_date(iso_date: str) -> str:
     return f"{y}년 {mo}월 {d}일"
 
 
-def parse_kr_posts() -> list[dict]:
+def parse_posts(lang: str) -> list[dict]:
     posts = []
-    for path in sorted((ROOT / "kr" / "posts").glob("*/index.html")):
+    for path in sorted((ROOT / lang / "posts").glob("*/index.html")):
         slug = path.parent.name
         text = path.read_text(encoding="utf-8")
         m = re.search(
@@ -176,7 +182,7 @@ def parse_kr_posts() -> list[dict]:
         posts.append(
             {
                 "slug": slug,
-                "url": f"/kr/posts/{slug}/",
+                "url": f"/{lang}/posts/{slug}/",
                 "date": ld.get("datePublished", ""),
                 "title": ld.get("headline", slug),
                 "description": ld.get("description", ""),
@@ -185,6 +191,171 @@ def parse_kr_posts() -> list[dict]:
         )
     posts.sort(key=lambda p: (p["date"], p["slug"]), reverse=True)
     return posts
+
+
+def parse_kr_posts() -> list[dict]:
+    return parse_posts("kr")
+
+
+def parse_en_posts() -> list[dict]:
+    return parse_posts("en")
+
+
+class PageMetaParser(HTMLParser):
+    """Extract basic title, first h1, meta description, and robots directive."""
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.html_title = ""
+        self.first_h1 = ""
+        self.meta_description = ""
+        self.meta_robots = ""
+        self._in_title = False
+        self._title_buf: list[str] = []
+        self._in_h1 = False
+        self._h1_buf: list[str] = []
+        self._h1_done = False
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        ad = {k.lower(): (v or "") for k, v in attrs}
+        if tag == "meta":
+            name = ad.get("name", "").strip().lower()
+            content = re.sub(r"\s+", " ", ad.get("content", "")).strip()
+            if name == "description" and not self.meta_description:
+                self.meta_description = content
+            elif name == "robots" and not self.meta_robots:
+                self.meta_robots = content
+        elif tag == "title" and not self.html_title:
+            self._in_title = True
+            self._title_buf = []
+        elif tag == "h1" and not self._h1_done:
+            self._in_h1 = True
+            self._h1_buf = []
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag == "title" and self._in_title:
+            self._in_title = False
+            val = re.sub(r"\s+", " ", "".join(self._title_buf)).strip()
+            if val:
+                self.html_title = val
+        elif tag == "h1" and self._in_h1:
+            self._in_h1 = False
+            self._h1_done = True
+            val = re.sub(r"\s+", " ", "".join(self._h1_buf)).strip()
+            if val:
+                self.first_h1 = val
+
+    def handle_data(self, data: str) -> None:
+        if self._in_title:
+            self._title_buf.append(data)
+        if self._in_h1:
+            self._h1_buf.append(data)
+
+
+def _extract_link_order(index_path: Path) -> dict[str, int]:
+    if not index_path.is_file():
+        return {}
+    text = index_path.read_text(encoding="utf-8")
+    order: dict[str, int] = {}
+    for m in re.finditer(r'''<a\b[^>]*href=(?:"([^"]+)"|'([^']+)')''', text, re.I):
+        href = m.group(1) if m.group(1) is not None else m.group(2)
+        if href.startswith("/") and href not in order:
+            order[href] = len(order)
+    return order
+
+
+def _parse_page_meta(path: Path) -> PageMetaParser:
+    parser = PageMetaParser()
+    parser.feed(path.read_text(encoding="utf-8"))
+    parser.close()
+    return parser
+
+
+def discover_tools() -> list[dict]:
+    tools_dir = ROOT / "tools"
+    if not tools_dir.is_dir():
+        return []
+    order_hint = _extract_link_order(tools_dir / "index.html")
+    candidates: list[tuple[str, Path, str]] = []
+    for entry in sorted(tools_dir.iterdir(), key=lambda p: p.name):
+        if entry.name.startswith((".", "_")):
+            continue
+        if entry.is_file() and entry.suffix == ".html" and entry.name != "index.html":
+            candidates.append((f"/tools/{entry.name}", entry, entry.stem))
+        elif entry.is_dir() and (entry / "index.html").is_file():
+            candidates.append((f"/tools/{entry.name}/", entry / "index.html", entry.name))
+
+    tools: list[dict] = []
+    for url, path, fallback in candidates:
+        meta = _parse_page_meta(path)
+        if "noindex" in meta.meta_robots.lower():
+            continue
+        if meta.first_h1:
+            title = meta.first_h1
+        elif meta.html_title:
+            title = re.sub(r"\s*[-—–]\s*toolnow\s*$", "", meta.html_title, flags=re.I)
+            title = re.split(r"\s+[—–-]\s+", title, maxsplit=1)[0].strip() or fallback
+        else:
+            title = fallback
+        tools.append(
+            {
+                "url": url,
+                "title": title,
+                "description": meta.meta_description,
+            }
+        )
+    tools.sort(key=lambda item: (order_hint.get(item["url"], 10_000), item["title"], item["url"]))
+    return tools
+
+
+def discover_games() -> list[dict]:
+    games_dir = ROOT / "games"
+    if not games_dir.is_dir():
+        return []
+    order_hint = _extract_link_order(games_dir / "index.html")
+    games: list[dict] = []
+    for path in sorted(games_dir.glob("*/index.html"), key=lambda p: p.parent.name):
+        if path.parent.name.startswith((".", "_")):
+            continue
+        url = f"/games/{path.parent.name}/"
+        meta = _parse_page_meta(path)
+        if "noindex" in meta.meta_robots.lower():
+            continue
+        if meta.html_title:
+            title = re.split(r"\s*(?:\||—|–|\s-\s)\s*", meta.html_title, maxsplit=1)[0].strip()
+        else:
+            title = ""
+        if not title:
+            title = meta.first_h1 or path.parent.name
+        desc = meta.meta_description
+        prefix = f"{title} - "
+        if desc.startswith(prefix):
+            desc = desc[len(prefix):].strip()
+        games.append(
+            {
+                "url": url,
+                "title": title,
+                "description": desc,
+            }
+        )
+    games.sort(key=lambda item: (order_hint.get(item["url"], 10_000), item["title"], item["url"]))
+    return games
+
+
+def discover_info_pages() -> list[dict]:
+    candidates = [
+        ("/", "홈", "오늘의 핫클릭 메인 페이지"),
+        ("/about.html", "소개", "블로그 운영 방식과 편집 원칙"),
+        ("/contact.html", "문의", "오류 제보·인용·제휴 문의 안내"),
+        ("/privacy.html", "개인정보처리방침", "광고·쿠키·분석 도구 안내"),
+        ("/feed.xml", "RSS 피드", "최신 글 구독용 RSS XML"),
+        ("/sitemap.xml", "XML 사이트맵", "검색엔진 크롤러용 sitemap.xml"),
+    ]
+    return [
+        {"url": url, "title": title, "description": desc}
+        for url, title, desc in candidates
+        if resolve_local_path(url)
+    ]
 
 
 def match_posts_for_topic(posts: list[dict], topic: dict) -> list[dict]:
@@ -249,7 +420,7 @@ def render_footer(lang: str, variant: str = "blog") -> str:
             '      <a href="/about.html">About</a>\n'
             '      <a href="/privacy.html">Privacy</a>\n'
             '      <a href="/contact.html">Contact</a>\n'
-            '      <a href="/sitemap.xml">Sitemap</a>\n'
+            '      <a href="/sitemap.html">Sitemap</a>\n'
             "    </p>\n"
             f'    <p class="f-note">Contact us via the <a href="{CONTACT_FORM_URL}" target="_blank" rel="noopener">contact form</a>.</p>\n'
             '    <p class="f-copy">© 2026 Today&#x27;s HotClick. Articles summarize published reporting and statistics. Not investment advice.</p>\n'
@@ -275,7 +446,7 @@ def render_footer(lang: str, variant: str = "blog") -> str:
         '      <a href="/about.html">소개</a>\n'
         '      <a href="/privacy.html">개인정보처리방침</a>\n'
         '      <a href="/contact.html">문의</a>\n'
-        '      <a href="/sitemap.xml">Sitemap</a>\n'
+        '      <a href="/sitemap.html">Sitemap</a>\n'
         "    </p>\n"
         f'    <p class="f-note">문의는 <a href="{CONTACT_FORM_URL}" target="_blank" rel="noopener">문의 폼</a>에서 받습니다.</p>\n'
         '    <p class="f-copy">© 2026 오늘의 핫클릭. 본문은 공개 보도·통계를 정리한 것이며 투자 권유가 아닙니다.</p>\n'
@@ -458,9 +629,227 @@ def sync_sitemap(topics: list[dict]) -> None:
         sitemap_path.write_text(text, encoding="utf-8")
 
 
+def _render_sitemap_cards(items: list[dict]) -> str:
+    cards = []
+    for item in items:
+        url = html.escape(item["url"], quote=True)
+        title_esc = html.escape(item["title"])
+        desc = (item.get("description") or "").strip()
+        desc_html = f'<span class="sitemap-item-desc">{html.escape(desc)}</span>' if desc else ""
+        cards.append(
+            f'<a class="sitemap-item" href="{url}">'
+            f'<span class="sitemap-item-title">{title_esc}</span>'
+            f"{desc_html}"
+            "</a>"
+        )
+    return f'<div class="sitemap-grid">{"".join(cards)}</div>'
+
+
+def _render_sitemap_post_list(posts: list[dict]) -> str:
+    rows = []
+    for p in posts:
+        url = html.escape(p["url"], quote=True)
+        title_esc = html.escape(p["title"])
+        date_esc = html.escape(p.get("date", ""))
+        date_html = f'<span class="sitemap-post-date">{date_esc}</span>' if date_esc else ""
+        rows.append(
+            f'<li><a href="{url}">'
+            f'<span class="sitemap-post-title">{title_esc}</span>'
+            f"{date_html}"
+            "</a></li>"
+        )
+    return f'<ul class="sitemap-list">{"".join(rows)}</ul>'
+
+
+def render_sitemap_html(
+    topics: list[dict],
+    kr_posts: list[dict],
+    en_posts: list[dict],
+    tools: list[dict],
+    games: list[dict],
+    ebooks: list[dict],
+) -> str:
+    info_pages = discover_info_pages()
+    canonical = f"{SITE_URL}/sitemap.html"
+    title_esc = "사이트맵 — 오늘의 핫클릭"
+    desc = (
+        f"오늘의 핫클릭의 한국어 글 {len(kr_posts)}편, 영문 글 {len(en_posts)}편, "
+        f"무료 도구 {len(tools)}개, 웹 게임 {len(games)}개, 전자책 샘플 {len(ebooks)}편을 한눈에 모아 보는 HTML 사이트맵입니다."
+    )
+    desc_esc = html.escape(desc, quote=True)
+    json_ld = json.dumps(
+        {
+            "@context": "https://schema.org",
+            "@type": "CollectionPage",
+            "name": title_esc,
+            "description": desc,
+            "url": canonical,
+            "inLanguage": "ko-KR",
+        },
+        ensure_ascii=False,
+        indent=1,
+    )
+
+    jump_items = [
+        ("#kr-posts", "한국어 글", len(kr_posts)),
+        ("#en-posts", "English", len(en_posts)),
+        ("#tools", "도구", len(tools)),
+        ("#games", "게임", len(games)),
+        ("#ebooks", "전자책", len(ebooks)),
+        ("#info", "안내", len(info_pages)),
+    ]
+    jump_html = "".join(
+        f'<a href="{href}">{label}<span class="sitemap-count">{count}</span></a>'
+        for href, label, count in jump_items
+    )
+
+    topic_pills = []
+    for t in topics:
+        t_count = len(match_posts_for_topic(kr_posts, t))
+        t_slug = html.escape(t["slug"], quote=True)
+        t_name = html.escape(t["name"])
+        topic_pills.append(
+            f'<a href="/kr/topics/{t_slug}/">{t_name}<span class="sitemap-count">{t_count}</span></a>'
+        )
+    topics_html = (
+        '<div class="sitemap-topics" aria-label="한국어 글 주제">'
+        '<span class="sitemap-topics-label">주제</span>'
+        f'{"".join(topic_pills)}'
+        "</div>"
+        if topic_pills
+        else ""
+    )
+
+    kr_body = _render_sitemap_post_list(kr_posts) if kr_posts else '<p class="muted">등록된 글이 없습니다.</p>'
+    en_body = _render_sitemap_post_list(en_posts) if en_posts else '<p class="muted">No published articles yet.</p>'
+    tools_body = _render_sitemap_cards(tools) if tools else '<p class="muted">등록된 도구가 없습니다.</p>'
+    games_body = _render_sitemap_cards(games) if games else '<p class="muted">등록된 게임이 없습니다.</p>'
+    ebooks_body = _render_sitemap_cards(ebooks) if ebooks else '<p class="muted">공개된 전자책 샘플이 없습니다.</p>'
+    info_body = _render_sitemap_cards(info_pages)
+
+    return f"""<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title_esc}</title>
+<meta name="description" content="{desc_esc}">
+<link rel="canonical" href="{canonical}">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="google-adsense-account" content="{ADSENSE_PUB}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="오늘의 핫클릭">
+<meta property="og:title" content="{title_esc}">
+<meta property="og:description" content="{desc_esc}">
+<meta property="og:url" content="{canonical}">
+<meta property="og:image" content="{SITE_URL}/assets/images/og-cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="alternate" type="application/rss+xml" title="RSS" href="/feed.xml">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={ADSENSE_PUB}" crossorigin="anonymous"></script>
+<script type="application/ld+json">{json_ld}</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){{dataLayer.push(arguments);}}
+  gtag('js', new Date());
+  gtag('config', '{GA_ID}');
+</script>
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기 / Skip to content</a>
+{render_header("ko", None, variant="blog")}
+<main id="main" class="wrap">
+<nav class="crumb"><a href="/">홈</a> › 사이트맵</nav>
+<h1 class="page-title">사이트맵</h1>
+<p class="lede">블로그 글(한국어·English), 무료 도구, 웹 게임, 전자책 샘플과 사이트 안내 페이지를 한곳에 모았습니다.</p>
+
+<nav class="sitemap-jump" aria-label="사이트맵 섹션 바로가기">{jump_html}</nav>
+
+<section id="kr-posts" class="sitemap-section">
+  <div class="sitemap-sec-head">
+    <h2>한국어 글 <span class="sitemap-badge">{len(kr_posts)}</span></h2>
+    <a class="more" href="/kr/">목록 보기 →</a>
+  </div>
+  {topics_html}
+  {kr_body}
+</section>
+
+<section id="en-posts" class="sitemap-section">
+  <div class="sitemap-sec-head">
+    <h2>English Articles <span class="sitemap-badge">{len(en_posts)}</span></h2>
+    <a class="more" href="/en/">View all →</a>
+  </div>
+  {en_body}
+</section>
+
+<section id="tools" class="sitemap-section">
+  <div class="sitemap-sec-head">
+    <h2>무료 도구 <span class="sitemap-badge">{len(tools)}</span></h2>
+    <a class="more" href="/tools/">도구 모음 →</a>
+  </div>
+  {tools_body}
+</section>
+
+<section id="games" class="sitemap-section">
+  <div class="sitemap-sec-head">
+    <h2>웹 게임 <span class="sitemap-badge">{len(games)}</span></h2>
+    <a class="more" href="/games/">게임 목록 →</a>
+  </div>
+  {games_body}
+</section>
+
+<section id="ebooks" class="sitemap-section">
+  <div class="sitemap-sec-head">
+    <h2>전자책 <span class="sitemap-badge">{len(ebooks)}</span></h2>
+    <a class="more" href="/ebook/">전자책 목록 →</a>
+  </div>
+  {ebooks_body}
+</section>
+
+<section id="info" class="sitemap-section">
+  <div class="sitemap-sec-head">
+    <h2>사이트 안내 및 피드 <span class="sitemap-badge">{len(info_pages)}</span></h2>
+  </div>
+  {info_body}
+</section>
+</main>
+{render_footer("ko", variant="blog")}
+</body>
+</html>
+"""
+
+
+def build_sitemap_html(
+    topics: list[dict],
+    kr_posts: list[dict],
+    en_posts: list[dict],
+    ebooks: list[dict],
+) -> tuple[bool, dict[str, int]]:
+    tools = discover_tools()
+    games = discover_games()
+    rendered = render_sitemap_html(topics, kr_posts, en_posts, tools, games, ebooks)
+    out_path = ROOT / "sitemap.html"
+    current = out_path.read_text(encoding="utf-8") if out_path.is_file() else ""
+    changed = current != rendered
+    if changed:
+        out_path.write_text(rendered, encoding="utf-8")
+    counts = {
+        "kr": len(kr_posts),
+        "en": len(en_posts),
+        "tools": len(tools),
+        "games": len(games),
+        "ebooks": len(ebooks),
+    }
+    return changed, counts
+
+
 def build() -> None:
     topics = load_topics()
     posts = parse_kr_posts()
+    en_posts = parse_en_posts()
 
     # 1. Generate topic pages
     print("Topic classification (from scripts/topics.json):")
@@ -478,6 +867,15 @@ def build() -> None:
     )
     ebook_state = "updated" if ebook_changed else "unchanged"
     print(f"Ebook index {ebook_state} ({len(ebooks)} samples: {', '.join(e['slug'] for e in ebooks)})")
+
+    # 1c. Auto-generate human-readable sitemap.html
+    sm_changed, sm_counts = build_sitemap_html(topics, posts, en_posts, ebooks)
+    sm_state = "updated" if sm_changed else "unchanged"
+    print(
+        f"Sitemap HTML {sm_state} "
+        f"(kr={sm_counts['kr']}, en={sm_counts['en']}, tools={sm_counts['tools']}, "
+        f"games={sm_counts['games']}, ebooks={sm_counts['ebooks']})"
+    )
 
     # 2. Sync headers/footers & topic nav across blog pages
     blog_targets: list[tuple[str, str, str | None]] = [
@@ -524,6 +922,20 @@ def build() -> None:
                 r'<nav class="crumb">.*?</nav>',
             )
 
+        if updated != text:
+            path.write_text(updated, encoding="utf-8")
+
+    # 2b. Sync headers/footers on section listing pages (keep full section menu)
+    section_targets: list[tuple[str, str, str | None]] = [
+        ("games/index.html", "ko", "games"),
+    ]
+    for rel, lang, active in section_targets:
+        path = ROOT / rel
+        if not path.exists():
+            print(f"  [skip missing] {rel}")
+            continue
+        text = path.read_text(encoding="utf-8")
+        updated = replace_header_footer(text, lang, active, variant="section")
         if updated != text:
             path.write_text(updated, encoding="utf-8")
 
@@ -605,6 +1017,7 @@ def check() -> int:
         "contact.html",
         "privacy.html",
         "404.html",
+        "sitemap.html",
     }
     for p in (ROOT / "kr" / "posts").glob("*/index.html"):
         blog_pages.add(str(p.relative_to(ROOT)))
@@ -691,6 +1104,12 @@ def check() -> int:
             if CONTACT_FORM_URL not in text:
                 errors.append(f"[FORM] {rel}: missing Google Form URL")
 
+        # 4c. Footer Sitemap link must point to /sitemap.html (not /sitemap.xml)
+        if rel in (blog_pages | section_listing_pages):
+            f_match = footer_re.search(text)
+            if f_match and 'href="/sitemap.xml"' in f_match.group(0):
+                errors.append(f"[FOOTER-SITEMAP] {rel}: footer links to /sitemap.xml instead of /sitemap.html")
+
         # 5. Standalone page checks (full 6-item nav)
         if rel in standalone_files:
             if "/assets/nav.css" not in parser.stylesheets:
@@ -705,6 +1124,22 @@ def check() -> int:
             render_footer("ko", variant="section"),
         )
     )
+
+    # 5c. Human-readable sitemap.html sync check
+    sitemap_html_path = ROOT / "sitemap.html"
+    if not sitemap_html_path.is_file():
+        errors.append("[SITEMAP-HTML] missing sitemap.html (Run: python3 scripts/sync_site.py)")
+    else:
+        expected_sm_html = render_sitemap_html(
+            topics,
+            parse_kr_posts(),
+            parse_en_posts(),
+            discover_tools(),
+            discover_games(),
+            discover_ebooks(),
+        )
+        if sitemap_html_path.read_text(encoding="utf-8") != expected_sm_html:
+            errors.append("[SITEMAP-HTML] sitemap.html is out of sync. Run: python3 scripts/sync_site.py")
 
     # 6. Check sitemap.xml validity and URL coverage
     sitemap_path = ROOT / "sitemap.xml"

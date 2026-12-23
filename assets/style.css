@@ -345,3 +345,103 @@ main > p { color: var(--ink-soft); }
 .f-links { display: flex; flex-wrap: wrap; gap: 14px; margin: 0 0 10px; }
 .f-links a { color: var(--ink-soft); }
 .f-note, .f-copy { margin: 0 0 6px; font-size: 13px; }
+
+/* ── HTML 사이트맵 ─────────────────────────────────────── */
+.sitemap-jump {
+  display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 28px;
+}
+.sitemap-jump a {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 12px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--surface);
+  color: var(--ink-soft); font-size: 13.5px; font-weight: 600;
+  line-height: 1.3; text-decoration: none;
+  transition: border-color .12s ease, color .12s ease;
+}
+.sitemap-jump a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+.sitemap-jump a:focus-visible,
+.sitemap-topics a:focus-visible,
+.sitemap-list a:focus-visible,
+.sitemap-item:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.sitemap-count {
+  font-size: 12px; font-weight: 600; color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.sitemap-section { padding: 26px 0 4px; border-top: 1px solid var(--line); }
+.sitemap-section:first-of-type { border-top: 0; padding-top: 6px; }
+.sitemap-sec-head {
+  display: flex; align-items: baseline; justify-content: space-between;
+  gap: 12px; flex-wrap: wrap; margin: 0 0 14px;
+}
+.sitemap-sec-head h2 {
+  font-size: 20px; margin: 0; letter-spacing: -.01em;
+  display: inline-flex; align-items: center; gap: 8px;
+}
+.sitemap-badge {
+  padding: 2px 8px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--surface);
+  font-size: 12.5px; font-weight: 600; color: var(--ink-muted);
+  font-variant-numeric: tabular-nums; line-height: 1.3;
+}
+
+.sitemap-topics {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 14px;
+}
+.sitemap-topics-label { font-size: 13px; color: var(--ink-muted); margin-right: 2px; }
+.sitemap-topics a {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 4px 10px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--surface);
+  color: var(--ink-soft); font-size: 13px; font-weight: 600;
+  line-height: 1.3; text-decoration: none;
+  transition: border-color .12s ease, color .12s ease;
+}
+.sitemap-topics a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+
+.sitemap-list { list-style: none; margin: 0; padding: 0; }
+.sitemap-list li { border-top: 1px solid var(--line); }
+.sitemap-list li:last-child { border-bottom: 1px solid var(--line); }
+.sitemap-list a {
+  display: flex; align-items: baseline; justify-content: space-between;
+  gap: 16px; padding: 11px 2px; color: inherit; text-decoration: none;
+}
+.sitemap-list a:hover { text-decoration: none; }
+.sitemap-post-title {
+  min-width: 0; flex: 1; font-size: 15.5px; font-weight: 600;
+  line-height: 1.45; color: var(--ink);
+  transition: color .12s ease;
+}
+.sitemap-list a:hover .sitemap-post-title { color: var(--accent); }
+.sitemap-post-date {
+  flex: 0 0 auto; font-size: 13px; color: var(--ink-muted);
+  font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+
+.sitemap-grid {
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px;
+}
+@media (min-width: 560px) {
+  .sitemap-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.sitemap-item {
+  display: block; min-width: 0; padding: 13px 15px;
+  border-radius: 10px; border: 1px solid var(--line); background: var(--surface);
+  color: inherit; text-decoration: none; transition: border-color .12s ease;
+}
+.sitemap-item:hover { border-color: var(--accent); text-decoration: none; }
+.sitemap-item-title {
+  display: block; font-size: 15px; font-weight: 700;
+  line-height: 1.4; color: var(--ink);
+  transition: color .12s ease;
+}
+.sitemap-item:hover .sitemap-item-title { color: var(--accent); }
+.sitemap-item-desc {
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+  overflow: hidden; margin-top: 4px; font-size: 13.5px; line-height: 1.5;
+  color: var(--ink-muted);
+}
+
+@media (max-width: 559px) {
+  .sitemap-list a { flex-direction: column; gap: 2px; padding: 12px 2px; }
+}
