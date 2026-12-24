@@ -90,6 +90,16 @@ function sync() {
   return queue;
 }
 
+// 열어 본 기기를 하루 한 번 센다. 온 곳은 정해 둔 이름 하나로만 보낸다. 실패해도 화면은 그대로다.
+function countOpen() {
+  if (me.opened === day || /bot|crawl|spider/i.test(navigator.userAgent)) return;
+  var m = /[?&]utm_source=([^&]*)/i.exec(location.search), u = m ? m[1].toLowerCase() : '';
+  var from = /^threads/.test(u) ? 'threads' : /^(instagram|ig$)/.test(u) ? 'instagram' : u === 'share' ? 'share' : 'other';
+  fetch(API + '/open', { method: 'POST', body: JSON.stringify({ d: me.device, s: from }), keepalive: true, credentials: 'omit' })
+    .then(function (r) { if (r.ok) { me.opened = day; save(); } })
+    .catch(function () {});
+}
+
 function total(id) {
   return ((counts && counts[id]) || []).reduce(function (s, n) { return s + n; }, 0);
 }
@@ -339,6 +349,7 @@ function start() {
   if (Object.keys(me.answers).length) sync();
 }
 start();
+setTimeout(countOpen, 0);
 
 // 열어 둔 채 날이 바뀌면 새 질문으로 바꾼다.
 document.addEventListener('visibilitychange', function () {
