@@ -652,6 +652,28 @@ footer a:hover{text-decoration:underline;color:var(--ink)}
     </div>
   </div>
 
+  <h2>계산 방법</h2>
+  <ul>
+    <li>월 이자율 r = 연이율 ÷ 12, n = 원금을 갚는 개월 수(대출기간 − 거치기간)</li>
+    <li>원리금균등: 매달 내는 돈 = 원금 × r × (1+r)<sup>n</sup> ÷ ((1+r)<sup>n</sup> − 1)</li>
+    <li>원금균등: 매달 내는 돈 = 원금 ÷ n + 남은 원금 × r</li>
+    <li>만기일시: 매달 원금 × r, 마지막 달에 원금을 함께 상환</li>
+  </ul>
+
+  <h2>계산 예시</h2>
+  <ul>
+    <li>1억 원, 연 4%, 360개월, 거치 없음: 원리금균등은 매달 <strong>477,415원</strong>, 총이자 71,869,605원. 원금균등은 첫 달 611,111원, 총이자 60,166,620원</li>
+    <li>3,000만 원, 연 5%, 60개월, 거치 없음: 원리금균등은 매달 <strong>566,137원</strong>, 총이자 3,968,225원. 만기일시는 매달 125,000원, 총이자 7,500,000원</li>
+  </ul>
+  <p>1억 원 예시는 <a href="/kr/posts/2026-12-24-loan-interest-repayment/">상환 방식별 이자 비교 글</a>에서 자세히 풀었습니다. 계산기는 매달 원 단위로 반올림해 글의 총액과 몇백 원 차이가 날 수 있습니다.</p>
+
+  <h2>공식 출처</h2>
+  <ul>
+    <li>금융감독원 <a href="https://finlife.fss.or.kr/" target="_blank" rel="noopener">금융상품한눈에</a> 은행별 대출 금리와 상환 방식 비교</li>
+    <li><a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EA%B8%88%EC%9C%B5%EC%86%8C%EB%B9%84%EC%9E%90%EB%B3%B4%ED%98%B8%EC%97%90%EA%B4%80%ED%95%9C%EB%B2%95%EB%A5%A0/%EC%A0%9C20%EC%A1%B0" target="_blank" rel="noopener">금융소비자 보호에 관한 법률 제20조</a> 중도상환수수료를 받을 수 있는 경우(원칙적으로 3년 안에 갚을 때)</li>
+  </ul>
+  <p>마지막으로 확인한 날: 2026년 12월 24일. 틀린 곳을 보셨다면 <a href="/contact.html">알려 주세요</a>.</p>
+
   <h2>자주 묻는 질문</h2>
   <details>
     <summary>거치기간은 총 대출기간에 포함되나요?</summary>

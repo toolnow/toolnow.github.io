@@ -1,0 +1,18 @@
+{
+  "_help": "심사 동안 검색에서 빼 둔 도구. 되돌리려면 enabled 를 false 로 바꾸고 python3 scripts/sync_site.py 를 실행한다.",
+  "enabled": true,
+  "tools": [
+    "tools/age.html",
+    "tools/char-count.html",
+    "tools/color.html",
+    "tools/image-compress.html",
+    "tools/linebreak.html",
+    "tools/lotto.html",
+    "tools/password.html",
+    "tools/percent.html",
+    "tools/pomodoro.html",
+    "tools/pyeong.html",
+    "tools/qr.html",
+    "tools/split.html"
+  ]
+}

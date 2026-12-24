@@ -304,6 +304,13 @@ main { padding-top: 28px; padding-bottom: 56px; }
 .pair-link { margin: 30px 0 0; padding: 12px 16px; background: var(--surface);
   border: 1px solid var(--line); border-radius: 10px; font-size: 14.5px; }
 
+/* 글 만드는 방법·확인 날짜 상자 */
+.trust-box { margin: 30px 0 0; padding: 14px 16px; background: var(--accent-soft);
+  border: 1px solid var(--line); border-radius: 10px; font-size: 14.5px; line-height: 1.65; color: var(--ink-soft); }
+.trust-box p { margin: 0 0 4px; }
+.trust-box p:last-child { margin: 0; }
+.post-body .sources { font-size: 15px; }
+
 .related { margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--line); }
 .related h2 { font-size: 18px; margin: 0 0 10px; }
 .related ul { padding-left: 20px; margin: 0; font-size: 15.5px; }
@@ -313,6 +320,7 @@ main { padding-top: 28px; padding-bottom: 56px; }
 main > h2 { font-size: 20px; margin: 1.9em 0 .6em; letter-spacing: -.01em; }
 main > ul { padding-left: 22px; color: var(--ink-soft); }
 main > p { color: var(--ink-soft); }
+.corrections li { margin-bottom: 8px; }
 .back { margin-top: 34px; font-size: 15px; }
 
 .contact-box {

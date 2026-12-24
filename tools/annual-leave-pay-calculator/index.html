@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>연차수당 계산기 - 남은 연차를 돈으로 계산</title>
+<meta name="description" content="월 통상임금, 남은 연차 날수, 주 소정근로시간을 넣으면 연차휴가 미사용수당을 바로 계산합니다. 209시간 계산 방법, 예시, 근거 법 조항을 함께 정리했습니다.">
+<link rel="canonical" href="https://toolnow.github.io/tools/annual-leave-pay-calculator/">
+<meta property="og:title" content="연차수당 계산기 - 남은 연차를 돈으로 계산">
+<meta property="og:description" content="남은 연차가 얼마인지 근거 조항과 함께 바로 계산합니다.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://toolnow.github.io/tools/annual-leave-pay-calculator/">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"연차수당 계산기","url":"https://toolnow.github.io/tools/annual-leave-pay-calculator/","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"inLanguage":"ko"}
+</script>
+<link rel="stylesheet" href="/assets/nav.css">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;background:#f6f7f9;color:#191f28}
+header{background:#fff;border-bottom:1px solid #e5e8eb}
+.nav{max-width:720px;margin:0 auto;padding:14px 16px;display:flex;align-items:center;gap:18px}
+.logo{font-weight:800;font-size:18px;color:#191f28;text-decoration:none}.logo span{color:#3182f6}
+.nav a.menu{color:#4e5968;text-decoration:none;font-size:14px;font-weight:600}
+.nav a.menu.on{color:#3182f6}
+.wrap{max-width:560px;margin:0 auto;padding:28px 16px 56px}
+h1{font-size:26px;margin:0 0 6px;letter-spacing:-.02em}.sub{color:#6b7684;font-size:14px;margin-bottom:20px;line-height:1.6}
+.card{background:#fff;border-radius:16px;padding:20px;box-shadow:0 1px 4px rgba(0,0,0,.05);border:1px solid #eef0f2}
+label{display:block;font-size:14px;font-weight:600;margin:14px 0 6px}
+label:first-child{margin-top:0}
+input{width:100%;padding:12px;border:1px solid #e5e8eb;border-radius:10px;font-size:16px;background:#fff}
+input:focus{outline:2px solid #c9ddfb;border-color:#3182f6}
+.row{display:flex;gap:10px}.row>div{flex:1}
+button{width:100%;margin-top:20px;padding:14px;border:0;border-radius:12px;background:#3182f6;color:#fff;font-size:16px;font-weight:700;cursor:pointer}
+button:active{background:#1b64da}
+.result{display:none;margin-top:20px;background:#eef5ff;border-radius:12px;padding:18px;text-align:center}
+.result .amt{font-size:28px;font-weight:800;color:#1b64da;margin:4px 0}
+.result .detail{font-size:13px;color:#4e5968;line-height:1.6}
+.warn{display:none;margin-top:16px;background:#fff4e5;border-radius:12px;padding:14px 16px;font-size:13.5px;color:#8a5a00;line-height:1.6}
+h2{font-size:18px;margin:30px 0 8px}p{font-size:14px;line-height:1.75;color:#333d4b;margin:0 0 10px}
+.more{margin-top:34px;background:#fff;border-radius:16px;padding:18px 20px;border:1px solid #eef0f2}
+.more a{color:#1b64da;text-decoration:none;font-weight:600;font-size:14px}
+footer{max-width:560px;margin:0 auto;padding:0 16px 40px;font-size:13px;color:#8b95a1}
+footer a{color:#6b7684}
+.basis h3{font-size:15.5px;margin:18px 0 6px}.basis ul{padding-left:20px;margin:0 0 10px}.basis li{font-size:14px;line-height:1.75;margin:4px 0}.basis a{color:#1b64da}
+.result .amt{font-size:clamp(20px,6.6vw,28px);line-height:1.35}.result .amt span{display:inline-block;white-space:nowrap}
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NJL173HHPY"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-NJL173HHPY');
+</script>
+</head>
+<body>
+<header class="tn-header">
+  <div class="tn-header-in">
+    <a class="tn-brand" href="/"><span class="tn-mark">H</span><span class="tn-brand-text">오늘의 핫클릭</span></a>
+    <nav class="tn-nav" aria-label="주요 메뉴">
+      <a href="/">홈</a>
+      <a href="/kr/">한국어 글</a>
+      <a href="/en/">English</a>
+      <a href="/tools/" aria-current="page">도구</a>
+      <a href="/games/">게임</a>
+      <a href="/ebook/">전자책</a>
+    </nav>
+  </div>
+</header>
+<div class="wrap">
+<h1>연차수당 계산기</h1>
+<div class="sub">쓰지 못한 연차를 돈으로 받으면 얼마인지 계산합니다. 세금을 떼기 전 금액입니다.</div>
+<div class="card">
+<label for="wage">월 통상임금 (원)</label>
+<input id="wage" type="number" inputmode="numeric" min="0" placeholder="예: 3000000">
+<p style="font-size:13px;color:#6b7684;margin:6px 0 0">기본급과 매달 정해진 금액으로 받는 직책·자격수당 등이 들어갑니다. 연장·야간·휴일근로수당과 실적에 따라 달라지는 성과급은 빠집니다.</p>
+<div class="row">
+<div><label for="days">남은 연차 (일)</label><input id="days" type="number" inputmode="decimal" min="0" step="0.5" placeholder="예: 5"></div>
+<div><label for="hours">주 소정근로시간</label><input id="hours" type="number" inputmode="decimal" min="0" max="40" step="0.5" value="40"></div>
+</div>
+<button onclick="calc()">계산하기</button>
+<div class="warn" id="warn" role="alert"></div>
+<div class="result" id="result" aria-live="polite">
+<div style="font-size:13px;color:#4e5968">연차수당 (세전)</div>
+<div class="amt" id="amt"></div>
+<div class="detail" id="detail"></div>
+</div>
+</div>
+
+<h2>어떻게 계산하나요?</h2>
+<p><b>연차수당 = 남은 날수 × 1일 통상임금</b>입니다. 1일 통상임금은 시간급에 하루 소정근로시간을 곱한 값입니다.</p>
+<p>시간급은 월 통상임금을 한 달 기준시간으로 나눠 원 단위로 반올림합니다. 주 40시간이면 유급주휴 8시간을 더한 48시간에 한 달 평균 주 수(365 ÷ 7 ÷ 12)를 곱한 약 209시간을 씁니다. 주 40시간보다 짧으면 (주 소정근로시간 + 유급주휴시간) × 365 ÷ 7 ÷ 12로 구하고, 유급주휴시간은 주 소정근로시간의 5분의 1로 봅니다.</p>
+<p>하루 소정근로시간은 주 소정근로시간을 5로 나눈 값입니다. 주 20시간이면 연차 하루는 4시간입니다. 남은 연차가 시간으로 적혀 있다면 하루 소정근로시간으로 나눠 날수로 바꿔 넣으세요.</p>
+
+<h2>수당을 받지 못하는 경우</h2>
+<p>회사가 법에 정한 사용촉진을 서면으로, 기한 안에 했는데도 쓰지 않은 연차는 보상 의무가 없습니다. 상시 4명 이하 사업장과 주 15시간 미만 근로자에게는 연차 규정이 적용되지 않습니다. 취업규칙에 평균임금으로 준다고 정한 회사는 금액이 달라집니다. 자세한 조건은 <a href="/kr/posts/2026-12-22-unused-annual-leave-pay/">연차수당 계산법 글</a>에 정리했습니다.</p>
+
+<section class="basis">
+<h2>계산 예시</h2>
+<ul>
+<li>월 통상임금 300만 원, 주 40시간, 남은 연차 5일: 3,000,000 ÷ 209 = 14,354원, × 8시간 = 114,832원, × 5일 = <b>574,160원</b></li>
+<li>2026년 최저임금 월 2,156,880원, 주 40시간, 남은 연차 5일: 시간급 10,320원, 하루 82,560원, × 5일 = <b>412,800원</b></li>
+</ul>
+<h2>공식 출처</h2>
+<ul>
+<li><a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EA%B7%BC%EB%A1%9C%EA%B8%B0%EC%A4%80%EB%B2%95/%EC%A0%9C60%EC%A1%B0" target="_blank" rel="noopener">근로기준법 제60조</a> 연차 일수, 휴가 기간의 임금은 통상임금 또는 평균임금(제5항)</li>
+<li><a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EA%B7%BC%EB%A1%9C%EA%B8%B0%EC%A4%80%EB%B2%95/%EC%A0%9C61%EC%A1%B0" target="_blank" rel="noopener">근로기준법 제61조</a> 연차 사용촉진</li>
+<li><a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EA%B7%BC%EB%A1%9C%EA%B8%B0%EC%A4%80%EB%B2%95/%EC%A0%9C18%EC%A1%B0" target="_blank" rel="noopener">근로기준법 제18조</a> 주 15시간 미만은 적용 제외(제3항)</li>
+<li><a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EA%B7%BC%EB%A1%9C%EA%B8%B0%EC%A4%80%EB%B2%95%EC%8B%9C%ED%96%89%EB%A0%B9/%EC%A0%9C6%EC%A1%B0" target="_blank" rel="noopener">근로기준법 시행령 제6조</a> 통상임금을 시간급·일급으로 바꾸는 방법</li>
+<li><a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EA%B7%BC%EB%A1%9C%EA%B8%B0%EC%A4%80%EB%B2%95%EC%8B%9C%ED%96%89%EB%A0%B9/%EC%A0%9C7%EC%A1%B0" target="_blank" rel="noopener">근로기준법 시행령 제7조와 별표 1</a> 상시 4명 이하 사업장</li>
+<li><a href="https://www.scourt.go.kr/sjudge/1700810124786_161524.pdf" target="_blank" rel="noopener">대법원 2022다231403 판결(PDF)</a> 수당 청구권은 3년</li>
+</ul>
+<p>마지막으로 확인한 날: 2026년 12월 24일. 틀린 곳을 보셨다면 <a href="/contact.html">알려 주세요</a>.</p>
+</section>
+
+<div class="more">
+<div style="font-size:13px;color:#8b95a1;margin-bottom:6px">함께 보면 좋은 글과 도구</div>
+<a href="/kr/posts/2026-12-22-unused-annual-leave-pay/">📄 연차수당 계산법 2026 - 받는 조건과 사용촉진 3단계</a><br>
+<a href="/tools/severance-pay-calculator/">💼 퇴직금 계산기 - 예상 퇴직금 바로 계산</a><br>
+<a href="/tools/date-calculator/">📅 날짜 계산기 - 두 날짜 사이 며칠인지 계산</a>
+</div>
+</div>
+<footer><a href="/tools/">도구 모음</a> · <a href="/">toolnow 홈</a> · <a href="/about.html">소개</a> · <a href="/privacy.html">개인정보처리방침</a></footer>
+<script>
+function calc(){
+  var get=function(id){var v=document.getElementById(id).value.trim();return v===''?null:Number(v);};
+  var warn=document.getElementById('warn'), result=document.getElementById('result');
+  var stop=function(msg){warn.textContent=msg;warn.style.display='block';};
+  warn.style.display='none'; result.style.display='none';
+  var w=get('wage'), d=get('days'), h=get('hours');
+  if(w===null||!(w>0))return stop('월 통상임금을 1원 이상으로 넣어 주세요.');
+  if(w>1e9)return stop('월 통상임금이 너무 커요. 원 단위로 다시 확인해 주세요.');
+  if(d===null||!(d>0))return stop('남은 연차를 0보다 큰 날수로 넣어 주세요.');
+  if(d>100)return stop('남은 연차가 너무 많아요. 100일 이하로 넣어 주세요. 1년에 생기는 연차는 최대 25일입니다.');
+  if(h===null||!(h>0))return stop('주 소정근로시간을 넣어 주세요. 보통 40시간입니다.');
+  if(h>40)return stop('주 소정근로시간은 40시간을 넘을 수 없어요. 연장근로를 뺀 시간을 넣어 주세요.');
+  if(h<15)return stop('주 소정근로시간이 15시간 미만이면 법정 연차가 생기지 않아요(근로기준법 제18조 제3항). 회사가 따로 정한 연차가 있는지 확인하세요.');
+  var monthHours=h===40?209:Math.round((h+h/5)*365/7/12*10)/10;
+  var hourly=Math.round(w/monthHours);
+  var dayHours=h/5;
+  var daily=Math.round(hourly*dayHours);
+  var won=function(n){return n.toLocaleString('ko-KR')+'원';};
+  document.getElementById('amt').innerHTML='<span>'+won(Math.round(daily*d))+'</span>';
+  document.getElementById('detail').textContent='시간급 '+won(hourly)+' ('+won(w)+' ÷ '+monthHours+'시간) × 하루 '+(Math.round(dayHours*100)/100)+'시간 = 1일 통상임금 '+won(daily)+', × '+d+'일';
+  result.style.display='block';
+}
+</script>
+</body>
+</html>

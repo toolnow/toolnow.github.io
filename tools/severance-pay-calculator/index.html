@@ -40,6 +40,8 @@ h2{font-size:18px;margin:30px 0 8px}p{font-size:14px;line-height:1.75;color:#333
 .more a{color:#1b64da;text-decoration:none;font-weight:600;font-size:14px}
 footer{max-width:560px;margin:0 auto;padding:0 16px 40px;font-size:13px;color:#8b95a1}
 footer a{color:#6b7684}
+.basis h3{font-size:15.5px;margin:18px 0 6px}.basis ul{padding-left:20px;margin:0 0 10px}.basis li{font-size:14px;line-height:1.75;margin:4px 0}.basis a{color:#1b64da}
+.result .amt{font-size:clamp(20px,6.6vw,28px);line-height:1.35}.result .amt span{display:inline-block;white-space:nowrap}
 </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-NJL173HHPY"></script>
@@ -95,8 +97,26 @@ footer a{color:#6b7684}
 <p>상여금, 연차수당, 각종 수당이 평균임금에 포함되면 실제 퇴직금은 계산 결과보다 커질 수 있습니다. 반대로 퇴직 전 3개월에 무급휴가나 임금 삭감이 있었다면 줄어들 수 있습니다. 퇴직소득세도 별도로 공제됩니다.</p>
 <p>근속기간이 1년 미만이거나, 4주 평균 주 15시간 미만으로 일한 경우에는 법정 퇴직금이 발생하지 않습니다. 정확한 금액은 회사 인사팀이나 고용노동부 퇴직금 계산기로 확인하세요.</p>
 
+<section class="basis">
+<h2>계산 예시</h2>
+<ul>
+<li>월급 300만 원이 모두 통상임금이고 정확히 1년(365일) 일했다면: 하루 통상임금 3,000,000 ÷ 209 × 8 = 114,832.5원, × 30일 = <b>3,444,976원</b></li>
+<li>월 평균임금 400만 원, 월 통상임금 300만 원, 3년 6개월 일했다면: 하루 평균임금 4,000,000 × 3 ÷ 91.3 = 131,434.8원이 하루 통상임금보다 커서 평균임금으로 계산합니다. × 30일 × 3.5년 = <b>13,800,657원</b></li>
+</ul>
+<h2>공식 출처</h2>
+<ul>
+<li><a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EA%B7%BC%EB%A1%9C%EC%9E%90%ED%87%B4%EC%A7%81%EA%B8%89%EC%97%AC%EB%B3%B4%EC%9E%A5%EB%B2%95/%EC%A0%9C8%EC%A1%B0" target="_blank" rel="noopener">근로자퇴직급여 보장법 제8조</a> 1년에 30일분 이상의 평균임금</li>
+<li><a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EA%B7%BC%EB%A1%9C%EC%9E%90%ED%87%B4%EC%A7%81%EA%B8%89%EC%97%AC%EB%B3%B4%EC%9E%A5%EB%B2%95/%EC%A0%9C4%EC%A1%B0" target="_blank" rel="noopener">같은 법 제4조</a> 1년 미만, 주 15시간 미만 제외</li>
+<li><a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EA%B7%BC%EB%A1%9C%EA%B8%B0%EC%A4%80%EB%B2%95/%EC%A0%9C2%EC%A1%B0" target="_blank" rel="noopener">근로기준법 제2조</a> 평균임금의 뜻, 통상임금보다 적으면 통상임금으로 계산(제2항)</li>
+<li><a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EA%B7%BC%EB%A1%9C%EA%B8%B0%EC%A4%80%EB%B2%95%EC%8B%9C%ED%96%89%EB%A0%B9/%EC%A0%9C6%EC%A1%B0" target="_blank" rel="noopener">근로기준법 시행령 제6조</a> 통상임금을 시간급과 일급으로 바꾸는 방법</li>
+<li>고용노동부, <a href="https://www.moel.go.kr/retirementpayCal.do" target="_blank" rel="noopener">퇴직금 계산기</a></li>
+</ul>
+<p>마지막으로 확인한 날: 2026년 12월 24일. 틀린 곳을 보셨다면 <a href="/contact.html">알려 주세요</a>.</p>
+</section>
+
 <div class="more">
 <div style="font-size:13px;color:#8b95a1;margin-bottom:6px">다른 도구</div>
+<a href="/tools/annual-leave-pay-calculator/">🌴 연차수당 계산기 - 남은 연차를 돈으로 계산</a><br>
 <a href="/tools/date-calculator/">📅 날짜 계산기 - 두 날짜 사이 며칠인지 계산</a>
 </div>
 </div>
@@ -124,7 +144,7 @@ function calc(){
   var daily=useOrdinary?ordinaryDaily:average;
   var pay=function(d){return Math.round(d*30*days/365).toLocaleString('ko-KR')+'원';};
   var isRange=ov==='';
-  document.getElementById('amt').textContent=isRange?pay(average)+' ~ '+pay(ordinaryDaily):pay(daily);
+  document.getElementById('amt').innerHTML=isRange?'<span>'+pay(average)+' ~</span> <span>'+pay(ordinaryDaily)+'</span>':'<span>'+pay(daily)+'</span>';
   document.getElementById('detail').textContent='근속 '+y+'년 '+m+'개월(약 '+Math.round(days).toLocaleString('ko-KR')+'일), 월 평균임금 '+s.toLocaleString('ko-KR')+'원 기준 간이 계산입니다.'+(isRange?' 월 통상임금을 비워 두어서 범위로 보여 드려요. 월급이 전부 기본급과 고정수당이면 큰 쪽이고, 연장·야간수당이나 성과급이 섞여 있으면 그보다 작아요. 월 통상임금을 넣으면 하나로 나와요.':useOrdinary?' 하루 통상임금이 하루 평균임금보다 커서 통상임금 기준으로 계산했어요 (월 통상임금 '+o.toLocaleString('ko-KR')+'원).':'');
   result.style.display='block';
 }

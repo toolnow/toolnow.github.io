@@ -90,6 +90,7 @@ EXCLUDED_FROM_NAV_CHECK = {
 STANDALONE_NAV_FILES = [
     "tools/index.html",
     "tools/age.html",
+    "tools/annual-leave-pay-calculator/index.html",
     "tools/car-tax.html",
     "tools/char-count.html",
     "tools/color.html",
@@ -106,6 +107,13 @@ STANDALONE_NAV_FILES = [
     "ebook/living-30-sample/index.html",
     "games/fridge-merge/index.html",
 ]
+
+# 심사 동안 검색에서 뺄 도구 목록. scripts/noindex_tools.json 의 "enabled" 를 false 로
+# 바꾸고 sync_site.py 를 돌리면 noindex 가 지워지고 사이트맵에도 다시 들어간다.
+NOINDEX_TOOLS_FILE = "scripts/noindex_tools.json"
+NOINDEX_TAG = '<meta name="robots" content="noindex,follow" data-hold="review">'
+SITEMAP_COPIES = ["sitemap-1.xml"]  # sitemap.xml 과 항상 같은 내용
+TRUST_BOX_RE = re.compile(r'<aside class="trust-box".*?</aside>\n?', re.S)
 
 ORIGINAL_SITEMAP_URLS = [
     f"{SITE_URL}/",
@@ -135,6 +143,8 @@ ORIGINAL_SITEMAP_URLS = [
     f"{SITE_URL}/tools/qr.html",
     f"{SITE_URL}/tools/severance-pay-calculator/",
     f"{SITE_URL}/tools/date-calculator/",
+    f"{SITE_URL}/tools/loan-interest-calculator.html",
+    f"{SITE_URL}/tools/annual-leave-pay-calculator/",
     f"{SITE_URL}/tools/char-count.html",
     f"{SITE_URL}/tools/age.html",
     f"{SITE_URL}/tools/pyeong.html",
@@ -153,6 +163,88 @@ ORIGINAL_SITEMAP_URLS = [
 def load_topics() -> list[dict]:
     data = json.loads((ROOT / "scripts" / "topics.json").read_text(encoding="utf-8"))
     return data["topics"]
+
+
+def load_noindex_tools() -> tuple[bool, list[str]]:
+    data = json.loads((ROOT / NOINDEX_TOOLS_FILE).read_text(encoding="utf-8"))
+    return bool(data["enabled"]), list(data["tools"])
+
+
+def held_tool_urls() -> set[str]:
+    enabled, tools = load_noindex_tools()
+    return {f"{SITE_URL}/{rel}" for rel in tools} if enabled else set()
+
+
+def required_sitemap_urls() -> list[str]:
+    held = held_tool_urls()
+    _, tools = load_noindex_tools()
+    urls = list(ORIGINAL_SITEMAP_URLS)
+    urls += [f"{SITE_URL}/{rel}" for rel in tools if f"{SITE_URL}/{rel}" not in urls]
+    return [u for u in urls if u not in held]
+
+
+def sync_noindex_tools() -> None:
+    enabled, tools = load_noindex_tools()
+    for rel in tools:
+        path = ROOT / rel
+        text = path.read_text(encoding="utf-8")
+        cleaned = text.replace(NOINDEX_TAG + "\n", "")
+        updated = cleaned
+        if enabled:
+            updated = re.sub(r"(</title>\n?)", lambda m: m.group(1) + NOINDEX_TAG + "\n", cleaned, count=1)
+        if updated != text:
+            path.write_text(updated, encoding="utf-8")
+
+
+def render_trust_box(lang: str, checked: str) -> str:
+    """글마다 붙는 '이렇게 만들어요' 상자. 날짜는 글의 JSON-LD dateModified 를 쓴다."""
+    if lang == "en":
+        y, m, d = (int(x) for x in checked.split("-"))
+        month = [
+            "January", "February", "March", "April", "May", "June", "July",
+            "August", "September", "October", "November", "December",
+        ][m - 1]
+        return (
+            '<aside class="trust-box" aria-label="How this article is made">'
+            "<p><strong>How this article is made</strong></p>"
+            "<p>We draft with AI tools, then check the figures and dates against official sources before publishing. When we cannot open the original, we check a press report and list it as the source. "
+            f'Last checked: <time datetime="{checked}">{month} {d}, {y}</time>.</p>'
+            f'<p>See something wrong? <a href="{CONTACT_FORM_URL}" target="_blank" rel="noopener">Tell us through the contact form</a>. '
+            '<a href="/about.html#corrections">Corrections log</a></p></aside>'
+        )
+    return (
+        '<aside class="trust-box" aria-label="이 글은 이렇게 만들어요">'
+        "<p><strong>이 글은 이렇게 만들어요</strong></p>"
+        "<p>AI 도구로 초안을 쓰고, 숫자와 날짜를 공식 원문과 대조한 뒤 올립니다. 원문을 열 수 없으면 보도로 확인하고 그 보도를 출처에 적습니다. "
+        f'마지막으로 확인한 날: <time datetime="{checked}">{format_ko_date(checked)}</time></p>'
+        f'<p>틀린 곳을 보셨다면 <a href="{CONTACT_FORM_URL}" target="_blank" rel="noopener">문의 폼으로 알려 주세요</a>. '
+        '<a href="/about.html#corrections">고친 기록 보기</a></p></aside>'
+    )
+
+
+def inject_trust_box(text: str, lang: str) -> str:
+    m = re.search(r'"dateModified":\s*"(\d{4}-\d{2}-\d{2})', text) or re.search(
+        r'"datePublished":\s*"(\d{4}-\d{2}-\d{2})', text
+    )
+    if not m:
+        raise ValueError("Post has no dateModified/datePublished in JSON-LD")
+    text = TRUST_BOX_RE.sub("", text)
+    box = render_trust_box(lang, m.group(1)) + "\n"
+    for anchor in ('<p class="pair-link">', "</article>"):
+        if anchor in text:
+            return text.replace(anchor, box + anchor, 1)
+    raise ValueError("Post has neither pair-link nor </article>")
+
+
+OG_IMAGE_RE = re.compile(r'<meta property="og:image" content="([^"]+)">\n')
+
+
+def sync_twitter_image(text: str) -> str:
+    """og:image 와 같은 그림을 twitter:image 로도 적는다."""
+    text = re.sub(r'<meta name="twitter:image" content="[^"]*">\n', "", text)
+    return OG_IMAGE_RE.sub(
+        lambda m: m.group(0) + f'<meta name="twitter:image" content="{m.group(1)}">\n', text, count=1
+    )
 
 
 def format_ko_date(iso_date: str) -> str:
@@ -184,6 +276,7 @@ def parse_posts(lang: str) -> list[dict]:
                 "slug": slug,
                 "url": f"/{lang}/posts/{slug}/",
                 "date": ld.get("datePublished", ""),
+                "modified": (ld.get("dateModified") or ld.get("datePublished", ""))[:10],
                 "title": ld.get("headline", slug),
                 "description": ld.get("description", ""),
                 "tags": [str(t).strip() for t in tags],
@@ -525,6 +618,7 @@ def render_topic_page(topic: dict, topics: list[dict], posts: list[dict]) -> str
 <meta property="og:description" content="{desc_esc}">
 <meta property="og:url" content="{canonical}">
 <meta property="og:image" content="{SITE_URL}/assets/images/og-cover.jpg">
+<meta name="twitter:image" content="{SITE_URL}/assets/images/og-cover.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/style.css">
@@ -607,6 +701,21 @@ def sync_sitemap(topics: list[dict]) -> None:
         if noindex_url in existing_locs:
             raise ValueError(f"noindex sample URL should not be in sitemap.xml: {noindex_url}")
 
+    # Drop tools that are on hold
+    for url in held_tool_urls():
+        text = re.sub(rf"[ \t]*<url><loc>{re.escape(url)}</loc>.*?</url>\n", "", text)
+    existing_locs = set(re.findall(r"<loc>(.*?)</loc>", text))
+
+    # Posts: add missing ones and keep lastmod equal to the post's dateModified
+    for post in parse_kr_posts() + parse_en_posts():
+        full = f"{SITE_URL}{post['url']}"
+        if full in existing_locs:
+            text = re.sub(
+                rf"(<loc>{re.escape(full)}</loc><lastmod>)[^<]*(</lastmod>)",
+                lambda m, d=post["modified"]: m.group(1) + d + m.group(2),
+                text,
+            )
+
     to_add = []
     for rel in SITEMAP_REQUIRED_NEW:
         full = f"{SITE_URL}{rel}"
@@ -614,6 +723,19 @@ def sync_sitemap(topics: list[dict]) -> None:
             to_add.append(
                 f"  <url><loc>{full}</loc><lastmod>{LASTMOD_NEW}</lastmod>"
                 f"<changefreq>weekly</changefreq><priority>0.8</priority></url>"
+            )
+    for post in parse_kr_posts() + parse_en_posts():
+        full = f"{SITE_URL}{post['url']}"
+        if full not in existing_locs:
+            to_add.append(
+                f"  <url><loc>{full}</loc><lastmod>{post['modified']}</lastmod>"
+                f"<changefreq>monthly</changefreq><priority>0.8</priority></url>"
+            )
+    for full in required_sitemap_urls():
+        if "/tools/" in full and full not in existing_locs and full != f"{SITE_URL}/tools/":
+            to_add.append(
+                f"  <url><loc>{full}</loc><lastmod>{LASTMOD_NEW}</lastmod>"
+                f"<changefreq>monthly</changefreq><priority>0.7</priority></url>"
             )
     for t in topics:
         full = f"{SITE_URL}/kr/topics/{t['slug']}/"
@@ -626,7 +748,12 @@ def sync_sitemap(topics: list[dict]) -> None:
     if to_add:
         block = "\n".join(to_add) + "\n</urlset>"
         text = re.sub(r"\s*</urlset>\s*$", "\n" + block, text)
-        sitemap_path.write_text(text, encoding="utf-8")
+    if not text.endswith("\n"):
+        text += "\n"
+    for name in ["sitemap.xml", *SITEMAP_COPIES]:
+        out = ROOT / name
+        if not out.is_file() or out.read_text(encoding="utf-8") != text:
+            out.write_text(text, encoding="utf-8")
 
 
 def _render_sitemap_cards(items: list[dict]) -> str:
@@ -743,6 +870,7 @@ def render_sitemap_html(
 <meta property="og:description" content="{desc_esc}">
 <meta property="og:url" content="{canonical}">
 <meta property="og:image" content="{SITE_URL}/assets/images/og-cover.jpg">
+<meta name="twitter:image" content="{SITE_URL}/assets/images/og-cover.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/style.css">
@@ -851,6 +979,9 @@ def build() -> None:
     posts = parse_kr_posts()
     en_posts = parse_en_posts()
 
+    # 0. Hold thin tools out of search (scripts/noindex_tools.json)
+    sync_noindex_tools()
+
     # 1. Generate topic pages
     print("Topic classification (from scripts/topics.json):")
     for topic in topics:
@@ -922,6 +1053,10 @@ def build() -> None:
                 r'<nav class="crumb">.*?</nav>',
             )
 
+        if "/posts/" in rel:
+            updated = inject_trust_box(updated, lang)
+        updated = sync_twitter_image(updated)
+
         if updated != text:
             path.write_text(updated, encoding="utf-8")
 
@@ -935,7 +1070,7 @@ def build() -> None:
             print(f"  [skip missing] {rel}")
             continue
         text = path.read_text(encoding="utf-8")
-        updated = replace_header_footer(text, lang, active, variant="section")
+        updated = sync_twitter_image(replace_header_footer(text, lang, active, variant="section"))
         if updated != text:
             path.write_text(updated, encoding="utf-8")
 
@@ -1151,16 +1286,42 @@ def check() -> int:
         expected_new = [f"{SITE_URL}{rel}" for rel in SITEMAP_REQUIRED_NEW] + [
             f"{SITE_URL}/kr/topics/{t['slug']}/" for t in topics
         ]
-        for url in ORIGINAL_SITEMAP_URLS + expected_new:
+        for url in required_sitemap_urls() + expected_new:
             if url not in loc_set:
                 errors.append(f"[SITEMAP] missing URL {url}")
         for noindex_url in find_noindex_ebook_urls():
             if noindex_url in loc_set:
                 errors.append(f"[SITEMAP] noindex URL {noindex_url} must not be included")
+        for url in sorted(held_tool_urls() & loc_set):
+            errors.append(f"[SITEMAP] held tool {url} must not be included")
+        for post in parse_kr_posts() + parse_en_posts():
+            if f"{SITE_URL}{post['url']}" not in loc_set:
+                errors.append(f"[SITEMAP] missing post {post['url']}. Run: python3 scripts/sync_site.py")
+        robots = (ROOT / "robots.txt").read_text(encoding="utf-8")
+        for name in ["sitemap.xml", *SITEMAP_COPIES]:
+            if f"Sitemap: {SITE_URL}/{name}" not in robots:
+                errors.append(f"[ROBOTS] robots.txt does not list {name}")
+        for name in SITEMAP_COPIES:
+            copy = ROOT / name
+            if not copy.is_file() or copy.read_bytes() != sitemap_path.read_bytes():
+                errors.append(f"[SITEMAP] {name} differs from sitemap.xml. Run: python3 scripts/sync_site.py")
         sitemap_count = len(locs)
     except ET.ParseError as exc:
         errors.append(f"[SITEMAP] invalid XML: {exc}")
         sitemap_count = 0
+
+    # 6b. Trust box on posts, noindex tag on held tools
+    for lang in ("kr", "en"):
+        for path in sorted((ROOT / lang / "posts").glob("*/index.html")):
+            text = path.read_text(encoding="utf-8")
+            if inject_trust_box(text, lang) != text:
+                errors.append(
+                    f"[TRUST-BOX] {path.relative_to(ROOT)}: missing or outdated. Run: python3 scripts/sync_site.py"
+                )
+    enabled, held = load_noindex_tools()
+    for rel in held:
+        if (NOINDEX_TAG in (ROOT / rel).read_text(encoding="utf-8")) != enabled:
+            errors.append(f"[NOINDEX] {rel}: tag does not match {NOINDEX_TOOLS_FILE}. Run: python3 scripts/sync_site.py")
 
     # 7. Ensure excluded gomnek file wasn't accidentally checked/required
     skipped = [r for r in EXCLUDED_FROM_NAV_CHECK if r in all_html]
