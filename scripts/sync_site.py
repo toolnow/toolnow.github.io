@@ -81,7 +81,15 @@ SITEMAP_REQUIRED_NEW = [
     "/tools/",
     "/games/",
     "/ebook/",
+    "/onlyme/",
 ]
+
+# 첫 화면에서 하루 세 문제 투표로 들어가는 줄. index.html을 새로 만들어도 다시 넣는다.
+ONLYME_LINK = (
+    '<p class="onlyme-link"><a href="/onlyme/"><img src="/onlyme/gomnek-nod.webp" alt="" width="48" height="48">'
+    "<span><strong>나만 그래?</strong> 수건, 몇 번 쓰고 빨아요?</span>"
+    '<span class="more">→</span></a></p>\n'
+)
 
 EXCLUDED_FROM_NAV_CHECK = {
     "games/gomnek-salary/index.html",  # preserved uncommitted edit; excluded per brief
@@ -338,6 +346,10 @@ def discover_games() -> list[dict]:
                 "description": desc,
             }
         )
+    onlyme = ROOT / "onlyme" / "index.html"
+    if onlyme.is_file():
+        meta = _parse_page_meta(onlyme)
+        games.append({"url": "/onlyme/", "title": meta.first_h1, "description": meta.meta_description})
     games.sort(key=lambda item: (order_hint.get(item["url"], 10_000), item["title"], item["url"]))
     return games
 
@@ -907,6 +919,10 @@ def build() -> None:
                 nav_html,
                 r'<div class="block-head"><h2>최신 글 · 한국어</h2><a class="more" href="/kr/">전체 보기</a></div>',
             )
+            updated = re.sub(r'<p class="onlyme-link">.*?</p>\n', "", updated, flags=re.S)
+            if '<section class="block">' not in updated:
+                raise ValueError("Could not place the /onlyme/ link in index.html")
+            updated = updated.replace('<section class="block">', ONLYME_LINK + '<section class="block">', 1)
         elif rel == "kr/index.html":
             nav_html = "\n" + render_topic_nav(topics, "all")
             updated = inject_or_replace_topic_nav(
@@ -1092,6 +1108,9 @@ def check() -> int:
                         errors.append(
                             f"[BLOG-MENU] {rel}: forbidden link {href} in {block_name}"
                         )
+
+        if rel == "index.html" and ONLYME_LINK not in text:
+            errors.append("[ONLYME] index.html: missing /onlyme/ link. Run: python3 scripts/sync_site.py")
 
         # 4b. Section listing page checks (full 6-item nav)
         if rel in section_listing_pages:
