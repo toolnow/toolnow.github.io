@@ -453,3 +453,14 @@ main > p { color: var(--ink-soft); }
 @media (max-width: 559px) {
   .sitemap-list a { flex-direction: column; gap: 2px; padding: 12px 2px; }
 }
+
+/* ── 첫 화면의 하루 세 문제 투표 줄 ─────────────────────── */
+.onlyme-link { margin: 20px 0 0; }
+.onlyme-link a {
+  display: flex; align-items: center; gap: 12px; padding: 10px 16px; color: var(--ink);
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); line-height: 1.45; font-size: 15.5px;
+}
+.onlyme-link a:hover { text-decoration: none; border-color: var(--accent); }
+.onlyme-link img { flex: none; }
+.onlyme-link strong { display: block; }
+.onlyme-link .more { margin-left: auto; flex: none; }
