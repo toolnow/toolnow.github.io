@@ -217,14 +217,14 @@ footer{margin-top:44px;font-size:13px;color:var(--muted);border-top:1px solid va
   function annualTax(){
     if (mode === "annual") {
       var v = parseFloat($("annualTax").value);
-      return isFinite(v) && v > 0 ? v : 0;
+      return v > 0 && v <= 1e9 ? v : 0;
     }
     var base;
     if ($("ev").checked) {
       base = 100000;
     } else {
       var cc = parseFloat($("cc").value);
-      if (!isFinite(cc) || cc <= 0) return 0;
+      if (!(cc > 0 && cc <= 100000)) return 0;
       var per = cc <= 1000 ? 80 : (cc <= 1600 ? 140 : 200);
       base = cc * per;
       var age = parseInt($("carAge").value, 10);
@@ -244,6 +244,13 @@ footer{margin-top:44px;font-size:13px;color:var(--muted);border-top:1px solid va
   function render(){
     var annual = annualTax();
     var key = $("when").value;
+    if (!annual) {
+      $("rAnnual").textContent = "-";
+      $("rPay").textContent = "-";
+      $("rDetail").textContent = (mode === "annual" ? "연세액" : "배기량") + "을 확인해 주세요.";
+      $("compareBody").innerHTML = "";
+      return;
+    }
     var r = calc(annual, key);
     $("rAnnual").textContent = fmt(annual);
     $("rPay").textContent = fmt(r.pay);

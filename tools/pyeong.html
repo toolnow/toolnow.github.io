@@ -25,5 +25,5 @@
   </div>
 </header>
 <div class="wrap"><p><a href="/tools/">← 도구 모음</a></p><h1>평수 변환기</h1><div class="sub">평과 제곱미터(㎡)를 서로 변환합니다.</div>
-<div class="card"><label>평</label><input id="p" type="number" oninput="c1()"><label>제곱미터(㎡)</label><input id="m" type="number" oninput="c2()"></div><h2>사용법</h2><p>1평은 약 3.3058㎡입니다. 아파트 전용면적 84㎡는 약 25.4평입니다.</p>
-<p>입력한 내용은 서버로 전송되지 않고 브라우저 안에서만 처리됩니다.</p></div><script>function c1(){document.getElementById('m').value=(document.getElementById('p').value*3.3058).toFixed(2)}function c2(){document.getElementById('p').value=(document.getElementById('m').value/3.3058).toFixed(2)}</script></body></html>
+<div class="card"><label>평</label><input id="p" type="number" oninput="c1()"><label>제곱미터(㎡)</label><input id="m" type="number" oninput="c2()"><div class="result" id="w" hidden>0 이상의 알맞은 넓이를 넣어 주세요.</div></div><h2>사용법</h2><p>1평은 약 3.3058㎡입니다. 아파트 전용면적 84㎡는 약 25.4평입니다.</p>
+<p>입력한 내용은 서버로 전송되지 않고 브라우저 안에서만 처리됩니다.</p></div><script>function conv(from,to,f){var v=document.getElementById(from).value,o=document.getElementById(to),w=document.getElementById('w');var x=f(+v);var bad=v!==''&&!(+v>=0&&x<1e15);w.hidden=!bad;o.value=(v===''||bad)?'':x.toFixed(2)}function c1(){conv('p','m',function(x){return x*3.3058})}function c2(){conv('m','p',function(x){return x/3.3058})}</script></body></html>

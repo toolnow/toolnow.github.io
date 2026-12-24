@@ -26,4 +26,4 @@
 </header>
 <div class="wrap"><p><a href="/tools/">← 도구 모음</a></p><h1>만나이 계산기</h1><div class="sub">생년월일로 만 나이를 바로 계산합니다.</div>
 <div class="card"><label>생년월일</label><input id="d" type="date"><button onclick="c()">계산하기</button><div class="result" id="r"></div></div><h2>사용법</h2><p>2023년부터 법적 나이는 만 나이로 통일됐습니다. 생일이 지났는지에 따라 한 살이 달라집니다.</p>
-<p>입력한 내용은 서버로 전송되지 않고 브라우저 안에서만 처리됩니다.</p></div><script>function c(){var d=new Date(document.getElementById('d').value);var n=new Date();var a=n.getFullYear()-d.getFullYear();var m=n.getMonth()-d.getMonth();if(m<0||(m==0&&n.getDate()<d.getDate()))a--;document.getElementById('r').textContent='만 '+a+'세'}</script></body></html>
+<p>입력한 내용은 서버로 전송되지 않고 브라우저 안에서만 처리됩니다.</p></div><script>function c(){var r=document.getElementById('r');var p=/^(\d{4})-(\d{2})-(\d{2})$/.exec(document.getElementById('d').value);var n=new Date();var a=-1;if(p){a=n.getFullYear()-p[1];var m=n.getMonth()+1-p[2];if(m<0||(m==0&&n.getDate()<+p[3]))a--}if(a<0||a>150){r.textContent='생년월일을 확인해 주세요.';return}r.textContent='만 '+a+'세'}</script></body></html>

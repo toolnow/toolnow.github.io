@@ -70,6 +70,9 @@ footer a{color:#6b7684}
 <div class="card">
 <label for="salary">월 평균임금 (원)</label>
 <input id="salary" type="number" inputmode="numeric" min="0" placeholder="예: 3000000">
+<label for="ordinary">월 통상임금 (원, 선택)</label>
+<input id="ordinary" type="number" inputmode="numeric" min="0" placeholder="비우면 위 월급과 같다고 봅니다">
+<p style="font-size:13px;color:#6b7684;margin:6px 0 0">기본급, 매달 정해진 금액으로 받는 직책·자격수당, 정기상여금(한 달 치로 나눈 금액)이 들어갑니다. 연장·야간·휴일근로수당과 실적에 따라 달라지는 성과급은 빠집니다. 위 월급에 이런 수당이 섞여 있으면 통상임금을 따로 넣어 주세요.</p>
 <div class="row">
 <div><label for="years">근속 연수</label><input id="years" type="number" inputmode="numeric" min="0" placeholder="예: 3"></div>
 <div><label for="months">추가 개월</label><input id="months" type="number" inputmode="numeric" min="0" max="11" placeholder="예: 6"></div>
@@ -85,7 +88,8 @@ footer a{color:#6b7684}
 
 <h2>퇴직금은 어떻게 계산되나요?</h2>
 <p>법정 퇴직금 공식은 <b>1일 평균임금 × 30일 × (재직일수 ÷ 365)</b>입니다. 1일 평균임금은 퇴직 전 3개월간 받은 임금 총액을 그 기간의 총 일수로 나눈 값입니다.</p>
-<p>이 계산기는 입력한 월급이 매달 일정하다고 가정하고, 1일 평균임금을 월급 × 3 ÷ 91.3일(3개월 평균 일수)로 근사합니다. 그래서 근속 1년당 대략 월급의 98.6% 정도가 나오는 구조입니다.</p>
+<p>이 계산기는 입력한 월급이 매달 일정하다고 가정하고, 1일 평균임금을 월급 × 3 ÷ 91.3일(3개월 평균 일수)로 근사합니다.</p>
+<p>하루 통상임금이 하루 평균임금보다 크면 통상임금으로 계산합니다. 하루 통상임금은 월 통상임금 ÷ 209시간 × 8시간입니다(주 40시간 근무 기준). 월급 300만 원이 모두 통상임금이고 정확히 1년 일했다면 3,444,976원이 나옵니다.</p>
 
 <h2>실제 금액이 달라지는 경우</h2>
 <p>상여금, 연차수당, 각종 수당이 평균임금에 포함되면 실제 퇴직금은 계산 결과보다 커질 수 있습니다. 반대로 퇴직 전 3개월에 무급휴가나 임금 삭감이 있었다면 줄어들 수 있습니다. 퇴직소득세도 별도로 공제됩니다.</p>
@@ -105,14 +109,22 @@ function calc(){
   var warn=document.getElementById('warn'), result=document.getElementById('result');
   warn.style.display='none'; result.style.display='none';
   if(s<=0){warn.textContent='월 평균임금을 입력해 주세요.';warn.style.display='block';return;}
+  var ov=document.getElementById('ordinary').value;
+  var o=ov===''?s:parseFloat(ov);
+  if(!(o>0)){warn.textContent='월 통상임금은 1원 이상으로 넣거나 비워 두세요.';warn.style.display='block';return;}
+  if(s>1e10||o>1e10||y>100){warn.textContent='숫자가 너무 커요. 임금과 근속 연수를 확인해 주세요.';warn.style.display='block';return;}
+  if(y<0||m<0){warn.textContent='근속 연수와 추가 개월은 0 이상으로 입력해 주세요.';warn.style.display='block';return;}
   if(m>11){warn.textContent='추가 개월은 0~11 사이로 입력해 주세요. 12개월이면 근속 연수에 1을 더하면 됩니다.';warn.style.display='block';return;}
   var totalMonths=y*12+m;
   if(totalMonths<12){warn.textContent='근속 1년 미만이면 법정 퇴직금이 발생하지 않습니다. 회사 규정에 따라 별도 지급이 있을 수 있습니다.';warn.style.display='block';return;}
   var days=totalMonths/12*365;
-  var daily=s*3/91.3;
+  var average=s*3/91.3;
+  var ordinaryDaily=o/209*8;
+  var useOrdinary=ordinaryDaily>average;
+  var daily=useOrdinary?ordinaryDaily:average;
   var total=Math.round(daily*30*days/365);
   document.getElementById('amt').textContent=total.toLocaleString('ko-KR')+'원';
-  document.getElementById('detail').textContent='근속 '+y+'년 '+m+'개월(약 '+Math.round(days).toLocaleString('ko-KR')+'일), 월 평균임금 '+s.toLocaleString('ko-KR')+'원 기준 간이 계산입니다.';
+  document.getElementById('detail').textContent='근속 '+y+'년 '+m+'개월(약 '+Math.round(days).toLocaleString('ko-KR')+'일), 월 평균임금 '+s.toLocaleString('ko-KR')+'원 기준 간이 계산입니다.'+(useOrdinary?' 하루 통상임금이 하루 평균임금보다 커서 통상임금 기준으로 계산했어요 (월 통상임금 '+o.toLocaleString('ko-KR')+'원).':'');
   result.style.display='block';
 }
 </script>

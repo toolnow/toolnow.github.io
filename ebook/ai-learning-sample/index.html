@@ -57,7 +57,11 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun 
 
 .validation-box{margin:34px 0 0;padding:20px 22px;border-radius:12px;background:var(--accent);color:#e8f5ef;text-align:center}
 .validation-box p{margin:0;font-size:.98rem;line-height:1.65;font-weight:600}
-.validation-box .sub{margin:8px 0 0;font-size:.82rem;font-weight:400;color:rgba(232,245,239,.82)}
+.validation-box .note{margin:8px 0 0;font-size:.88rem;font-weight:400;opacity:.95}
+.validation-box .cta-wrap{margin:14px 0 0;font-weight:700}
+.validation-box .validation-link{display:inline-block;padding:10px 18px;border-radius:999px;background:#27e1c1;color:#0f1b2d;font-size:.92rem;font-weight:700;text-decoration:none;transition:opacity .15s ease}
+.validation-box .validation-link:hover,.validation-box .validation-link:focus-visible{opacity:.9;text-decoration:underline}
+.validation-box .sub{margin:14px 0 0;font-size:.82rem;font-weight:400;color:rgba(232,245,239,.82)}
 
 @media (max-width:600px){
   .wrap{padding:14px 12px 44px}
@@ -230,6 +234,8 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun 
 
     <aside class="validation-box" aria-label="출간 전 수요 검증 안내">
       <p>이 책이 나오면 읽고 싶은지 댓글로 알려 주세요.</p>
+      <p class="note">완성본이 나오면 알려 드릴까요? 스레드 글에 「공부」라고 댓글을 남겨 주세요.</p>
+      <p class="cta-wrap"><a class="validation-link" href="https://www.threads.com/@2000.mil.ever/post/DhPEgZtCB8W" target="_blank" rel="noopener noreferrer">스레드 게시글에서 댓글 남기기 →</a></p>
       <p class="sub">출간 전 수요 검증용 샘플 페이지이며, 현재 결제·판매 페이지가 아닙니다.</p>
     </aside>
   </article>

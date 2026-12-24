@@ -103,6 +103,7 @@ function parseDate(id){
   var v=document.getElementById(id).value;
   if(!v)return null;
   var p=v.split('-');
+  if(+p[0]<1000||+p[0]>9999)return null;
   return new Date(Date.UTC(+p[0],+p[1]-1,+p[2]));
 }
 function fmt(d){
@@ -111,7 +112,7 @@ function fmt(d){
 function diff(){
   var a=parseDate('from'), b=parseDate('to');
   var box=document.getElementById('diffResult');
-  if(!a||!b){document.getElementById('diffBig').textContent='날짜를 모두 선택해 주세요';document.getElementById('diffDetail').textContent='';box.style.display='block';return;}
+  if(!a||!b){document.getElementById('diffBig').textContent='날짜를 모두 확인해 주세요';document.getElementById('diffDetail').textContent='';box.style.display='block';return;}
   var days=Math.round((b-a)/86400000);
   document.getElementById('diffBig').textContent=Math.abs(days).toLocaleString('ko-KR')+'일';
   var detail=fmt(a)+'부터 '+fmt(b)+'까지';
@@ -126,6 +127,7 @@ function shift(){
   var box=document.getElementById('shiftResult');
   if(!base||isNaN(n)){document.getElementById('shiftBig').textContent='기준일과 일수를 입력해 주세요';document.getElementById('shiftDetail').textContent='';box.style.display='block';return;}
   var d=new Date(base.getTime()+n*86400000);
+  if(isNaN(d)||d.getUTCFullYear()<1||d.getUTCFullYear()>9999){document.getElementById('shiftBig').textContent='일수가 너무 커요. 다시 확인해 주세요';document.getElementById('shiftDetail').textContent='';box.style.display='block';return;}
   document.getElementById('shiftBig').textContent=fmt(d);
   document.getElementById('shiftDetail').textContent=fmt(base)+' 기준 '+(n>=0?n+'일 뒤':Math.abs(n)+'일 전')+'입니다.';
   box.style.display='block';

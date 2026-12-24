@@ -26,4 +26,5 @@
 </header>
 <div class="wrap"><p><a href="/tools/">← 도구 모음</a></p><h1>글자수 세기</h1><div class="sub">공백 포함·제외 글자수와 바이트를 바로 셉니다.</div>
 <div class="card"><label>텍스트</label><textarea id="t" rows="8" oninput="c()"></textarea><div class="result" id="r">0자</div></div><h2>사용법</h2><p>자기소개서, 보고서, SNS 글자수 제한을 확인할 때 붙여넣기만 하면 됩니다.</p>
-<p>입력한 내용은 서버로 전송되지 않고 브라우저 안에서만 처리됩니다.</p></div><script>function c(){var v=document.getElementById('t').value;var no=v.replace(/\s/g,'').length;var bytes=new Blob([v]).size;document.getElementById('r').textContent='공백 포함 '+v.length+'자 · 공백 제외 '+no+'자 · '+bytes+'바이트'}</script></body></html>
+<p>바이트는 두 가지 기준으로 보여 줍니다. UTF-8은 한글 한 글자를 3바이트로, EUC-KR 방식은 2바이트로 셉니다. 영문·숫자·공백은 둘 다 1바이트입니다. 제출하는 곳이 어느 기준을 쓰는지 확인하세요.</p>
+<p>입력한 내용은 서버로 전송되지 않고 브라우저 안에서만 처리됩니다.</p></div><script>function c(){var v=document.getElementById('t').value;var no=v.replace(/\s/g,'').length;var utf8=new Blob([v]).size;var euc=0;for(var ch of v)euc+=ch.codePointAt(0)<128?1:2;document.getElementById('r').textContent='공백 포함 '+v.length+'자 · 공백 제외 '+no+'자 · UTF-8(한글 3바이트) '+utf8+'바이트 · EUC-KR 방식(한글 2바이트) '+euc+'바이트'}</script></body></html>
