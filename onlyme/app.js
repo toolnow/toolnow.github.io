@@ -5,6 +5,7 @@ var API = 'https://vote.129-225-128-108.sslip.io';
 var PAGE = 'https://toolnow.github.io/onlyme/';
 var MIN = 10; // 이보다 적게 답한 질문은 비율을 보여 주지 않는다.
 var KEY = 'onlyme_v1';
+var LINES = window.ONLYME_LINES || {};
 var D = window.ONLYME, QS = D.questions, SETS = Math.floor(QS.length / D.perDay);
 var NAMES = ['나만의 길', '내 방식이 좋은 사람', '거의 보통 사람', '표준 살림러'];
 var FACES = ['confident', 'shrug', 'nod', 'proud'];
@@ -127,51 +128,146 @@ function button(cls, text, fn) {
   b.onclick = fn;
   return b;
 }
-var cards = [], editing = {};
+function img(face, cls, w, h) {
+  var n = el('img', cls);
+  n.src = '/onlyme/gomnek-' + face + '.webp';
+  n.alt = ''; n.width = w; n.height = h; n.draggable = false;
+  return n;
+}
+function calm() { return matchMedia('(prefers-reduced-motion: reduce)').matches; }
+function hasNew(q) { return !me.answers[q.id]; }
+var cards = [], editing = {}, fresh = null; // fresh: 방금 고른 질문. 숫자가 차오르는 움직임은 이때만 보여 준다.
+var ORDER = ['첫 번째', '두 번째', '마지막'];
+var HINTS = ['솔직하게,\n하나만 골라요', '남들은\n어떨까요?', '이제\n마지막이에요'];
 
-// 질문 하나. 고르기 전에는 버튼, 고른 뒤에는 같은 자리에서 막대가 된다.
-function card(q, onNext) {
-  var box = el('div'), after = el('div', 'after');
-  after.setAttribute('aria-live', 'polite');
+function say(q, a) { var l = LINES[q.id]; return (l && l.say && l.say[a]) || '그럴 수 있죠'; }
+function ratioOf(q) {
+  var ans = me.answers[q.id];
+  return ans && !editing[q.id] && ans.sent && !failed ? ratio(q.id) : null;
+}
+// 내 답이 얼마나 흔한지에 따라 곰넥의 몸짓이 달라진다.
+function pose(q, r) {
+  var ans = me.answers[q.id];
+  if (!ans || editing[q.id]) return 'chin';
+  if (!r) return failed ? 'shrug' : 'nod';
+  if (counts[q.id][ans.a] === r.top) return 'proud';
+  return r.pct[ans.a] >= 20 ? 'confident' : 'shrug';
+}
+// 새 그림이 다 온 뒤에 바꿔 끼워 빈자리가 보이지 않게 한다.
+function setFace(node, face) {
+  if (node.dataset.face === face) return;
+  node.dataset.face = face;
+  var next = new Image();
+  next.onload = function () {
+    if (node.dataset.face !== face) return;
+    node.src = next.src;
+    node.classList.toggle('chin', face === 'chin');
+    node.classList.remove('hop'); void node.offsetWidth; node.classList.add('hop');
+  };
+  next.src = '/onlyme/gomnek-' + face + '.webp';
+}
+// 0에서 차오르는 숫자. 화면 읽기 도구에는 끝난 값만 들려준다.
+function percent(value, rise) {
+  var box = el('strong', 'pct'), show = el('span', '', value + '%');
+  show.setAttribute('aria-hidden', 'true');
+  box.append(show, el('span', 'sr', value + '%'));
+  if (rise && !calm()) {
+    var t0 = performance.now();
+    show.textContent = '0%';
+    (function step(now) {
+      var k = Math.min(1, Math.max(0, now - t0) / 800);
+      show.textContent = Math.round(value * (1 - Math.pow(1 - k, 3))) + '%';
+      if (k < 1) requestAnimationFrame(step);
+    })(t0);
+  }
+  return box;
+}
+// 아직 적을 때는 실제로 온 사람 수만큼만 자리를 채운다.
+function seats(n) {
+  var box = el('span', 'seats');
+  box.setAttribute('aria-hidden', 'true');
+  for (var i = 0; i < MIN; i++) box.append(el('i', i < n ? 'on' : ''));
+  return box;
+}
+
+// 질문 하나. 고르기 전에는 버튼, 고른 뒤에는 같은 자리에서 막대가 된다. stage는 곰넥과 말풍선 자리(지난 질문에는 없다).
+function card(q, onNext, stage) {
+  var box = el('div', 'card'), list = el('div', 'opts'), after = el('div', 'after'), sig = '';
+  var talk = stage ? stage.querySelector('.bubble') : el('div', 'talk');
+  talk.setAttribute('aria-live', 'polite');
+  list.setAttribute('role', 'group');
+  list.setAttribute('aria-label', q.q);
   var opts = q.a.map(function (label, i) {
-    var b = button('opt', undefined, function () { choose(q, i); });
-    b.append(el('i'), el('span', '', label), el('b'));
-    box.append(b);
+    var b = button('opt', undefined, function () { if (!me.answers[q.id] || editing[q.id]) choose(q, i); });
+    var bar = el('i'), stamp = el('em', '', '나');
+    bar.append(el('u'));
+    stamp.setAttribute('aria-hidden', 'true');
+    b.append(bar, el('span', '', label), stamp, el('b'));
+    list.append(b);
     return b;
   });
+  box.append(list);
+  if (!stage) box.append(talk);
   box.append(after);
+
   function draw() {
-    var ans = me.answers[q.id], open = !ans || editing[q.id];
-    var r = !open && ans.sent && !failed ? ratio(q.id) : null;
+    var ans = me.answers[q.id], open = !ans || editing[q.id], r = ratioOf(q), n = total(q.id);
     opts.forEach(function (b, i) {
-      b.disabled = !open;
-      b.classList.toggle('me', !!ans && ans.a === i);
-      b.setAttribute('aria-pressed', String(!!ans && ans.a === i));
-      b.children[0].style.width = r ? r.pct[i] + '%' : '0';
-      b.children[2].textContent = r ? r.pct[i] + '%' : '';
+      var mine = !!ans && ans.a === i;
+      // disabled를 쓰면 키보드 자리가 사라지므로 aria-disabled로 알린다.
+      if (open) b.removeAttribute('aria-disabled'); else b.setAttribute('aria-disabled', 'true');
+      b.setAttribute('aria-pressed', String(mine));
+      b.classList.toggle('me', mine);
+      b.querySelector('u').style.transform = 'scaleX(' + (r ? r.pct[i] / 100 : 0) + ')';
+      b.lastChild.textContent = r ? r.pct[i] + '%' : '';
     });
-    after.textContent = '';
-    if (open) return;
-    if (r) {
-      var same = el('p', 'same', '나와 같은 사람 ');
-      same.append(el('strong', '', r.pct[ans.a] + '%'));
-      var note = r.total.toLocaleString('ko-KR') + '명이 골랐어요';
-      if (ans.p !== undefined && ans.p !== r.pct[ans.a]) note += ' · 처음엔 ' + ans.p + '%였어요';
-      after.append(same, el('p', 'note', note));
-    } else if (failed) {
-      after.append(el('p', 'same', '지금은 결과를 못 불러왔어요'),
-                   el('p', 'note', ans.sent ? '조금 뒤에 다시 볼 수 있어요.' : '고른 답은 이 기기에 담아 뒀어요.'));
-    } else if (ans.sent && counts) {
-      after.append(el('p', 'same', '지금까지 ' + total(q.id) + '명이 골랐어요'),
-                   el('p', 'note', MIN + '명이 모이면 비율을 보여 드려요.'));
-    } else {
-      after.append(el('p', 'note', '다른 사람들 답을 불러오고 있어요'));
+    list.classList.toggle('picked', !open);
+    if (stage) setFace(stage.querySelector('img'), pose(q, r));
+
+    var wait = !open && !r && !failed && !(ans.sent && counts);
+    var now = [open, ans && ans.a, failed, wait, r ? r.pct.join() : '', open ? '' : n, ans && ans.sent, ans && ans.p].join('|');
+    if (now === sig) return;
+    sig = now;
+    var held = after.contains(document.activeElement);
+    talk.textContent = ''; after.textContent = '';
+    if (open) {
+      if (stage) {
+        talk.append(el('p', 'hint', HINTS[today.indexOf(q)]));
+        after.append(el('p', 'note', '고르면 다른 사람들 답이 바로 보여요'));
+      }
+      return;
     }
-    var row = el('div', 'row');
-    if (onNext) row.append(button('big', onNext.label, onNext.go));
-    if (failed) row.append(button('small', '다시 불러오기', sync));
-    else row.append(button('small', '바꿀래요', function () { editing[q.id] = true; draw(); }));
-    after.append(row);
+    if (r) {
+      var same = el('p', 'same');
+      same.append(percent(r.pct[ans.a], fresh === q.id), el('span', '', '나와 같은 사람'));
+      talk.append(same);
+      if (fresh === q.id) fresh = null;
+    }
+    talk.append(el('p', 'say', say(q, ans.a)));
+
+    var note;
+    if (r) {
+      note = r.total.toLocaleString('ko-KR') + '명이 골랐어요';
+      if (ans.p !== undefined && ans.p !== r.pct[ans.a]) note += ' · 처음엔 ' + ans.p + '%';
+    } else if (failed) {
+      note = ans.sent ? '지금은 결과를 못 불러왔어요' : '연결이 잠깐 끊겼어요. 답은 담아 뒀어요';
+    } else if (!wait) {
+      var seat = el('p', 'early');
+      seat.append(seats(n), el('span', '', n === 1 ? '첫 번째로 골랐어요!' : '지금까지 ' + n + '명'));
+      talk.append(seat);
+      note = MIN + '명이 모이면 비율이 열려요';
+    } else {
+      note = '다른 사람들 답을 불러오고 있어요';
+    }
+    var line = el('div', 'line');
+    line.append(el('p', wait ? 'note wait' : 'note', note));
+    if (failed) line.append(button('small', '다시 불러오기', sync));
+    else line.append(button('small', '바꿀래요', function () {
+      editing[q.id] = true; draw(); opts[ans.a].focus({ preventScroll: true });
+    }));
+    after.append(line);
+    if (onNext) after.append(button('big', onNext.label, onNext.go));
+    if (held) (after.querySelector('.big') || after.querySelector('button')).focus({ preventScroll: true });
   }
   cards.push(draw);
   draw();
@@ -181,6 +277,7 @@ function card(q, onNext) {
 function choose(q, i) {
   var old = me.answers[q.id];
   editing[q.id] = false;
+  fresh = q.id;
   if (!old || old.a !== i) {
     me.answers[q.id] = { a: i, sent: false };
     save();
@@ -193,44 +290,75 @@ function choose(q, i) {
 }
 function done() { return today.every(function (q) { return me.answers[q.id]; }); }
 
+// 결과 한 장. 이름은 내가 고른 답으로만 짓고, 많이 고른 답인지는 셋 다 비율이 나왔을 때만 말한다.
+function nickname() {
+  var a = LINES[today[0].id], b = LINES[today[2].id];
+  a = a && a.tag && a.tag[me.answers[today[0].id].a];
+  b = b && b.tag && b.tag[me.answers[today[2].id].a];
+  return a && b ? [a, b] : null;
+}
+function dateText() {
+  var d = new Date(Date.now() + 9 * 3600e3);
+  return (d.getUTCMonth() + 1) + '월 ' + d.getUTCDate() + '일';
+}
+var resultSig = '';
 function result() {
-  var box = $('result');
+  var box = $('result'), ok = done(), name = ok && title();
+  var now = JSON.stringify([today.map(function (q) { var r = ratioOf(q), a = me.answers[q.id]; return [a && a.a, r && r.pct, total(q.id)]; }),
+    name, failed, !counts, pastQuestions().some(hasNew)]);
+  if (now === resultSig) return;
+  resultSig = now;
+  var held = box.contains(document.activeElement);
   box.textContent = '';
-  var name = done() && title(), face = el('img');
-  face.src = '/onlyme/gomnek-' + (name ? FACES[name.n] : 'nod') + '.webp';
-  face.alt = ''; face.width = face.height = 150;
-  box.append(face);
-  if (!done()) {
-    var left = today.filter(function (q) { return !me.answers[q.id]; });
-    box.append(el('h2', '', '나는 어느 쪽일까요?'), el('p', '', left.length + '문제만 더 고르면 알려 드려요.'));
-    var r0 = el('div', 'row');
-    r0.append(button('big', '질문으로 가기', function () { go(today.indexOf(left[0])); }));
-    box.append(r0);
-    return;
-  }
-  if (name) {
-    box.append(el('h2', '', NAMES[name.n]), el('p', '', name.n === 3 ? '세 문제 모두 많이 고른 답이에요.' : name.n ? '세 문제 중 ' + name.n + '개가 많이 고른 답이에요.' : '세 문제 모두 드문 답을 골랐어요.'));
+  var poster = el('div', 'poster'), h = el('h2'), side = el('div', 'side'), acts = el('div', 'acts');
+  h.tabIndex = -1;
+  var top = el('p', 'when');
+  top.append(el('span', '', dateText() + '의 나'), el('span', '', '나만 그래?'));
+  poster.append(top, h);
+  box.append(poster, acts);
+
+  if (!ok) {
+    var left = today.filter(hasNew);
+    h.textContent = '나는 어느 쪽일까요?';
+    side.append(el('p', 'verdict', left.length + '문제만 더 고르면 알려 드려요'));
+    poster.classList.add('locked');
+    poster.append(side, img('nod', 'bear', 360, 360));
+    acts.append(button('big', '질문으로 가기', function () { go(today.indexOf(left[0])); }));
   } else {
-    box.append(el('h2', '', '세 문제 끝!'), el('p', '', failed || !counts
-      ? '지금은 결과를 못 불러왔어요. 조금 뒤에 이름을 붙여 드릴게요.'
-      : '질문마다 ' + MIN + '명이 모이면 내 이름을 붙여 드려요.'));
+    var nick = nickname();
+    if (nick) h.append(el('span', '', nick[0] + ' '), el('span', '', nick[1]));
+    else h.textContent = name ? NAMES[name.n] : '세 문제 끝!';
+    if (name) {
+      if (nick) side.append(el('p', 'stamp', NAMES[name.n]));
+      side.append(el('p', 'verdict', name.n === 3 ? '셋 다 가장 많이 고른 답' : name.n ? '셋 중 ' + name.n + '개가 가장 많이 고른 답' : '셋 다 드문 답'));
+    } else {
+      side.append(el('p', 'verdict', failed || !counts
+        ? '비율은 연결되면 채워 드릴게요'
+        : MIN + '명씩 모이면 많은 쪽인지 알려 드려요'));
+    }
+    var ul = el('ul');
+    today.forEach(function (q) {
+      var li = el('li'), t = el('div'), a = me.answers[q.id].a, r = ratioOf(q);
+      t.append(el('span', '', q.q.replace(/,$/, '')), el('b', '', q.a[a]));
+      li.append(t);
+      if (r) {
+        var p = el('strong', '', r.pct[a] + '%');
+        p.setAttribute('aria-label', '같은 답 ' + r.pct[a] + '%');
+        li.append(p);
+      } else if (!failed && counts && me.answers[q.id].sent) li.append(el('small', '', total(q.id) + '명 답했어요'));
+      ul.append(li);
+    });
+    poster.append(side, img(name ? FACES[name.n] : 'confident', 'bear', 360, 360), ul, el('p', 'url', 'toolnow.github.io/onlyme'));
+    acts.append(button('big', '친구는 어떤지 물어보기', share), el('p', 'next', nextLine()));
+    if (pastQuestions().some(hasNew)) {
+      acts.append(button('small', '지난 질문 더 풀기', function () {
+        var d = document.querySelector('#pastList details[data-new]') || $('past');
+        if (d.tagName === 'DETAILS') d.open = true;
+        d.scrollIntoView({ behavior: calm() ? 'auto' : 'smooth', block: 'start' });
+      }));
+    }
   }
-  var ul = el('ul');
-  today.forEach(function (q) {
-    var li = el('li');
-    li.append(el('span', '', q.q.replace(/,$/, '')), el('b', '', q.a[me.answers[q.id].a]));
-    ul.append(li);
-  });
-  var row = el('div', 'row');
-  row.append(button('big', '친구는 어떤지 물어보기', share));
-  box.append(ul, row, el('p', 'next', nextLine()));
-  if (pastQuestions().some(function (q) { return !me.answers[q.id]; })) {
-    box.append(button('small', '지난 질문 더 풀기', function () {
-      var d = document.querySelector('#pastList details[data-new]') || $('past');
-      if (d.tagName === 'DETAILS') d.open = true;
-      d.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }));
-  }
+  if (held) acts.querySelector('button').focus({ preventScroll: true });
 }
 // 셋 모두 비율이 나와야 이름을 붙인다. 가장 많은 답(공동 1위 포함)이면 다수로 센다.
 function title() {
@@ -251,8 +379,9 @@ function nextLine() {
 
 function share() {
   track('share');
-  var name = title();
-  var text = (name ? '나는 "' + NAMES[name.n] + '"래요. ' : '') + today[0].q + ' 나만 그래?';
+  var name = title(), nick = nickname();
+  var mine = nick ? nick.join(' ') : name && NAMES[name.n];
+  var text = (mine ? '나는 "' + mine + '"래요. ' : '') + today[0].q + ' 나만 그래?';
   var url = PAGE + '?utm_source=share&utm_medium=onlyme';
   if (navigator.share) {
     navigator.share({ title: '나만 그래?', text: text, url: url }).catch(function (e) {
@@ -281,16 +410,24 @@ function toast(s) {
 }
 
 // ── 옆으로 넘기기 ──
-var slides = [], at = 0;
+var slides = [], at = 0, goal = null; // goal: 버튼으로 가는 중인 화면. 닿으면 그 제목으로 초점을 옮긴다.
 function go(i, jump) {
   var t = $('track');
-  var calm = jump || matchMedia('(prefers-reduced-motion: reduce)').matches;
-  t.scrollTo({ left: slides[i].offsetLeft - slides[0].offsetLeft, behavior: calm ? 'auto' : 'smooth' });
+  if (!jump) goal = i;
+  t.scrollTo({ left: slides[i].offsetLeft - slides[0].offsetLeft, behavior: jump || calm() ? 'auto' : 'smooth' });
+  if (!jump) scrollTo({ top: 0, behavior: calm() ? 'auto' : 'smooth' });
+  if (i === at) arrive();
+}
+function arrive() {
+  slides.forEach(function (s, i) { s.inert = i !== at; });
+  if (goal !== at) return;
+  goal = null;
+  slides[at].querySelector('h2').focus({ preventScroll: true });
 }
 function dots() {
   Array.prototype.forEach.call($('dots').children, function (b, i) {
     b.classList.toggle('done', i < today.length ? !!me.answers[today[i].id] : done());
-    if (i === at) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+    if (i === at) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
   });
 }
 function refresh() {
@@ -310,11 +447,16 @@ function start() {
   if (me.streak > 1) { $('streak').textContent = me.streak + '일째 이어서'; $('streak').hidden = false; }
   var t = $('track');
   today.forEach(function (q, i) {
-    var s = el('section', 'slide');
-    s.append(el('h2', 'q', q.q), card(q, {
+    var s = el('section', 'slide'), ask = el('div', 'ask'), h = el('h2', 'q', q.q), stage = el('div', 'stage');
+    h.tabIndex = -1;
+    ask.append(el('p', 'eyebrow', '하루 세 문제 · ' + ORDER[i]), h);
+    var bear = img('chin', 'bear chin', 572, 572);
+    bear.dataset.face = 'chin';
+    stage.append(el('div', 'bubble'), bear);
+    s.append(ask, stage, card(q, {
       label: i < today.length - 1 ? '다음 질문' : '내 결과 보기',
       go: function () { go(i + 1); }
-    }));
+    }, stage));
     slides.push(s);
   });
   var r = el('section', 'slide result');
@@ -323,14 +465,14 @@ function start() {
   slides.forEach(function (s, i) {
     t.append(s);
     var b = button('', undefined, function () { go(i); });
-    b.append(el('i'));
+    b.append(el('i', '', i < today.length ? String(i + 1) : '나'));
     b.setAttribute('aria-label', i < today.length ? (i + 1) + '번 질문' : '내 결과');
     $('dots').append(b);
   });
   t.addEventListener('scroll', function () {
     var end = t.scrollLeft + t.clientWidth >= t.scrollWidth - 4;
     var i = end ? slides.length - 1 : Math.round(t.scrollLeft / (slides[1].offsetLeft - slides[0].offsetLeft));
-    if (i !== at) { at = i; dots(); }
+    if (i !== at) { at = i; dots(); arrive(); }
   }, { passive: true });
 
   pastQuestions().forEach(function (q) {
@@ -346,10 +488,15 @@ function start() {
   refresh();
   var first = today.findIndex(function (q) { return !me.answers[q.id]; });
   if (first !== 0) go(first < 0 ? today.length : first, true);
+  arrive();
   if (Object.keys(me.answers).length) sync();
 }
 start();
 setTimeout(countOpen, 0);
+// 고르는 순간 바로 바뀌도록 다른 몸짓을 미리 받아 둔다.
+addEventListener('load', function () {
+  FACES.forEach(function (f) { new Image().src = '/onlyme/gomnek-' + f + '.webp'; });
+});
 
 // 열어 둔 채 날이 바뀌면 새 질문으로 바꾼다.
 document.addEventListener('visibilitychange', function () {
