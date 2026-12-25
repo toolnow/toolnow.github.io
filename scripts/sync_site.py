@@ -357,7 +357,7 @@ def render_ranking_link() -> str:
         return ""
     new = rankings[0]
     return (
-        f'<p class="ranking-link"><a href="{new["url"]}"><img src="{new["url"]}art.svg" alt="" width="640" height="360">'
+        f'<p class="ranking-link"><a href="{new["url"]}"><img src="{new["url"]}art.svg#svgView(viewBox(92,34,482,296))" alt="" width="482" height="296">'
         f'<span><strong>{html.escape(new["short"])} 순위</strong> {html.escape(new["teaser"])}<em>광고 링크가 있는 글</em></span>'
         '<span class="more" aria-hidden="true">→</span></a></p>\n'
     )

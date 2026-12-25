@@ -24,8 +24,6 @@
 /* 결론 */
 .rk-top { margin: 0 0 26px; padding: 18px 18px 14px; border: 1px solid var(--line); border-radius: 20px; background: var(--surface); box-shadow: var(--shadow); }
 .rk-top h2 { margin: 0 0 9px; font-size: 21px; letter-spacing: -.02em; }
-.rk-lead { margin: 6px 0 4px; color: var(--ink-soft); font-size: 15.5px; line-height: 1.6; text-wrap: pretty; }
-.rk-skipped { margin: 6px 0 4px; color: var(--ink-muted); font-size: 14px; line-height: 1.55; }
 .rk-toggle { display: flex; gap: 4px; margin: 0 0 6px; padding: 4px; border-radius: 12px; background: var(--track); }
 .rk-toggle[hidden] { display: none; }
 .rk-toggle button {
@@ -51,7 +49,7 @@
 .rk-score { display: block; font-size: 13px; font-weight: 600; line-height: 1.3; white-space: nowrap; }
 .rk-score b { font-size: 18px; font-variant-numeric: tabular-nums; }
 .rk-price { display: block; margin-top: 2px; color: var(--ink-muted); font-size: 12.5px; line-height: 1.35; white-space: nowrap; }
-.rk-msg { margin: 6px 0 0; padding-top: 10px; border-top: 1px solid var(--line); color: var(--ink-muted); font-size: 13.5px; line-height: 1.5; }
+.rk-msg { margin: 6px 0 0; padding-top: 10px; border-top: 1px solid var(--line); color: var(--ink-soft); font-size: 15px; line-height: 1.6; text-wrap: pretty; }
 
 /* 본문 */
 .ranking .post-body > p.rk-intro { font-size: 16.5px; color: var(--ink-soft); }

@@ -131,17 +131,39 @@ def names(spec: dict, keys: list[str]) -> str:
     return ", ".join(spec["items"][k]["brand"] for k in keys)
 
 
-def mode_messages(spec: dict, orders: dict[str, list[str]]) -> dict[str, str]:
-    base = orders["base"]
+def mode_messages(spec: dict, scores: dict, orders: dict[str, list[str]]) -> dict[str, str]:
+    """방식마다 목록 아래에 보일 설명. 순위, 점수 차이, 목록에 없는 제품 이야기를 모두 그 방식의 점수로 쓴다."""
+    items, base = spec["items"], orders["base"]
+    left = [k for k in items if k not in spec["picks"]]
+    skipped = [k for k in left if scores["base"][k]["raw"] > scores["base"][base[-1]]["raw"]]
     out = {}
     for mode in spec["modes"]:
-        now = orders[mode["id"]]
+        table, now = scores[mode["id"]], orders[mode["id"]]
+        gap = round(table[now[0]]["score"] - table[now[1]]["score"], 1)
+        apart = f"1위와 2위는 {num(gap)}점 차이" + ("라 사실상 비슷합니다." if gap < 3 else "입니다.")
+        first, second = (items[k]["brand"] for k in now[:2])
+        said = []
         if mode["id"] == "base":
-            out["base"] = "우리가 정한 기본 비중으로 매긴 순위입니다."
+            said.append(apart)
+            other = next((m for m in spec["modes"] if orders[m["id"]][:2] != base[:2]), None)
+            if other:
+                a, b = (items[k]["brand"] for k in orders[other["id"]][:2])
+                said.append(f"{other['say']} {josa(a, '과', '와')} {josa(b, '이', '가')} 앞에 섭니다.")
         elif now == base:
-            out[mode["id"]] = "이렇게 봐도 다섯 제품의 순서는 그대로입니다."
+            said += [f"{mode['say']} 이 다섯의 순서는 기본과 같습니다.", apart]
         else:
-            out[mode["id"]] = f"이렇게 보면 1위는 {spec['items'][now[0]]['brand']}, 2위는 {spec['items'][now[1]]['brand']}입니다."
+            said += [f"{mode['say']} {josa(first, '이', '가')} 1위, {josa(second, '이', '가')} 2위입니다.", apart]
+
+        def above(keys: list[str], with_final: str, without: str) -> str:
+            high = [k for k in order(table, keys) if table[k]["raw"] > table[now[-1]]["raw"]]
+            text = ", ".join(f"{items[k]['brand']}({table[k]['score']:.1f}점)" for k in high)
+            return text and text + josa(items[high[-1]]["brand"], with_final, without).removeprefix(items[high[-1]]["brand"])
+
+        if gone := above(skipped, "은", "는"):
+            said.append(f"5위보다 점수가 높은 {gone} {spec['left_out_reason']}.")
+        if others := above([k for k in left if k not in skipped], "이", "가"):
+            said.append(f"다섯 제품은 기본 순위로 골라서, 이 기준으로는 목록에 없는 {others} 5위보다 점수가 높습니다.")
+        out[mode["id"]] = " ".join(said)
     return out
 
 
@@ -160,7 +182,7 @@ def render_article(spec: dict, links: dict[str, str]) -> str:
     scores = score_all(spec)
     orders = {m["id"]: order(scores[m["id"]], spec["picks"]) for m in spec["modes"]}
     base = orders["base"]
-    messages = mode_messages(spec, orders)
+    messages = mode_messages(spec, scores, orders)
     base_weights = next(m["weights"] for m in spec["modes"] if m["id"] == "base")
 
     def modes_attr(key: str) -> str:
@@ -187,17 +209,6 @@ def render_article(spec: dict, links: dict[str, str]) -> str:
         f'<span class="rk-price">{esc(items[k]["price"])}</span></span></a></li>'
         for i, k in enumerate(base, 1)
     )
-
-    gap = round(scores["base"][base[0]]["score"] - scores["base"][base[1]]["score"], 1)
-    first, second = items[base[0]]["brand"], items[base[1]]["brand"]
-    close = (
-        f"1위와 2위는 {num(gap)}점 차이라 사실상 비슷합니다. " if gap < 3 else f"1위와 2위는 {num(gap)}점 차이입니다. "
-    )
-    perf = orders.get("perf")
-    if perf and perf != base:
-        turn = f"값을 점수에서 빼면 {josa(items[perf[0]]['brand'], '과', '와')} {josa(items[perf[1]]['brand'], '이', '가')} 앞에 섭니다."
-    else:
-        turn = "값을 점수에서 빼도 순서는 같습니다."
 
     def cell(item: dict, col: dict) -> str:
         v = item[col["key"]]
@@ -269,7 +280,7 @@ def render_article(spec: dict, links: dict[str, str]) -> str:
         else ""
     )
     all_modes = "".join(
-        f"<li><strong>{esc(m['label'])}</strong>: {names(spec, orders[m['id']])}</li>" for m in spec["modes"]
+        f"<li><strong>{esc(m['label'])}</strong>: {names(spec, orders[m['id']])}. {esc(messages[m['id']])}</li>" for m in spec["modes"]
     )
 
     everyone = order(scores["base"], list(items))
@@ -280,18 +291,17 @@ def render_article(spec: dict, links: dict[str, str]) -> str:
     said = []
     if skipped:
         said.append(
-            "점수는 더 높았지만 "
+            "기본 점수는 더 높았지만 "
             + ", ".join(f"{items[k]['name']}({num(scores['base'][k]['score'])}점)" for k in skipped)
             + f"은 {spec['left_out_reason']}."
         )
     if rest:
         said.append(
-            "다섯 안에 들지 못한 제품의 점수는 "
+            "다섯 안에 들지 못한 제품의 기본 점수는 "
             + ", ".join(f"{items[k]['brand']} {num(scores['base'][k]['score'])}점" for k in rest)
             + "입니다."
         )
     left_html = f"<p>{esc(' '.join(said))}</p>" if said else ""
-    skipped_top = f'<p class="rk-skipped">{esc(said[0])}</p>' if skipped else ""
 
     sources = "".join(
         f'<li><a href="{esc(u)}" target="_blank" rel="noopener">{esc(t)}</a>{": " + esc(n) if n else ""}</li>'
@@ -306,8 +316,7 @@ def render_article(spec: dict, links: dict[str, str]) -> str:
 <div class="rk-toggle" role="group" aria-label="무엇을 더 크게 볼지 고르기" hidden>{toggle}</div>
 <ol class="rk-list" data-sort>{rows}</ol>
 <p class="rk-msg" role="status" data-msg>{esc(messages["base"])}</p>
-<p class="rk-lead">{esc(close)}{esc(turn)}</p>
-{skipped_top}</div>
+</div>
 <div class="post-body">
 <p class="rk-intro">{spec["intro"]} 자료는 <time datetime="{spec["checked"]}">{format_ko_date(spec["checked"])}</time>에 확인했습니다.</p>
 <h2>한눈에 견주기</h2>
