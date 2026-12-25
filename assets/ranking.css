@@ -1,0 +1,136 @@
+/* 상품 순위 글(kr/ranking/)과 목록에서만 쓴다. 색은 style.css의 값을 잇는다. */
+.ranking, .rk-ad {
+  --good: #2f6b4a; --good-soft: #e6f0e8; --mid: #6a5a2c; --mid-soft: #f5edd6; --low: #6f6259; --low-soft: #eeeae4;
+  --buy: #b23a2f; --track: #ece7de;
+}
+@media (prefers-color-scheme: dark) {
+  .ranking, .rk-ad {
+    --good: #9bd3b0; --good-soft: #1d2f25; --mid: #e2c987; --mid-soft: #312a18; --low: #c4b9ad; --low-soft: #2a2724;
+    --buy: #b8453a; --track: #35312c;
+  }
+}
+.ranking { padding-top: 18px; }
+.ranking .crumb { margin-bottom: 8px; }
+.ranking .post h1 { margin-bottom: 14px; font-size: clamp(27px, 7.4vw, 38px); line-height: 1.25; }
+.ranking .post h1 span { display: block; margin-top: 3px; color: var(--ink-soft); font-size: .6em; font-weight: 600; letter-spacing: -.02em; line-height: 1.45; }
+
+/* 광고 표시: 제목 바로 아래, 본문보다 크고 색이 다르게 */
+.rk-ad {
+  margin: 0 0 20px; padding: 12px 14px; border: 2px solid var(--accent); border-radius: 12px;
+  background: var(--accent-soft); color: var(--ink); font-size: 17.5px; font-weight: 700; line-height: 1.5;
+}
+.rk-ad strong { display: inline-block; margin-right: 4px; padding: 1px 8px; border-radius: 6px; background: var(--buy); color: #fff; font-size: 14px; line-height: 1.6; vertical-align: 1px; }
+
+/* 결론 */
+.rk-top { margin: 0 0 26px; padding: 18px 18px 14px; border: 1px solid var(--line); border-radius: 20px; background: var(--surface); box-shadow: var(--shadow); }
+.rk-top h2 { margin: 0 0 9px; font-size: 21px; letter-spacing: -.02em; }
+.rk-lead { margin: 6px 0 4px; color: var(--ink-soft); font-size: 15.5px; line-height: 1.6; text-wrap: pretty; }
+.rk-skipped { margin: 6px 0 4px; color: var(--ink-muted); font-size: 14px; line-height: 1.55; }
+.rk-toggle { display: flex; gap: 4px; margin: 0 0 6px; padding: 4px; border-radius: 12px; background: var(--track); }
+.rk-toggle[hidden] { display: none; }
+.rk-toggle button {
+  flex: 1 1 auto; min-height: 44px; padding: 6px 8px; border: 0; border-radius: 9px; background: transparent;
+  color: var(--ink-soft); font: inherit; font-size: 14px; font-weight: 700; line-height: 1.25; cursor: pointer;
+}
+.rk-toggle button[aria-pressed="true"] { background: var(--surface); color: var(--accent); box-shadow: 0 1px 3px rgba(20, 20, 20, .16); }
+.rk-toggle button:focus-visible, .rk-buy:focus-visible, .rk-list a:focus-visible, .rk-table:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+.rk-list { margin: 0; padding: 0; list-style: none; }
+.rk-list li + li { border-top: 1px solid var(--line); }
+.rk-list a { display: flex; align-items: center; gap: 11px; padding: 9px 0; color: inherit; }
+.rk-list a:hover { text-decoration: none; }
+.rk-list a:hover .rk-name { color: var(--accent); }
+.rk-no {
+  display: grid; flex: none; place-items: center; width: 34px; height: 34px; border-radius: 11px;
+  background: var(--accent-soft); color: var(--accent); font-size: 18px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums;
+}
+.rk-main { flex: 1; min-width: 0; }
+.rk-name i { display: none; font-style: normal; }
+.rk-name { display: block; font-size: 17px; font-weight: 800; line-height: 1.35; letter-spacing: -.02em; }
+.rk-main .rk-for { display: block; margin-top: 1px; color: var(--ink-muted); font-size: 13.5px; line-height: 1.4; letter-spacing: -.02em; text-wrap: balance; }
+.rk-side { flex: none; text-align: right; }
+.rk-score { display: block; font-size: 13px; font-weight: 600; line-height: 1.3; white-space: nowrap; }
+.rk-score b { font-size: 18px; font-variant-numeric: tabular-nums; }
+.rk-price { display: block; margin-top: 2px; color: var(--ink-muted); font-size: 12.5px; line-height: 1.35; white-space: nowrap; }
+.rk-msg { margin: 6px 0 0; padding-top: 10px; border-top: 1px solid var(--line); color: var(--ink-muted); font-size: 13.5px; line-height: 1.5; }
+
+/* 본문 */
+.ranking .post-body > p.rk-intro { font-size: 16.5px; color: var(--ink-soft); }
+.rk-note { color: var(--ink-muted); font-size: 14px; line-height: 1.65; }
+.rk-table { margin: 0 0 12px; overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); -webkit-overflow-scrolling: touch; }
+.post-body .rk-table table { display: table; width: 100%; margin: 0; border: 0; border-radius: 0; font-size: 14.5px; font-variant-numeric: tabular-nums; }
+.post-body .rk-table th, .post-body .rk-table td { border: 0; border-bottom: 1px solid var(--line); padding: 10px 11px; text-align: center; vertical-align: middle; }
+.post-body .rk-table tbody tr:last-child > * { border-bottom: 0; }
+.post-body .rk-table thead th { font-size: 13px; font-weight: 700; color: var(--ink-soft); }
+.post-body .rk-table th:first-child { position: sticky; left: 0; z-index: 1; background: var(--surface); text-align: left; box-shadow: 1px 0 0 var(--line); }
+.post-body .rk-table thead th:first-child { background: var(--accent-soft); }
+.rk-table tbody th span { display: block; color: var(--ink-muted); font-size: 12.5px; font-weight: 500; }
+.rk-swipe { margin: 0 0 8px !important; color: var(--ink-muted); font-size: 14px; }
+.rk-weights table td { font-weight: 600; }
+.post-body .rk-weights table th, .post-body .rk-weights table td { padding-inline: 8px; white-space: normal; }
+.rk-g { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 13px; font-weight: 700; line-height: 1.5; white-space: nowrap; }
+.rk-g3 { background: var(--good-soft); color: var(--good); }
+.rk-g2 { background: var(--mid-soft); color: var(--mid); }
+.rk-g1 { background: var(--low-soft); color: var(--low); }
+
+/* 제품 */
+.rk-cards { display: grid; gap: 18px; }
+.rk-card { padding: 20px 18px 18px; border: 1px solid var(--line); border-radius: 20px; background: var(--surface); box-shadow: var(--shadow); }
+.rk-card header { display: flex; align-items: flex-start; gap: 13px; }
+.rk-card .rk-no { width: 42px; height: 42px; border-radius: 13px; font-size: 22px; background: var(--buy); color: #fff; }
+.post-body .rk-card h3 { margin: 0; font-size: 19px; font-weight: 800; line-height: 1.38; letter-spacing: -.02em; text-wrap: balance; }
+.post-body .rk-card h3 span { color: var(--ink-muted); font-size: 15px; font-weight: 600; white-space: nowrap; }
+.post-body .rk-card p { margin: 0; }
+.post-body .rk-card .rk-for { margin-top: 4px; color: var(--accent); font-size: 15px; font-weight: 700; line-height: 1.5; }
+.post-body .rk-card .rk-cost { margin: 14px 0 0; color: var(--ink-muted); font-size: 13.5px; line-height: 1.55; }
+.rk-cost strong { display: block; color: var(--ink); font-size: 19px; letter-spacing: -.02em; }
+.rk-two { display: grid; gap: 14px; margin-top: 16px; }
+.rk-two h4 { margin: 0 0 6px; font-size: 14.5px; font-weight: 800; }
+.rk-two > :first-child h4 { color: var(--good); }
+.rk-two > :last-child h4 { color: var(--accent); }
+.post-body .rk-two ul { margin: 0; padding: 0; list-style: none; }
+.post-body .rk-two li { position: relative; margin: 0 0 6px; padding-left: 20px; font-size: 15px; line-height: 1.6; }
+.rk-two li::before { position: absolute; left: 2px; font-weight: 800; }
+.rk-pros li::before { content: "+"; color: var(--good); }
+.rk-cons li::before { content: "–"; color: var(--accent); }
+.rk-why { margin-top: 14px; padding: 13px 14px 11px; border-radius: 14px; background: var(--bg); }
+.post-body .rk-why p { font-size: 14px; color: var(--ink-soft); }
+.rk-why p b { color: var(--ink); font-size: 18px; font-variant-numeric: tabular-nums; }
+.rk-why p span { color: var(--ink-muted); font-size: 13px; }
+.post-body .rk-bars { display: grid; gap: 5px; margin: 8px 0 0; padding: 0; list-style: none; }
+.post-body .rk-bars li { display: grid; grid-template-columns: 76px 1fr 62px; align-items: center; gap: 10px; margin: 0; font-size: 13px; line-height: 1.5; color: var(--ink-soft); }
+.post-body .rk-bars li[hidden] { display: none; }
+.rk-bar { height: 8px; overflow: hidden; border-radius: 8px; background: var(--track); }
+.rk-bar i { display: block; height: 100%; border-radius: 8px; background: var(--good); transition: width .25s ease; }
+.rk-pt { color: var(--ink-muted); text-align: right; font-variant-numeric: tabular-nums; }
+.rk-pt b { color: var(--ink); }
+.post-body .rk-card .rk-similar { margin-top: 14px; color: var(--ink-soft); font-size: 14px; line-height: 1.6; }
+.rk-similar strong { margin-right: 4px; color: var(--ink); }
+.rk-buy {
+  display: block; margin-top: 14px; padding: 13px 16px; border-radius: 14px; background: var(--buy); color: #fff;
+  font-size: 16px; font-weight: 800; line-height: 1.45; letter-spacing: -.01em; text-align: center; text-wrap: balance;
+}
+.rk-buy span { display: block; }
+.rk-buy .rk-buy-note { margin-top: 1px; font-size: 13px; font-weight: 600; letter-spacing: 0; }
+.rk-buy:hover { text-decoration: none; filter: brightness(1.07); }
+.rk-buy-empty { border: 1px dashed var(--ink-muted); background: transparent; color: var(--ink-muted); }
+
+@media (min-width: 640px) {
+  .ranking { padding-top: 28px; }
+  .rk-top { padding: 24px 26px 18px; }
+  .rk-list a { gap: 16px; padding: 13px 0; }
+  .rk-name { font-size: 17.5px; }
+  .rk-main .rk-for { font-size: 14.5px; }
+  .rk-name i { display: inline; }
+  .rk-swipe { display: none; }
+  .post-body .rk-table table { font-size: 14px; }
+  .post-body .rk-table th, .post-body .rk-table td { padding: 11px 8px; }
+  .post-body .rk-table th:first-child { padding-left: 14px; }
+  .rk-score b { font-size: 20px; }
+  .rk-price { font-size: 13.5px; }
+  .rk-toggle button { font-size: 15px; }
+  .rk-card { padding: 26px 28px 24px; }
+  .post-body .rk-card h3 { font-size: 21px; }
+  .rk-two { grid-template-columns: 1fr 1fr; gap: 24px; }
+}
+@media (max-width: 639px) { .ranking .post, .ranking .page-title { margin-top: 4px; } .ranking .crumb { display: none; } }
+@media (prefers-reduced-motion: reduce) { .rk-bar i { transition: none; } }

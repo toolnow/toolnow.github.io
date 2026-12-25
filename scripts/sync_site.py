@@ -72,7 +72,10 @@ SECTION_NAV_EN = [
     ("/ebook/", "Ebook", "ebook"),
 ]
 
-BLOG_NAV_HREFS = ["/", "/kr/", "/en/"]
+# 상품 순위. 글은 scripts/build_ranking.py가 만들고, 글이 하나라도 있을 때만 메뉴와 첫 화면에 보인다.
+RANKING_DIR = "kr/ranking"
+RANKING_NAME = "상품 순위"
+RANKING_DESC = "사기 전에 볼 만한 공개 시험표와 값을 모아 우리 기준으로 견줍니다. 점수를 매긴 방법과 아쉬운 점도 함께 적습니다."
 SECTION_NAV_HREFS = ["/", "/kr/", "/en/", "/tools/", "/games/", "/ebook/"]
 REQUIRED_NAV_HREFS = SECTION_NAV_HREFS
 FORBIDDEN_BLOG_HREFS = ("/tools/", "/games/", "/ebook/")
@@ -318,6 +321,46 @@ def parse_posts(lang: str) -> list[dict]:
         )
     posts.sort(key=lambda p: (p["date"], p["slug"]), reverse=True)
     return posts
+
+
+def parse_rankings() -> list[dict]:
+    rankings = []
+    for path in sorted((ROOT / RANKING_DIR).glob("*/index.html")):
+        ld = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', path.read_text(encoding="utf-8"), re.S).group(1))
+        short, teaser = split_title(ld["alternativeHeadline"])
+        rankings.append(
+            {
+                "url": f"/{RANKING_DIR}/{path.parent.name}/",
+                "date": ld["datePublished"],
+                "modified": ld["dateModified"],
+                "title": ld["headline"],
+                "description": ld["description"],
+                "short": short,
+                "teaser": teaser,
+            }
+        )
+    rankings.sort(key=lambda p: (p["date"], p["url"]), reverse=True)
+    return rankings
+
+
+def blog_nav(lang: str) -> list[tuple[str, str, str]]:
+    if lang == "en":
+        return TOP_NAV_EN
+    ranking = [(f"/{RANKING_DIR}/", RANKING_NAME, "ranking")] if parse_rankings() else []
+    return TOP_NAV_KO[:2] + ranking + TOP_NAV_KO[2:]
+
+
+def render_ranking_link() -> str:
+    """첫 화면에서 가장 새 순위 글로 가는 줄. 글이 없으면 비운다."""
+    rankings = parse_rankings()
+    if not rankings:
+        return ""
+    new = rankings[0]
+    return (
+        f'<p class="ranking-link"><a href="{new["url"]}"><img src="{new["url"]}art.svg" alt="" width="640" height="360">'
+        f'<span><strong>{html.escape(new["short"])} 순위</strong> {html.escape(new["teaser"])}<em>광고 링크가 있는 글</em></span>'
+        '<span class="more" aria-hidden="true">→</span></a></p>\n'
+    )
 
 
 def parse_kr_posts() -> list[dict]:
@@ -567,11 +610,11 @@ def render_header(lang: str, active: str | None, variant: str = "blog") -> str:
     if lang == "en":
         brand = "Today&#x27;s HotClick"
         aria = "Primary navigation"
-        items = SECTION_NAV_EN if variant == "section" else TOP_NAV_EN
+        items = SECTION_NAV_EN if variant == "section" else blog_nav("en")
     else:
         brand = "오늘의 핫클릭"
         aria = "주요 메뉴"
-        items = SECTION_NAV_KO if variant == "section" else TOP_NAV_KO
+        items = SECTION_NAV_KO if variant == "section" else blog_nav("ko")
 
     links = []
     for href, label, key in items:
@@ -751,6 +794,26 @@ def render_topic_page(topic: dict, topics: list[dict], posts: list[dict]) -> str
 """
 
 
+def render_ranking_hub(rankings: list[dict]) -> str:
+    """주제 목록 페이지와 같은 뼈대를 쓴다."""
+    topic = {"slug": "ranking", "name": RANKING_NAME, "description": RANKING_DESC}
+    page = render_topic_page(topic, [], rankings)
+    cards = "".join(
+        f'<a class="card" href="{p["url"]}"><img src="{p["url"]}art.svg" alt="" width="640" height="360"><span class="card-body">'
+        f'<span class="card-date">{format_ko_date(p["date"])}</span><span class="card-title">{html.escape(p["short"])} 순위</span>'
+        f'<span class="card-desc">{html.escape(p["description"])}</span></span></a>'
+        for p in rankings
+    )
+    page = re.sub(r'<ul class="post-list">.*?</ul>', lambda m: f'<div class="cards">{cards}</div>', page, count=1, flags=re.S)
+    page = page.replace('<main id="main" class="wrap">', '<main id="main" class="wrap ranking">')
+    page = page.replace(f"{SITE_URL}/kr/topics/ranking/", f"{SITE_URL}/{RANKING_DIR}/")
+    page = page.replace(render_header("ko", "kr"), render_header("ko", "ranking"))
+    page = page.replace(render_topic_nav([], "ranking") + "\n", '<p class="rk-ad"><strong>광고</strong> 이곳의 글에는 쿠팡 파트너스 링크가 있고, 이에 따른 일정액의 수수료를 제공받습니다.</p>\n')
+    page = page.replace(f'<a href="/kr/">한국어 글</a> › {RANKING_NAME}', RANKING_NAME)
+    page = page.replace('<p class="back"><a href="/kr/">← 한국어 글 전체 목록</a></p>', '<p class="back"><a href="/">← 홈으로</a></p>')
+    return page.replace('<link rel="stylesheet" href="/assets/style.css">\n', '<link rel="stylesheet" href="/assets/style.css">\n<link rel="stylesheet" href="/assets/ranking.css">\n')
+
+
 def replace_header_footer(text: str, lang: str, active: str | None, variant: str = "blog") -> str:
     header_html = render_header(lang, active, variant=variant)
     footer_html = render_footer(lang, variant=variant)
@@ -845,6 +908,20 @@ def sync_sitemap(topics: list[dict]) -> None:
                 f"<changefreq>weekly</changefreq><priority>0.7</priority></url>"
             )
 
+    rankings = parse_rankings()
+    pages = [(p["url"], p["modified"], "0.8") for p in rankings]
+    if rankings:
+        pages.insert(0, (f"/{RANKING_DIR}/", max(p["modified"] for p in rankings), "0.8"))
+    for url, modified, priority in pages:
+        full = f"{SITE_URL}{url}"
+        if full in existing_locs:
+            text = re.sub(rf"(<loc>{re.escape(full)}</loc><lastmod>)[^<]*", rf"\g<1>{modified}", text)
+        else:
+            to_add.append(
+                f"  <url><loc>{full}</loc><lastmod>{modified}</lastmod>"
+                f"<changefreq>monthly</changefreq><priority>{priority}</priority></url>"
+            )
+
     if to_add:
         block = "\n".join(to_add) + "\n</urlset>"
         text = re.sub(r"\s*</urlset>\s*$", "\n" + block, text)
@@ -917,8 +994,23 @@ def render_sitemap_html(
         indent=1,
     )
 
+    rankings = parse_rankings()
+    ranking_html = (
+        f"""<section id="ranking" class="sitemap-section">
+  <div class="sitemap-sec-head">
+    <h2>{RANKING_NAME} <span class="sitemap-badge">{len(rankings)}</span></h2>
+    <a class="more" href="/{RANKING_DIR}/">목록 보기 →</a>
+  </div>
+  {_render_sitemap_post_list(rankings)}
+</section>
+
+"""
+        if rankings
+        else ""
+    )
     jump_items = [
         ("#kr-posts", "한국어 글", len(kr_posts)),
+        *([("#ranking", RANKING_NAME, len(rankings))] if rankings else []),
         ("#en-posts", "English", len(en_posts)),
         ("#tools", "도구", len(tools)),
         ("#games", "게임", len(games)),
@@ -1005,7 +1097,7 @@ def render_sitemap_html(
   {kr_body}
 </section>
 
-<section id="en-posts" class="sitemap-section">
+{ranking_html}<section id="en-posts" class="sitemap-section">
   <div class="sitemap-sec-head">
     <h2>English Articles <span class="sitemap-badge">{len(en_posts)}</span></h2>
     <a class="more" href="/en/">View all →</a>
@@ -1091,6 +1183,11 @@ def build() -> None:
         out_path.write_text(render_topic_page(topic, topics, matched), encoding="utf-8")
         print(f"  - {topic['name']} ({topic['slug']}): {len(matched)} posts")
 
+    # 1a. Ranking hub (articles come from scripts/build_ranking.py)
+    rankings = parse_rankings()
+    if rankings:
+        (ROOT / RANKING_DIR / "index.html").write_text(render_ranking_hub(rankings), encoding="utf-8")
+
     # 1b. Auto-discover and regenerate ebook/index.html (keep full section menu)
     ebooks, ebook_changed = build_ebook_index(
         render_header("ko", "ebook", variant="section"),
@@ -1123,6 +1220,9 @@ def build() -> None:
     for p in sorted((ROOT / "en" / "posts").glob("*/index.html")):
         blog_targets.append((str(p.relative_to(ROOT)), "en", "en"))
 
+    for p in rankings:
+        blog_targets.append((f"{p['url'].strip('/')}/index.html", "ko", "ranking"))
+
     for rel, lang, active in blog_targets:
         path = ROOT / rel
         if not path.exists():
@@ -1141,7 +1241,8 @@ def build() -> None:
             updated = re.sub(r'<p class="onlyme-link">.*?</p>\n', "", updated, flags=re.S)
             if '<section class="block">' not in updated:
                 raise ValueError("Could not place the /onlyme/ link in index.html")
-            updated = updated.replace('<section class="block">', ONLYME_LINK + '<section class="block">', 1)
+            updated = re.sub(r'<p class="ranking-link">.*?</p>\n', "", updated, flags=re.S)
+            updated = updated.replace('<section class="block">', ONLYME_LINK + render_ranking_link() + '<section class="block">', 1)
             updated = sync_home_posts(updated)
         elif rel == "kr/index.html":
             nav_html = "\n" + render_topic_nav(topics, "all")
@@ -1158,7 +1259,7 @@ def build() -> None:
                 r'<nav class="crumb">.*?</nav>',
             )
 
-        if "/posts/" in rel:
+        if "/posts/" in rel or rel.startswith(f"{RANKING_DIR}/"):
             updated = inject_trust_box(updated, lang)
         updated = sync_twitter_image(updated)
 
@@ -1265,6 +1366,10 @@ def check() -> int:
         blog_pages.add(str(p.relative_to(ROOT)))
     for t in topics:
         blog_pages.add(f"kr/topics/{t['slug']}/index.html")
+    rankings = parse_rankings()
+    ranking_pages = {f"{p['url'].strip('/')}/index.html" for p in rankings}
+    if rankings:
+        blog_pages |= ranking_pages | {f"{RANKING_DIR}/index.html"}
 
     section_listing_pages = {
         "games/index.html",
@@ -1310,8 +1415,9 @@ def check() -> int:
                 errors.append(f"[ADSENSE] {rel}: missing {ADSENSE_PUB}")
             if not parser.has_canonical:
                 errors.append(f"[CANONICAL] {rel}: missing canonical link")
-            if parser.nav_hrefs != BLOG_NAV_HREFS:
-                errors.append(f"[NAV] {rel}: nav hrefs {parser.nav_hrefs} != {BLOG_NAV_HREFS}")
+            expected_nav = [href for href, _, _ in blog_nav("en" if rel.startswith("en/") else "ko")]
+            if parser.nav_hrefs != expected_nav:
+                errors.append(f"[NAV] {rel}: nav hrefs {parser.nav_hrefs} != {expected_nav}")
             if CONTACT_FORM_URL not in text:
                 errors.append(f"[FORM] {rel}: missing Google Form URL")
             h_match = header_re.search(text)
@@ -1335,6 +1441,16 @@ def check() -> int:
 
         if rel == "index.html" and ONLYME_LINK not in text:
             errors.append("[ONLYME] index.html: missing /onlyme/ link. Run: python3 scripts/sync_site.py")
+
+        if rel == "index.html" and render_ranking_link() not in text:
+            errors.append("[RANKING] index.html: ranking link is out of date. Run: python3 scripts/sync_site.py")
+
+        if rel in ranking_pages:
+            if 'class="rk-ad"' not in text or text.index('class="rk-ad"') > text.index("<h2"):
+                errors.append(f"[RANKING] {rel}: the disclosure must come right after the title")
+            for tag in re.findall(r'<a [^>]*link\.coupang\.com[^>]*>', text):
+                if 'rel="sponsored nofollow noopener"' not in tag:
+                    errors.append(f"[RANKING] {rel}: affiliate link without rel=sponsored nofollow noopener")
 
         if rel == "index.html":
             if sync_home_posts(text) != text:
@@ -1400,7 +1516,7 @@ def check() -> int:
         loc_set = set(locs)
         expected_new = [f"{SITE_URL}{rel}" for rel in SITEMAP_REQUIRED_NEW] + [
             f"{SITE_URL}/kr/topics/{t['slug']}/" for t in topics
-        ]
+        ] + ([f"{SITE_URL}/{RANKING_DIR}/"] + [f"{SITE_URL}{p['url']}" for p in rankings] if rankings else [])
         for url in required_sitemap_urls() + expected_new:
             if url not in loc_set:
                 errors.append(f"[SITEMAP] missing URL {url}")
@@ -1426,8 +1542,8 @@ def check() -> int:
         sitemap_count = 0
 
     # 6b. Trust box on posts, noindex tag on held tools
-    for lang in ("kr", "en"):
-        for path in sorted((ROOT / lang / "posts").glob("*/index.html")):
+    for lang, folder in (("kr", "kr/posts"), ("en", "en/posts"), ("kr", RANKING_DIR)):
+        for path in sorted((ROOT / folder).glob("*/index.html")):
             text = path.read_text(encoding="utf-8")
             if inject_trust_box(text, lang) != text:
                 errors.append(

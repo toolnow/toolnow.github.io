@@ -21,9 +21,9 @@ if printf '%s\n' "$STAGED" | grep -qE '^(ebook/|scripts/(ebooks\.json|sync_ebook
 fi
 
 # 글이나 사이트맵이 바뀌면 sitemap.xml 과 sitemap-1.xml, 확인 상자를 함께 맞춘다.
-if printf '%s\n' "$STAGED" | grep -qE '^((kr|en)/posts/|sitemap(-1)?\.xml$|robots\.txt$)'; then
+if printf '%s\n' "$STAGED" | grep -qE '^((kr|en)/posts/|kr/ranking/|sitemap(-1)?\.xml$|robots\.txt$)'; then
   python3 scripts/sync_site.py --build
   git add index.html sitemap.xml sitemap-1.xml sitemap.html kr/topics
-  printf '%s\n' "$STAGED" | grep -E '^(kr|en)/posts/' | while read -r f; do [[ -f "$f" ]] && git add "$f"; done || true
+  printf '%s\n' "$STAGED" | grep -E '^((kr|en)/posts|kr/ranking)/' | while read -r f; do [[ -f "$f" ]] && git add "$f"; done || true
   python3 scripts/sync_site.py --check
 fi

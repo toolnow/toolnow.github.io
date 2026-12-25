@@ -74,3 +74,23 @@
   .home .card:not(:first-child) .card-title { font-size: 18.5px; }
 }
 @media (prefers-reduced-motion: reduce) { .home .card, .home .onlyme-link a { transition: none; } .home .card:hover, .home .onlyme-link a:hover { transform: none; } }
+
+/* 상품 순위: 가장 새 순위 글로 가는 줄. 그림 바탕이 늘 밝아 어두운 화면에서도 색을 고정한다. */
+.home .ranking-link { margin: 12px 0 0; }
+.home .ranking-link a {
+  display: flex; align-items: center; gap: 12px; min-height: 104px; padding: 0 18px 0 0; overflow: hidden; border-radius: 22px; background: #dfe9e4; color: #3f4d48;
+  font-size: 14.5px; font-weight: 600; line-height: 1.4; transition: transform .12s ease;
+}
+.home .ranking-link a:hover { text-decoration: none; transform: translateY(-2px); }
+.home .ranking-link img { flex: none; align-self: stretch; width: 92px; height: 104px; object-fit: cover; object-position: 34% 50%; }
+.home .ranking-link strong { display: block; color: #22312c; margin-bottom: 1px; font-size: clamp(16px, 4.6vw, 18px); font-weight: 800; letter-spacing: -.04em; white-space: nowrap; }
+.home .ranking-link em { display: block; margin-top: 2px; color: #55645e; font-size: 13px; font-style: normal; font-weight: 600; }
+.home .ranking-link .more { display: grid; flex: none; place-items: center; width: 34px; height: 34px; margin-left: auto; padding: 0; border-radius: 50%; background: #2f6b4a; color: #fff; font-size: 18px; font-weight: 800; }
+.home .ranking-link a:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; }
+@media (min-width: 640px) {
+  .home .ranking-link a { min-height: 116px; padding-right: 28px; gap: 22px; font-size: 17px; }
+  .home .ranking-link img { width: 206px; height: 116px; }
+  .home .ranking-link strong { font-size: 24px; }
+  .home .ranking-link em { font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .home .ranking-link a { transition: none; } .home .ranking-link a:hover { transform: none; } }
