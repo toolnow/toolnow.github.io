@@ -367,7 +367,7 @@ def render_home_list_en() -> str:
         sub = f'<span class="row-desc">{html.escape(tail)}</span>' if tail else ""
         out.append(f'<li><a href="{post["url"]}"><span class="row-title">{html.escape(head)}</span>{sub}</a></li>')
     return (
-        '<p class="lead">The news that costs money, explained in numbers. A new post almost every day.</p>'
+        '<p class="lead">The news that costs money, explained in numbers.</p>'
         f'<ul class="post-list">{"".join(out)}</ul>'
     )
 
