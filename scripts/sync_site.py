@@ -258,8 +258,12 @@ def inject_trust_box(text: str, lang: str) -> str:
     )
     if not m:
         raise ValueError("Post has no dateModified/datePublished in JSON-LD")
+    # publish_post.py로 올린 글은 숫자를 확인한 날을 따로 적는다. 나중에 고친 글은 고친 날을 쓴다.
+    published = re.search(r'"datePublished":\s*"(\d{4}-\d{2}-\d{2})', text)
+    reviewed = re.search(r'"lastReviewed":\s*"(\d{4}-\d{2}-\d{2})', text)
+    checked = reviewed.group(1) if reviewed and published and m.group(1) == published.group(1) else m.group(1)
     text = TRUST_BOX_RE.sub("", text)
-    box = render_trust_box(lang, m.group(1)) + "\n"
+    box = render_trust_box(lang, checked) + "\n"
     for anchor in ('<p class="pair-link">', "</article>"):
         if anchor in text:
             return text.replace(anchor, box + anchor, 1)
