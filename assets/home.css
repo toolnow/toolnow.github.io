@@ -1,0 +1,76 @@
+/* 첫 화면(index.html)에서만 쓴다. 공유 그림(og-cover.jpg)의 종이색과 글꼴을 잇는다. */
+/* title.woff2에는 큰 제목과 '나만 그래?' 줄의 글자만 들어 있다(Pretendard, SIL OFL 1.1, title-font-license.txt). */
+@font-face { font-family: "Hotclick Sans"; src: url("/assets/title.woff2") format("woff2"); font-weight: 500 900; font-display: swap; }
+.home { --wrap: 880px; }
+.home main { padding-top: 18px; }
+
+/* 간판: 바탕이 늘 종이색이라 어두운 화면에서도 글자색을 고정한다. */
+.home .hero {
+  position: relative; display: flex; flex-direction: column; justify-content: center; min-height: 236px; padding: 22px 20px;
+  overflow: hidden; border: 0; border-radius: 22px; background: #fbe9d2; color: #3a2920;
+}
+.hero-bear { position: absolute; right: -40px; bottom: 0; width: 226px; height: auto; }
+.home .hero > :not(.hero-bear) { position: relative; }
+.home .hero h1 { margin: 0; font: 900 clamp(38px, 11.4vw, 44px)/1.14 "Hotclick Sans", -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif; letter-spacing: -.05em; }
+.home .hero h1::before { content: ""; display: block; width: 40px; height: 7px; margin-bottom: 14px; border-radius: 7px; background: #d2702f; }
+.home .hero h1 span { display: block; }
+.home .hero-line { margin: 9px 0 0; color: #6b5244; font-size: 15.5px; font-weight: 600; line-height: 1.5; }
+.home .hero-line span { display: block; }
+
+/* 하루 세 문제 투표 */
+.home .onlyme-link { margin: 12px 0 0; }
+.home .onlyme-link a {
+  gap: 8px; min-height: 92px; padding: 0 18px 0 8px; overflow: hidden; border: 0; border-radius: 22px; background: #263a63; color: #d5dbe8;
+  font-size: 15px; font-weight: 600; text-wrap: balance; transition: transform .12s ease;
+}
+.home .onlyme-link a:hover { transform: translateY(-2px); }
+.home .onlyme-link img { align-self: flex-end; width: 92px; height: 92px; margin-bottom: -6px; }
+.home .onlyme-link strong { color: #fff3e0; font: 900 23px/1.25 "Hotclick Sans", -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; letter-spacing: -.04em; }
+.home .onlyme-link .more { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #f2a566; color: #263a63; font-size: 18px; font-weight: 800; }
+
+/* 글: 맨 위 한 편은 크게, 나머지는 작게 */
+.home .block { padding-top: 34px; }
+.home .block-head { margin-bottom: 12px; }
+.home .block-head h2 { font-size: 23px; font-weight: 800; letter-spacing: -.03em; }
+.home .more { padding: 6px 0; }
+.home .topic-strip { margin: 0 -20px 16px; padding: 2px 20px; }
+.home .cards { grid-template-columns: 1fr; gap: 12px; }
+.home .card { border-radius: 20px; }
+.home .card-title { font-size: 21px; font-weight: 800; line-height: 1.38; letter-spacing: -.03em; text-wrap: pretty; }
+.home .card-sub { display: block; margin-top: 5px; font-size: 14.5px; line-height: 1.55; color: var(--ink-soft); }
+.home .card-date { margin-bottom: 3px; font-size: 13px; }
+.home .card-body { padding: 15px 18px 18px; }
+@media (max-width: 639px) {
+  .home .cards { grid-template-columns: 1fr 1fr; }
+  .home .card:first-child { grid-column: 1 / -1; }
+  .home .card:not(:first-child) .card-body { padding: 11px 13px 15px; }
+  .home .card:not(:first-child) .card-title { font-size: 16px; line-height: 1.42; }
+  .home .card:not(:first-child) .card-sub { display: none; }
+}
+
+/* 영어 글은 그림 없이 목록으로 두어 위의 글과 겹쳐 보이지 않게 한다. */
+.home-en { margin-top: 34px; border-top: 1px solid var(--line); }
+.home-en .lead { margin: -6px 0 6px; font-size: 15px; color: var(--ink-muted); line-height: 1.55; }
+.home-en .post-list .row-title { font-size: 17px; }
+.home-en .post-list .row-desc { margin-top: 3px; }
+.home-en .post-list a { padding: 14px 2px; }
+.home .card:focus-visible, .home .onlyme-link a:focus-visible, .home .post-list a:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; }
+
+@media (min-width: 640px) {
+  .home .hero { min-height: 330px; padding: 36px 48px; }
+  .hero-bear { right: 0; width: 412px; max-width: 52%; }
+  .home .hero h1 { font-size: 66px; }
+  .home .hero h1::before { width: 60px; height: 10px; margin-bottom: 22px; }
+  .home .hero-line { margin-top: 14px; font-size: 18px; }
+  .home .topic-strip { margin-inline: 0; padding-inline: 0; }
+  .home .onlyme-link a { min-height: 116px; padding: 0 28px 0 24px; gap: 18px; font-size: 17px; }
+  .home .onlyme-link img { width: 118px; height: 118px; }
+  .home .onlyme-link strong { font-size: 28px; }
+  .home .cards { grid-template-columns: 1fr 1fr; gap: 16px; }
+  .home .card:first-child { grid-column: 1 / -1; display: grid; grid-template-columns: 1.15fr 1fr; align-items: center; }
+  .home .card:first-child img { height: 100%; }
+  .home .card:first-child .card-body { padding: 26px 28px; }
+  .home .card:first-child .card-title { font-size: 25px; }
+  .home .card:not(:first-child) .card-title { font-size: 18.5px; }
+}
+@media (prefers-reduced-motion: reduce) { .home .card, .home .onlyme-link a { transition: none; } .home .card:hover, .home .onlyme-link a:hover { transform: none; } }

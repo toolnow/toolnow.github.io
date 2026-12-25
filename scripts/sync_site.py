@@ -86,10 +86,32 @@ SITEMAP_REQUIRED_NEW = [
 
 # 첫 화면에서 하루 세 문제 투표로 들어가는 줄. index.html을 새로 만들어도 다시 넣는다.
 ONLYME_LINK = (
-    '<p class="onlyme-link"><a href="/onlyme/"><img src="/onlyme/gomnek-nod.webp" alt="" width="48" height="48">'
-    "<span><strong>나만 그래?</strong> 수건, 몇 번 쓰고 빨아요?</span>"
-    '<span class="more">→</span></a></p>\n'
+    '<p class="onlyme-link"><a href="/onlyme/"><img src="/onlyme/gomnek-nod.webp" alt="" width="118" height="118">'
+    "<span><strong>나만 그래?</strong> 하루 세 문제, 남들은 어떻게 살까?</span>"
+    '<span class="more" aria-hidden="true">→</span></a></p>\n'
 )
+
+# 첫 화면 글 카드의 그림. 제목, 주소, 태그 차례로 낱말을 찾아 가장 먼저 맞는 그림을 쓴다. 좁은 주제를 위에 둔다.
+# 새 주제가 생기면 assets/topics/에 640x360 SVG를 넣고 한 줄 더한다(그림에 숫자는 넣지 않는다).
+CARD_ART = [
+    ("christmas", r"크리스마스|성탄|christmas"),
+    ("scholarship", r"장학금|등록금|대학|scholarship|tuition"),
+    ("health", r"검진|건강보험|병원|의료|checkup|medical"),
+    ("sleep", r"수면|불면|잠을|잠들|sleep|bedtime"),
+    ("plane", r"마일리지|항공|여행|\bmiles\b|airline|travel"),
+    ("exchange", r"환율|엔화|달러|환전|exchange rate|\byen\b"),
+    ("pension", r"국민연금|퇴직연금|기초연금|national pension"),
+    ("car", r"자동차|유류세|기름값|car[- ]tax|\bcars?\b"),
+    ("home", r"월세|전세|청약|부동산|주택|\brent\b|housing"),
+    ("leave", r"연차|휴가|공휴일|annual[- ]leave|vacation"),
+    ("loan", r"대출|금리|이자|예금|적금|\bloans?\b|interest rate|mortgage"),
+    ("wage", r"최저임금|월급|시급|임금|퇴직금|minimum[- ]wage|salary|severance"),
+    ("support", r"장려금|지원금|보조금|수당|바우처|eitc|subsid|benefit"),
+    ("receipt", r"연말정산|세액공제|소득공제|세금|부가세|연금저축|\btax"),
+    ("ai", r"인공지능|부업|\bAI\b|side[- ]hustle"),
+]
+CARD_ART_DEFAULT = "news"
+HOME_POSTS = 3
 
 EXCLUDED_FROM_NAV_CHECK = {
     "games/gomnek-salary/index.html",  # preserved uncommitted edit; excluded per brief
@@ -300,6 +322,68 @@ def parse_kr_posts() -> list[dict]:
 
 def parse_en_posts() -> list[dict]:
     return parse_posts("en")
+
+
+def card_art(post: dict) -> str:
+    for text in (post["title"], post["slug"].replace("-", " "), " ".join(post["tags"])):
+        for name, pattern in CARD_ART:
+            if re.search(pattern, text, re.I):
+                return f"/assets/topics/{name}.svg"
+    return f"/assets/topics/{CARD_ART_DEFAULT}.svg"
+
+
+def newest_posts(lang: str) -> list[dict]:
+    """새 글부터. 같은 날 글은 목록 페이지(kr/index.html, en/index.html)에 놓인 차례를 따른다."""
+    order = _extract_link_order(ROOT / lang / "index.html")
+    posts = sorted(parse_posts(lang), key=lambda p: order.get(p["url"], -1))
+    return sorted(posts, key=lambda p: p["date"], reverse=True)[:HOME_POSTS]
+
+
+def split_title(title: str) -> tuple[str, str]:
+    """'큰 제목 — 덧붙임'을 나눈다. 나눌 곳이 없으면 덧붙임은 비운다."""
+    head, _, tail = title.partition(" — ")
+    if not tail:
+        head, _, tail = title.partition(": ")
+    return head.strip(), tail.strip()
+
+
+def render_home_cards() -> str:
+    out = []
+    for post in newest_posts("kr"):
+        head, tail = split_title(post["title"])
+        sub = f'<span class="card-sub">{html.escape(tail)}</span>' if tail else ""
+        out.append(
+            f'<a class="card" href="{post["url"]}"><img src="{card_art(post)}" alt="" width="640" height="360">'
+            f'<span class="card-body"><span class="card-date">{format_ko_date(post["date"][:10])}</span>'
+            f'<span class="card-title">{html.escape(head)}</span>{sub}</span></a>'
+        )
+    return f'<div class="cards">{"".join(out)}</div>'
+
+
+def render_home_list_en() -> str:
+    out = []
+    for post in newest_posts("en"):
+        head, tail = split_title(post["title"])
+        sub = f'<span class="row-desc">{html.escape(tail)}</span>' if tail else ""
+        out.append(f'<li><a href="{post["url"]}"><span class="row-title">{html.escape(head)}</span>{sub}</a></li>')
+    return (
+        '<p class="lead">The news that costs money, explained in numbers. A new post almost every day.</p>'
+        f'<ul class="post-list">{"".join(out)}</ul>'
+    )
+
+
+def sync_home_posts(text: str) -> str:
+    """첫 화면의 최신 글 두 묶음을 글 파일에서 새로 만든다. 손으로 넣은 카드도 같은 모양으로 바뀐다."""
+    for heading, body in (("최신 글 · 한국어", render_home_cards()), ("Latest · English", render_home_list_en())):
+        pattern = re.compile(
+            r"(<h2>" + re.escape(heading) + r"</h2>(?:(?!</section>).)*?)"
+            r'(?:<div class="cards">|<p class="lead">)(?:(?!</section>).)*(?=</section>)',
+            re.S,
+        )
+        text, count = pattern.subn(lambda m: m.group(1) + body + "\n", text, count=1)
+        if count != 1:
+            raise ValueError(f"Could not place latest posts under '{heading}' in index.html")
+    return text
 
 
 class PageMetaParser(HTMLParser):
@@ -1054,6 +1138,7 @@ def build() -> None:
             if '<section class="block">' not in updated:
                 raise ValueError("Could not place the /onlyme/ link in index.html")
             updated = updated.replace('<section class="block">', ONLYME_LINK + '<section class="block">', 1)
+            updated = sync_home_posts(updated)
         elif rel == "kr/index.html":
             nav_html = "\n" + render_topic_nav(topics, "all")
             updated = inject_or_replace_topic_nav(
@@ -1246,6 +1331,13 @@ def check() -> int:
 
         if rel == "index.html" and ONLYME_LINK not in text:
             errors.append("[ONLYME] index.html: missing /onlyme/ link. Run: python3 scripts/sync_site.py")
+
+        if rel == "index.html":
+            if sync_home_posts(text) != text:
+                errors.append("[HOME] index.html: latest posts are out of date. Run: python3 scripts/sync_site.py")
+            for name in [n for n, _ in CARD_ART] + [CARD_ART_DEFAULT]:
+                if not (ROOT / "assets" / "topics" / f"{name}.svg").is_file():
+                    errors.append(f"[HOME] missing card art assets/topics/{name}.svg")
 
         # 4b. Section listing page checks (full 6-item nav)
         if rel in section_listing_pages:
