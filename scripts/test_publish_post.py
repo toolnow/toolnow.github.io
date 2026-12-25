@@ -112,6 +112,38 @@ class CheckTest(unittest.TestCase):
         self.rejects("## 세 줄 요약", "오늘(2026년 12월 28일)\n\n## 세 줄 요약", "'오늘'이라고")
         self.assertIn("올릴 시각이 지났습니다", reasons(EXAMPLE, now=AT + timedelta(days=1)))
 
+    def test_date_year(self) -> None:
+        def said(year: str | None, ko: str = "", en: str = "", title: str = "") -> str:
+            text = EXAMPLE if year is None else EXAMPLE.replace("확인됨:", f"날짜 연도: {year}\n확인됨:", 1)
+            text = text.replace("한국어 제목: ", f"한국어 제목: {title}", 1).replace("영어 제목: ", f"영어 제목: {title and 'Sep 13 '}", 1)
+            text = text.replace("## 세 줄 요약", f"{ko}\n\n## 세 줄 요약", 1)
+            return reasons(text.replace("## The short version", f"{en}\n\n## The short version", 1))
+
+        # 2027-09-13은 월요일, 2026-09-13은 일요일
+        monday = ("9월 13일(월)", "Sep 13 (Mon)")
+        sunday = ("9월 13일(일)", "Sunday, September 13")
+        self.assertEqual(said("2027", *monday), "")
+        self.assertEqual(said("2027", *monday, title="9월 13일(월) "), "")
+        self.assertEqual(said("2027", *sunday).count("요일이 틀립니다"), 2)
+        self.assertIn("요일이 틀립니다", said("2027", title="9월 13일(일) "))
+        # 칸이 없으면 올리는 날(2026-12-29)에서 가장 가까운 해
+        self.assertEqual(said(None, *sunday), "")
+        self.assertEqual(said(None, *monday).count("요일이 틀립니다"), 2)
+        # 적힌 연도가 칸보다 먼저다
+        self.assertEqual(said("2027", "2026년 9월 13일(일)", "Sunday, September 13, 2026"), "")
+        self.assertEqual(said("2027", "2026년 9월 13일(월)", "Monday, September 13, 2026").count("요일이 틀립니다"), 2)
+        # 그 해에 없는 날짜
+        self.assertEqual(said(None, "2월 29일", "February 29"), "")
+        self.assertEqual(said("2028", "2월 29일", "February 29"), "")
+        self.assertEqual(said("2027", "2월 29일", "February 29").count("없는 날짜"), 2)
+        # '오늘'은 칸이 있어도 올리는 날이다(2026-12-29는 화요일, 2027-12-29는 수요일)
+        self.assertEqual(said("2027", "오늘(12월 29일 화요일)", "today (Tuesday, December 29)"), "")
+        self.assertEqual(said("2027", "오늘 12월 29일(수)", "today (Wednesday, December 29)").count("요일이 틀립니다"), 2)
+        self.assertIn("'오늘'이라고", said("2027", "오늘(12월 28일)", "December 28"))
+        self.assertIn("'오늘'이라고", said("2027", "오늘(2027년 12월 29일)", "December 29, 2027"))
+        for bad in ("", "27", "20270", "2027년", "올해", "0000", "２０２７"):
+            self.assertIn("네 자리 연도", said(bad), bad)
+
     def test_existing_address(self) -> None:
         self.rejects("주소: loan-term-10-vs-20-years", "주소: loan-interest-repayment", "이미 있는 주소")
 

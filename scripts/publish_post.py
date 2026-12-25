@@ -50,7 +50,7 @@ USER_AGENT = "Mozilla/5.0 (compatible; link-check)"
 
 FIELDS = ["주소", "올릴 시각", "확인됨", "확인한 날", "계산기",
           "한국어 제목", "한국어 설명", "한국어 태그", "영어 제목", "영어 설명", "영어 태그"]
-OPTIONAL_FIELDS = ["숫자 예외"]
+OPTIONAL_FIELDS = ["숫자 예외", "날짜 연도"]
 YES, NO = {"예", "yes"}, {"아니오", "no"}
 BODY_MARKS = {"# 한국어": "ko", "# English": "en"}
 DIRS = {"ko": "kr", "en": "en"}
@@ -262,6 +262,8 @@ def parse_draft(data: bytes) -> Draft:
         errors.append("주소에서 날짜를 빼세요. 올릴 시각의 날짜가 앞에 저절로 붙습니다.")
     if meta.get("확인됨") and meta["확인됨"].lower() not in YES | NO:
         errors.append("확인됨은 '예'나 '아니오'로 적으세요.")
+    if "날짜 연도" in meta and not re.fullmatch(r"[1-9][0-9]{3}", meta["날짜 연도"]):
+        errors.append("날짜 연도는 2027처럼 네 자리 연도로 적으세요. 쓰지 않으려면 칸을 지우세요.")
     for key, limit in (("한국어 제목", 90), ("영어 제목", 140), ("한국어 설명", 220), ("영어 설명", 400)):
         if len(meta.get(key, "")) > limit:
             errors.append(f"{key}이 너무 깁니다({len(meta[key])}자, {limit}자까지).")
@@ -405,7 +407,7 @@ def check_dates(d: Draft, now: datetime, errors: list[str]) -> None:
         errors.append(f"확인한 날({checked})이 올리는 날보다 {(day - checked).days}일 앞입니다. 숫자를 다시 확인하고 날짜를 고치세요.")
 
     def real(shown: str, year: str | None, month: int, dom: int, weekday: int | None) -> None:
-        """있는 날짜인지, 적힌 요일이 맞는지. 연도가 없으면 올리는 날에서 가장 가까운 해로 본다."""
+        """있는 날짜인지, 적힌 요일이 맞는지. 연도를 모르면 올리는 날에서 가장 가까운 해로 본다."""
         days = []
         for y in [int(year)] if year else [day.year - 1, day.year, day.year + 1]:
             try:
@@ -422,20 +424,29 @@ def check_dates(d: Draft, now: datetime, errors: list[str]) -> None:
 
     ko = "\n".join([d.title("ko"), d.description("ko")] + [plain(t) for t in texts(d.body["ko"])])
     en = "\n".join([d.title("en"), d.description("en")] + [plain(t) for t in texts(d.body["en"])])
+    default_year = d.meta.get("날짜 연도")
+
+    def year_of(m: re.Match, written: str | None, today_before: str) -> str | None:
+        """적힌 해, 없으면 '날짜 연도' 칸. '오늘' 바로 뒤의 날짜는 올리는 날이라 칸을 따르지 않는다."""
+        is_today = re.search(today_before + r"\Z", m.string[max(0, m.start() - 10):m.start()], re.I)
+        return written or (None if is_today else default_year)
+
+    ko_today, en_today = r"오늘\s?\(?\s?", r"\btoday\s?[(,]\s?"
     ko_date = r"(?:(\d{4})년\s?)?(\d{1,2})월\s?(\d{1,2})일"
     for m in re.finditer(ko_date + r"(?:\s?\(?([월화수목금토일])(?:요일|\)))?", ko):
-        real(m.group(0), m.group(1), int(m.group(2)), int(m.group(3)), KO_WEEKDAYS.index(m.group(4)) if m.group(4) else None)
+        real(m.group(0), year_of(m, m.group(1), ko_today), int(m.group(2)), int(m.group(3)),
+             KO_WEEKDAYS.index(m.group(4)) if m.group(4) else None)
     month = "|".join(f"{x}|{x[:3]}\\.?" for x in MONTHS) + r"|sept\.?"
     week = "|".join(f"{x}|{x[:3]}" for x in EN_WEEKDAYS)
     en_date = rf"(?:\b({week}),?\s)?\b({month})\s(\d{{1,2}})(?!\d)(?:,\s(\d{{4}}))?(?:\s\(({week})\))?"
     for m in re.finditer(en_date, en, re.I):
         named = (m.group(1) or m.group(5) or "")[:3].lower()
-        real(m.group(0), m.group(4), [x[:3] for x in MONTHS].index(m.group(2)[:3].lower()) + 1, int(m.group(3)),
+        real(m.group(0), year_of(m, m.group(4), en_today), [x[:3] for x in MONTHS].index(m.group(2)[:3].lower()) + 1, int(m.group(3)),
              [x[:3] for x in EN_WEEKDAYS].index(named) if named else None)
-    for m in re.finditer(r"오늘\s?\(?\s?" + ko_date, ko):
+    for m in re.finditer(ko_today + ko_date, ko):
         if (int(m.group(2)), int(m.group(3))) != (day.month, day.day) or (m.group(1) or str(day.year)) != str(day.year):
             errors.append(f"'오늘'이라고 적은 날짜가 올리는 날({day})과 다릅니다: {m.group(0)}")
-    for m in re.finditer(rf"\btoday\s?[(,]\s?{en_date}", en, re.I):
+    for m in re.finditer(en_today + en_date, en, re.I):
         if (m.group(2)[:3].lower(), int(m.group(3))) != (MONTHS[day.month - 1][:3], day.day) or (m.group(4) or str(day.year)) != str(day.year):
             errors.append(f"'today'라고 적은 날짜가 올리는 날({day})과 다릅니다: {m.group(0)}")
 
