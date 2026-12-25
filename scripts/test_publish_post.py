@@ -218,7 +218,8 @@ class PublishTest(unittest.TestCase):
         sh("git", "pull", "-q", cwd=self.other)
         page = (self.other / KO_URL.strip("/") / "index.html").read_text("utf-8")
         recent = (ROOT / "kr/posts/2026-12-24-loan-interest-repayment/index.html").read_text("utf-8")
-        for part in ('<nav class="topic-nav"', '<aside class="trust-box"', '<p class="pair-link">', '<meta name="twitter:image"'):
+        for part in ('<nav class="topic-nav"', '<aside class="trust-box"', '<p class="pair-link">', '<meta name="twitter:image"',
+                     '<script defer src="/assets/page.js"></script>'):
             self.assertEqual((page.count(part), recent.count(part)), (1, 1), part)
         self.assertIn('마지막으로 확인한 날: <time datetime="2026-12-25">', page)
         feed = (self.other / "feed.xml").read_text("utf-8")

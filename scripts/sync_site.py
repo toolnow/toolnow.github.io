@@ -36,6 +36,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SITE_URL = "https://toolnow.github.io"
 LASTMOD_NEW = "2026-12-21"
 GA_ID = "G-NJL173HHPY"
+COUNT_TAG = '<script defer src="/assets/page.js"></script>'  # 우리 서버의 방문 세기
 ADSENSE_PUB = "ca-pub-2694553387439067"
 CONTACT_FORM_URL = (
     "https://docs.google.com/forms/d/e/"
@@ -282,6 +283,19 @@ def sync_twitter_image(text: str) -> str:
     return OG_IMAGE_RE.sub(
         lambda m: m.group(0) + f'<meta name="twitter:image" content="{m.group(1)}">\n', text, count=1
     )
+
+
+def html_pages() -> list[Path]:
+    """검색 등록용 확인 파일을 뺀 모든 쪽."""
+    return sorted(
+        p for p in ROOT.rglob("*.html") if ".git" not in p.relative_to(ROOT).parts and not p.name.startswith("google")
+    )
+
+
+def sync_count_tag(text: str) -> str:
+    """방문 세기를 </head> 바로 앞에 한 번만 둔다."""
+    text = text.replace(COUNT_TAG + "\n", "")
+    return text.replace("</head>", COUNT_TAG + "\n</head>", 1)
 
 
 def format_ko_date(iso_date: str) -> str:
@@ -776,6 +790,7 @@ def render_topic_page(topic: dict, topics: list[dict], posts: list[dict]) -> str
   gtag('js', new Date());
   gtag('config', '{GA_ID}');
 </script>
+{COUNT_TAG}
 </head>
 <body>
 <a class="skip" href="#main">본문 바로가기 / Skip to content</a>
@@ -1077,6 +1092,7 @@ def render_sitemap_html(
   gtag('js', new Date());
   gtag('config', '{GA_ID}');
 </script>
+{COUNT_TAG}
 </head>
 <body>
 <a class="skip" href="#main">본문 바로가기 / Skip to content</a>
@@ -1280,6 +1296,13 @@ def build() -> None:
         if updated != text:
             path.write_text(updated, encoding="utf-8")
 
+    # 2c. Visit counter tag on every page
+    for path in html_pages():
+        text = path.read_text(encoding="utf-8")
+        updated = sync_count_tag(text)
+        if updated != text:
+            path.write_text(updated, encoding="utf-8")
+
     # 3. Sync sitemap.xml
     sync_sitemap(topics)
     print("Sync complete.")
@@ -1343,12 +1366,7 @@ def resolve_local_path(href: str) -> bool:
 def check() -> int:
     topics = load_topics()
     errors: list[str] = []
-    all_html = sorted(
-        str(p.relative_to(ROOT))
-        for p in ROOT.rglob("*.html")
-        if ".git" not in p.parts
-        and not p.name.startswith("google")
-    )
+    all_html = [str(p.relative_to(ROOT)) for p in html_pages()]
 
     blog_pages = {
         "index.html",
@@ -1401,6 +1419,10 @@ def check() -> int:
         # 2. GA4 tag on every HTML page
         if GA_ID not in text:
             errors.append(f"[GA] {rel}: missing {GA_ID}")
+
+        # 2b. Visit counter tag, exactly once in <head>
+        if text.count(COUNT_TAG) != 1 or COUNT_TAG + "\n</head>" not in text:
+            errors.append(f"[COUNT] {rel}: visit counter tag is missing. Run: python3 scripts/sync_site.py")
 
         # 3. Personal emails check
         if email_re.search(text):

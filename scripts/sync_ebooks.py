@@ -23,6 +23,7 @@ EBOOK_DIR = ROOT / "ebook"
 CATALOG_PATH = ROOT / "scripts" / "ebooks.json"
 SITE_URL = "https://toolnow.github.io"
 GA_ID = "G-NJL173HHPY"
+COUNT_TAG = '<script defer src="/assets/page.js"></script>'  # sync_site.py와 같은 값
 ADSENSE_PUB = "ca-pub-2694553387439067"
 
 COVER_CANDIDATES = ("cover.png", "cover.webp", "cover.jpg", "cover.jpeg")
@@ -416,6 +417,7 @@ def render_ebook_index(ebooks: list[dict], header_html: str, footer_html: str) -
   gtag('js', new Date());
   gtag('config', '{GA_ID}');
 </script>
+{COUNT_TAG}
 </head>
 <body>
 <a class="skip" href="#main">본문 바로가기 / Skip to content</a>
