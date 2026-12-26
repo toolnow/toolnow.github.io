@@ -15,6 +15,8 @@ import sys
 import tempfile
 import threading
 import unittest
+import xml.etree.ElementTree as ET
+from unittest.mock import patch
 from datetime import datetime, timedelta
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -22,6 +24,8 @@ from pathlib import Path
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import build_ranking as ranking
+import sync_site
 import publish_post as pp  # noqa: E402
 from draft_numbers import Numbers  # noqa: E402
 
@@ -151,6 +155,77 @@ class CheckTest(unittest.TestCase):
         self.rejects("## 세 줄 요약", "<script>alert(1)</script>\n\n## 세 줄 요약", "HTML은 쓸 수 없습니다")
         self.assertEqual(pp.inline('1 < 2 & [a<b](/x?a=1&b=2) **굵게**'),
                          '1 &lt; 2 &amp; <a href="/x?a=1&amp;b=2">a&lt;b</a> <strong>굵게</strong>')
+
+
+class FeedTest(unittest.TestCase):
+    def setUp(self) -> None:
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.root = Path(folder.name)
+        self.path = self.root / "feed.xml"
+        shutil.copyfile(ROOT / "feed.xml", self.path)
+        self.spec = {"title": "시험 {n}", "picks": [1], "description": "A & B"}
+        root = patch.object(ranking, "ROOT", self.root)
+        root.start()
+        self.addCleanup(root.stop)
+
+    def test_pair(self) -> None:
+        draft = pp.parse_draft(READY.encode())
+        for rel in ("kr/index.html", "en/index.html", "sitemap.xml"):
+            (self.root / rel).parent.mkdir(exist_ok=True)
+            shutil.copyfile(ROOT / rel, self.root / rel)
+        pp.add_post(draft, self.root)
+        items = ET.parse(self.path).findall("channel/item")
+        for item, lang in zip(items[:2], ("ko", "en"), strict=True):
+            url = pp.SITE_URL + draft.url(lang)
+            self.assertEqual(item.findtext("link"), url)
+            self.assertEqual(item.findtext("guid"), url)
+            self.assertEqual(item.findtext("pubDate"), "Tue, 29 Dec 2026 16:00:00 +0900")
+            self.assertEqual(sum(x.findtext("link") == url for x in items), 1)
+
+    def test_ranking_and_shared_feed(self) -> None:
+        ranking.sync_feed("sample", self.spec, "2026-12-26T14:01:02-03:30")
+        with patch.object(ranking, "RANKING_DIR", "kr/household"):
+            ranking.sync_feed("sample", self.spec, AT.isoformat())
+        ranking.sync_feed("sample", dict(self.spec, title="수정"), AT.isoformat())
+        items = ET.parse(self.path).findall("channel/item")
+        self.assertEqual(sum(x.findtext("link").endswith("/sample/") for x in items), 2)
+        self.assertTrue(items[0].findtext("link").endswith("/kr/household/sample/"))
+        self.assertEqual(items[0].findtext("pubDate"), "Tue, 29 Dec 2026 16:00:00 +0900")
+        self.assertEqual(items[1].findtext("pubDate"), "Sat, 26 Dec 2026 14:01:02 -0330")
+        self.assertEqual(items[1].findtext("title"), "수정")
+        self.assertEqual(items[1].findtext("description"), "A & B")
+
+    def test_invalid_stamp_leaves_feed_intact(self) -> None:
+        before = self.path.read_bytes()
+        for stamp in ("bad", "2026-12-26T16:00:00", "2026-02-30T16:00:00+09:00", "2026-12-26T16:00:00+09:60"):
+            with self.assertRaises(ValueError):
+                ranking.sync_feed("sample", self.spec, stamp)
+            self.assertEqual(self.path.read_bytes(), before)
+
+        ranking.sync_feed("sample", self.spec, AT.isoformat())
+        broken = self.path.read_bytes().replace(b"16:00:00 +0900", b"16:00:00", 1)
+        self.path.write_bytes(broken)
+        with self.assertRaises(ValueError):
+            ranking.sync_feed("sample", self.spec, AT.isoformat())
+        self.assertEqual(self.path.read_bytes(), broken)
+
+    def test_check_feed(self) -> None:
+        rss = ET.parse(self.path)
+        channel = rss.find("channel")
+        item = channel.find("item")
+        expected = {x.findtext("link") for x in channel.findall("item")}
+        self.assertFalse(sync_site.check_feed(self.path, expected))
+        self.assertTrue(sync_site.check_feed(self.path, expected - {item.findtext("link")}))
+        channel.append(item)
+        rss.write(self.path, encoding="utf-8")
+        self.assertTrue(sync_site.check_feed(self.path, expected))
+        channel.remove(item)
+        item.find("pubDate").text = AT.isoformat()
+        rss.write(self.path, encoding="utf-8")
+        self.assertTrue(sync_site.check_feed(self.path, expected))
+        self.path.write_text("<rss>")
+        self.assertTrue(sync_site.check_feed(self.path, expected))
 
 
 class PublishTest(unittest.TestCase):

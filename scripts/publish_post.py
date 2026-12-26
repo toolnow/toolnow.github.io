@@ -28,6 +28,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from datetime import date, datetime, timedelta, timezone
@@ -37,7 +38,7 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from draft_numbers import MONTHS, Numbers  # noqa: E402
-from sync_site import ADSENSE_PUB, GA_ID, SITE_URL, format_ko_date  # noqa: E402
+from sync_site import ADSENSE_PUB, GA_ID, SITE_URL, format_ko_date, update_feed  # noqa: E402
 
 KST = timezone(timedelta(hours=9))
 MAX_LATE = timedelta(hours=3)
@@ -710,13 +711,12 @@ def insert_once(path: Path, anchor: str, new: str) -> None:
     text = path.read_text(encoding="utf-8")
     if anchor not in text:
         raise RuntimeError(f"{path.name}에서 새 글을 넣을 자리({anchor})를 찾지 못했습니다.")
-    before = anchor.startswith("  <item>")
-    path.write_text(text.replace(anchor, new + anchor if before else anchor + new, 1), encoding="utf-8")
+    path.write_text(text.replace(anchor, anchor + new, 1), encoding="utf-8")
 
 
 def add_post(d: Draft, root: Path) -> None:
     pages = {lang: render_post(d, lang, root) for lang in DIRS}
-    items = ""
+    items = []
     for lang, page in pages.items():
         out = root / d.url(lang).strip("/") / "index.html"
         out.parent.mkdir(parents=True)
@@ -728,13 +728,11 @@ def add_post(d: Draft, root: Path) -> None:
             f'<li><a href="{d.url(lang)}"><span class="row-date">{show_date(d.publish_at.date(), lang)}</span>'
             f'<span class="row-title">{title}</span><span class="row-desc">{desc}</span></a></li>',
         )
-        full = SITE_URL + d.url(lang)
-        items += (
-            f"  <item>\n    <title>{title}</title>\n    <link>{full}</link>\n"
-            f'    <guid isPermaLink="true">{full}</guid>\n    <pubDate>{d.publish_at.isoformat()}</pubDate>\n'
-            f"    <description>{desc}</description>\n  </item>\n"
-        )
-    insert_once(root / "feed.xml", "  <item>\n", items)
+        items.append((SITE_URL + d.url(lang), d.title(lang), d.description(lang)))
+    try:
+        update_feed(root / "feed.xml", items, d.publish_at.isoformat())
+    except (ValueError, ET.ParseError) as exc:
+        raise RuntimeError(f"feed.xml: {exc}") from exc
     sitemap = root / "sitemap.xml"
     text = sitemap.read_text(encoding="utf-8")
     for page in ("/", "/kr/", "/en/"):

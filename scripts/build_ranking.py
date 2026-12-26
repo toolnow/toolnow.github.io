@@ -25,7 +25,7 @@ from urllib.parse import urlparse
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from sync_site import ADSENSE_PUB, GA_ID, RANKING_DIR, ROOT, SITE_URL, format_ko_date  # noqa: E402
+from sync_site import ADSENSE_PUB, GA_ID, RANKING_DIR, ROOT, SITE_URL, format_ko_date, update_feed  # noqa: E402
 
 DATA = ROOT / "scripts" / "rankings"
 KST = timezone(timedelta(hours=9))
@@ -524,20 +524,9 @@ def render_page(slug: str, spec: dict, links: dict[str, str], published: str, mo
 
 def sync_feed(slug: str, spec: dict, stamp: str) -> None:
     """피드에 한 번만 넣는다. 다시 만들면 제목과 설명만 바꾼다."""
-    path = ROOT / "feed.xml"
-    text = path.read_text(encoding="utf-8")
     full = f"{SITE_URL}/{RANKING_DIR}/{slug}/"
-    title, desc = esc(spec["title"].format(n=len(spec["picks"]))), esc(spec["description"])
-    old = re.search(rf"  <item>\n(?:(?!</item>).)*?<guid[^>]*>{re.escape(full)}</guid>.*?</item>\n", text, re.S)
-    if old:
-        stamp = re.search(r"<pubDate>(.*?)</pubDate>", old.group(0)).group(1)
-    item = (
-        f"  <item>\n    <title>{title}</title>\n    <link>{full}</link>\n"
-        f'    <guid isPermaLink="true">{full}</guid>\n    <pubDate>{stamp}</pubDate>\n'
-        f"    <description>{desc}</description>\n  </item>\n"
-    )
-    text = text.replace(old.group(0), item) if old else text.replace("  <item>\n", item + "  <item>\n", 1)
-    path.write_text(text, encoding="utf-8")
+    title = spec["title"].format(n=len(spec["picks"]))
+    update_feed(ROOT / "feed.xml", [(full, title, spec["description"])], stamp)
 
 
 def load(slug: str) -> tuple[dict, dict[str, str]]:
