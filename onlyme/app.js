@@ -233,7 +233,9 @@ function card(q, onNext, stage) {
     if (open) {
       if (stage) {
         talk.append(el('p', 'hint', HINTS[today.indexOf(q)]));
-        after.append(el('p', 'note', '고르면 다른 사람들 답이 바로 보여요'));
+        var info = el('p', 'note', '이 질문에 ' + MIN + '명이 답하면 비율이 보여요');
+        info.append(el('br'), '가입 없이 세 문제 풀면 내 결과가 나와요');
+        after.append(info);
       }
       return;
     }
@@ -333,7 +335,7 @@ function result() {
       side.append(el('p', 'verdict', name.n === 3 ? '셋 다 가장 많이 고른 답' : name.n ? '셋 중 ' + name.n + '개가 가장 많이 고른 답' : '셋 다 드문 답'));
     } else {
       side.append(el('p', 'verdict', failed || !counts
-        ? '비율은 연결되면 채워 드릴게요'
+        ? '비율은 연결 후 질문당 ' + MIN + '명부터 보여요'
         : MIN + '명씩 모이면 많은 쪽인지 알려 드려요'));
     }
     var ul = el('ul');
