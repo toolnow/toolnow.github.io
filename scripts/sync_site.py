@@ -16,6 +16,8 @@ import os
 import re
 import sys
 import xml.etree.ElementTree as ET
+from datetime import datetime
+from email.utils import format_datetime, parsedate_to_datetime
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlparse
@@ -1372,6 +1374,80 @@ def resolve_local_path(href: str) -> bool:
     return False
 
 
+def feed_date(stamp: str) -> str:
+    """기존 ISO 시각과 피드의 표준 시각을 같은 오프셋의 RSS 날짜로 쓴다."""
+    # fromisoformat은 +09:60도 +10:00으로 받아들이므로 오프셋을 먼저 검사한다.
+    if re.fullmatch(r"\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}(?::\d{2}(?:\.0+)?)?(?:Z|[+-]\d{2}:?[0-5]\d)", stamp):
+        return format_datetime(datetime.fromisoformat(stamp.replace("Z", "+00:00")))
+    when = parsedate_to_datetime(stamp)
+    if when.utcoffset() is None or format_datetime(when) != stamp:
+        raise ValueError(f"잘못된 RSS 날짜: {stamp}")
+    return stamp
+
+
+def feed_dates(text: str, *, allow_iso: bool = False) -> dict[str, str]:
+    rss = ET.fromstring(text)
+    if rss.tag != "rss" or rss.get("version") != "2.0" or len(rss.findall("channel")) != 1:
+        raise ValueError("RSS 2.0 channel이 필요합니다.")
+    dates = {}
+    for item in rss.findall("channel/item"):
+        link = item.findtext("link")
+        if not link or any(len(item.findall(tag)) != 1 for tag in ("link", "guid", "pubDate")):
+            raise ValueError(f"link, guid, pubDate가 하나씩 필요합니다: {link}")
+        if item.findtext("guid") != link or link in dates:
+            raise ValueError(f"guid 불일치 또는 중복 링크: {link}")
+        stamp = item.findtext("pubDate")
+        try:
+            dates[link] = feed_date(stamp)
+        except (ValueError, OverflowError) as exc:
+            raise ValueError(f"잘못된 pubDate: {link} {stamp}") from exc
+        if not allow_iso and stamp != dates[link]:
+            raise ValueError(f"RSS 형식이 아닌 pubDate: {link} {stamp}")
+    return dates
+
+
+def update_feed(path: Path, entries: list[tuple[str, str, str]], stamp: str) -> None:
+    """주소, 제목, 설명을 받아 새 글은 앞에 넣고 기존 글은 원래 자리와 시각을 유지한다."""
+    published = feed_date(stamp)
+    text = path.read_text(encoding="utf-8")
+    dates = feed_dates(text, allow_iso=True)
+    # XML 전체를 다시 직렬화하면 기존 공백과 엔티티 표기가 달라진다.
+    blocks = list(re.finditer(r"<item>.*?</item>", text, re.S))
+    if len(blocks) != len(dates):
+        raise ValueError("feed.xml의 item 경계를 확인하세요.")
+    by_url = dict(zip(dates, blocks))
+    additions = []
+    replacements = []
+    for url, title, description in entries:
+        item = (
+            f"<item>\n    <title>{html.escape(title)}</title>\n    <link>{url}</link>\n"
+            f'    <guid isPermaLink="true">{url}</guid>\n    <pubDate>{dates.get(url, published)}</pubDate>\n'
+            f"    <description>{html.escape(description)}</description>\n  </item>"
+        )
+        if url in by_url:
+            block = by_url[url]
+            replacements.append((block.start(), block.end(), item))
+        else:
+            additions.append(item)
+    for start, end, item in sorted(replacements, reverse=True):
+        text = text[:start] + item + text[end:]
+    if additions:
+        pos = blocks[0].start() if blocks else text.index("</channel>")
+        text = text[:pos] + "".join(item + "\n  " for item in additions) + text[pos:]
+    feed_dates(text, allow_iso=True)
+    path.write_text(text, encoding="utf-8")
+
+
+def check_feed(path: Path, expected: set[str]) -> list[str]:
+    try:
+        links = set(feed_dates(path.read_text(encoding="utf-8")))
+    except (OSError, ET.ParseError, ValueError) as exc:
+        return [f"[RSS] {path.name}: {exc}"]
+    return [f"[RSS] missing post {url}" for url in sorted(expected - links)] + [
+        f"[RSS] unknown post {url}" for url in sorted(links - expected)
+    ]
+
+
 def check() -> int:
     topics = load_topics()
     errors: list[str] = []
@@ -1540,6 +1616,9 @@ def check() -> int:
         if sitemap_html_path.read_text(encoding="utf-8") != expected_sm_html:
             errors.append("[SITEMAP-HTML] sitemap.html is out of sync. Run: python3 scripts/sync_site.py")
 
+    posts = parse_kr_posts() + parse_en_posts()
+    errors.extend(check_feed(ROOT / "feed.xml", {SITE_URL + p["url"] for p in posts + rankings}))
+
     # 6. Check sitemap.xml validity and URL coverage
     sitemap_path = ROOT / "sitemap.xml"
     try:
@@ -1558,7 +1637,7 @@ def check() -> int:
                 errors.append(f"[SITEMAP] noindex URL {noindex_url} must not be included")
         for url in sorted(held_tool_urls() & loc_set):
             errors.append(f"[SITEMAP] held tool {url} must not be included")
-        for post in parse_kr_posts() + parse_en_posts():
+        for post in posts:
             if f"{SITE_URL}{post['url']}" not in loc_set:
                 errors.append(f"[SITEMAP] missing post {post['url']}. Run: python3 scripts/sync_site.py")
         robots = (ROOT / "robots.txt").read_text(encoding="utf-8")
