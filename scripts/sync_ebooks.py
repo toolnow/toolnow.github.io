@@ -262,14 +262,20 @@ def discover_ebooks() -> list[dict]:
         if slug not in parsed_by_slug:
             continue
         item = dict(parsed_by_slug[slug])
+        card_overrides = {}
         for key in OVERRIDE_KEYS:
-            if key in entry and entry[key] is not None:
-                if key == "hidden":
-                    item[key] = bool(entry[key])
-                elif key == "meta":
-                    item[key] = [str(v) for v in entry[key]]
-                elif entry[key] != "":
-                    item[key] = entry[key]
+            value = entry.get(key)
+            if value is None or value == "":
+                continue
+            if key == "hidden":
+                value = bool(value)
+            elif key == "meta":
+                value = [str(v) for v in value]
+            item[key] = value
+            if key in ("description", "badge", "meta"):
+                card_overrides[key] = value
+        if card_overrides:
+            item["card_overrides"] = card_overrides
         if not item.get("hidden"):
             ordered_configured.append(item)
 
@@ -297,7 +303,14 @@ def find_noindex_ebook_urls() -> list[str]:
 def render_ebook_card(item: dict) -> str:
     url = html.escape(item["url"], quote=True)
     title_esc = html.escape(item["title"])
-    desc_esc = html.escape(item.get("reading_tip") or item["description"])
+    overrides = item.get("card_overrides", {})
+    desc_esc = html.escape(overrides.get("description") or item.get("reading_tip") or item["description"])
+    badge_html = meta_html = ""
+    if overrides.get("badge"):
+        badge_html = f'      <p class="ebook-badge">{html.escape(overrides["badge"])}</p>\n'
+    if overrides.get("meta"):
+        meta = " · ".join(overrides["meta"])
+        meta_html = f'      <p class="ebook-meta">{html.escape(meta)}</p>\n'
     cta_esc = html.escape(item["cta"])
     cover_html = ""
     if item.get("cover"):
@@ -311,8 +324,10 @@ def render_ebook_card(item: dict) -> str:
         f'  <a href="{url}">\n'
         f'    {cover_html}\n'
         '    <div class="ebook-body">\n'
+        f'{badge_html}'
         f'      <h2>{title_esc}</h2>\n'
         f'      <p>{desc_esc}</p>\n'
+        f'{meta_html}'
         f'      <span class="ebook-action">{cta_esc} <span aria-hidden="true">→</span></span>\n'
         '    </div>\n'
         '  </a>\n'

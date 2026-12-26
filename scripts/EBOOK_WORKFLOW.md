@@ -41,11 +41,13 @@ python3 scripts/sync_site.py --check
 - **제목**: `<h1 class="book-title">` → `<p class="book">` (+ `<p class="sample">`) → 첫 `<h1>` → `<title>` (끝의 `— 무료 샘플` 제거)
 - **배지**: `<p class="eyebrow">` (없으면 `무료 샘플 공개 · 정식 출간 준비 중`)
 - **설명**: `<meta name="description">` → `<p class="book-sub">` → `<p class="one-line">`
-- **메타 칩**: `<ul class="meta-list"><li>...</li></ul>` (예상 가격·분량·구성 등)
+- **책 정보**: `<ul class="meta-list"><li>...</li></ul>` (예상 가격·분량·구성 등)
 - **표지 이미지**: `<div class="cover-frame"><img src="..."></div>`의 상대 경로 파일, 없으면 `cover.png` / `cover.webp` / `cover.jpg` / `cover.jpeg`
 - **검색 제외 여부**: `<meta name="robots">`의 `noindex` 포함 여부 (`sitemap.xml` 자동 제외 검증)
 
-현재 추출 결과는 아래 명령으로 확인할 수 있습니다.
+목록 카드에는 표지(있는 경우), 제목, 짧은 설명, 읽기 링크가 표시됩니다. 카드 설명은 `scripts/ebooks.json`의 수동 `description` → `<p class="book-sub">`(`reading_tip`) → 위에서 추출한 설명 순으로 선택합니다. 배지와 책 정보는 각각 `badge`, `meta`를 수동으로 지정한 경우에만 카드에 표시합니다.
+
+아래 명령은 수동 설정을 반영한 메타데이터를 보여 줍니다. `desc`는 사이트맵에도 쓰이는 설명으로, 카드의 짧은 설명과 다를 수 있습니다.
 
 ```bash
 python3 scripts/sync_ebooks.py --list
