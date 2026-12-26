@@ -95,3 +95,11 @@
   .home .ranking-link em { font-size: 14px; }
 }
 @media (prefers-reduced-motion: reduce) { .home .ranking-link a { transition: none; } .home .ranking-link a:hover { transform: none; } }
+
+.home .unit-link { margin: 8px 0 0; }
+.home .unit-link a {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+  gap: 4px; padding: 14px clamp(14px, 4vw, 28px); border-radius: 16px;
+  background: var(--accent-soft); color: var(--ink); font-size: clamp(14px, 4vw, 17px);
+}
+.home .unit-link strong { color: var(--accent); }

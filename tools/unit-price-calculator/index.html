@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>단가 비교 계산기 - 묶음과 낱개, 100g·100mL·1개당 가격</title>
+<meta name="description" content="묶음과 낱개의 배송비와 쿠폰을 반영해 100g·100mL·1개당 가격을 비교합니다. 어느 쪽이 몇 % 싸고 얼마까지 내려야 단가가 같아지는지 확인하세요.">
+<link rel="canonical" href="https://toolnow.github.io/tools/unit-price-calculator/">
+<meta property="og:title" content="묶음이 더 쌀까? 단가 비교 계산기">
+<meta property="og:description" content="배송비와 쿠폰까지 넣고 같은 양으로 비교하세요. 두 상품의 단가가 같아지는 금액도 알려 드려요.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://toolnow.github.io/tools/unit-price-calculator/">
+<meta property="og:image" content="https://toolnow.github.io/tools/unit-price-calculator/share.png">
+<meta name="twitter:image" content="https://toolnow.github.io/tools/unit-price-calculator/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="단가 비교 예시. 100mL당 600원과 480원, 두 번째 상품이 20% 저렴해요.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/nav.css">
+<link rel="stylesheet" href="price.css">
+<script defer src="price.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NJL173HHPY"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-NJL173HHPY');
+</script>
+<script defer src="/assets/page.js"></script>
+</head>
+<body>
+<header class="tn-header">
+  <div class="tn-header-in">
+    <a class="tn-brand" href="/"><span class="tn-mark">H</span><span class="tn-brand-text">오늘의 핫클릭</span></a>
+    <nav class="tn-nav" aria-label="주요 메뉴">
+      <a href="/">홈</a>
+      <a href="/kr/">한국어 글</a>
+      <a href="/en/">English</a>
+      <a href="/tools/" aria-current="page">도구</a>
+      <a href="/games/">게임</a>
+      <a href="/ebook/">전자책</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <div class="intro">
+    <h1>단가 비교 계산기</h1>
+    <p>묶음과 낱개, 같은 양을 사면 어느 쪽이 더 쌀까요?</p>
+  </div>
+  <noscript>계산하려면 브라우저에서 자바스크립트를 켜 주세요.</noscript>
+  <div class="desk">
+    <form autocomplete="off" novalidate>
+      <div class="actions">
+        <button type="button" id="example">예시 불러오기</button>
+        <button type="button" id="clear">↺ 초기화</button>
+      </div>
+      <p id="hint">상품을 입력하면 예시 값이 지워져요.</p>
+      <fieldset class="modes">
+        <legend class="sr">비교 기준</legend>
+        <label><input type="radio" name="mode" value="weight"><span>무게</span></label>
+        <label><input type="radio" name="mode" value="volume" checked><span>용량</span></label>
+        <label><input type="radio" name="mode" value="count"><span>개수</span></label>
+      </fieldset>
+      <div class="pair" id="products"></div>
+      <details>
+        <summary>배송비 · 정액 쿠폰 <small>선택</small></summary>
+        <div class="pair" id="extras"></div>
+        <p>묶음 전체에 한 번씩 적용해요. 빈칸은 0원, 쿠폰 한도는 배송비를 뺀 상품 가격이에요.</p>
+      </details>
+      <p id="error" role="alert"></p>
+      <button class="submit">비교 결과 보기<span> ↓</span></button>
+    </form>
+    <div class="comparison">
+      <section class="receipt" aria-label="단가 비교 결과" tabindex="-1">
+        <div class="caption"><span id="basis"></span><span id="sample">예시 · 실판매가 아님</span></div>
+        <h2 aria-live="polite" aria-atomic="true"></h2>
+        <div id="result"></div>
+        <button id="copy" hidden>결과 복사</button>
+        <p role="status"></p>
+        <textarea aria-label="복사할 결과" readonly hidden></textarea>
+        <button id="edit">입력값 수정</button>
+      </section>
+      <aside>
+        <a href="/kr/ranking/moisturizer-2026/?utm_source=unit-price">보습크림 5종, 단가와 보습력은? →</a>
+        <small>광고 링크가 있는 비교 글</small>
+      </aside>
+    </div>
+  </div>
+  <article>
+    <h2>묶음값을 총량으로 나누세요</h2>
+    <p>상품 전체 가격에 배송비를 더하고 쿠폰을 뺀 금액이 결제액이에요. 이걸 한 개 용량 × 개수로 나누고 100을 곱하면 100g 또는 100mL당 가격이 나와요. 길이와 폭이 같은 휴지라면 ‘개수’를 골라 전체 롤 수로만 나누세요.</p>
+    <h3>예시로 보는 20% 차이</h3>
+    <p>500mL 한 병이 3,000원이면 100mL당 600원이에요. 1L 두 병 묶음이 9,600원이면 100mL당 480원으로, 높은 단가 600원보다 120원(20%) 싸요. 한 병만 필요하다면 묶음을 골랐을 때 당장 6,600원을 더 써야 해요.</p>
+    <p>묶음에만 배송비 3,000원이 붙으면 100mL당 630원으로 역전돼요. 여기서 600원 쿠폰을 쓰면 결제액이 12,000원으로 내려가 두 단가가 같아져요. 모두 가상의 가격이에요.</p>
+    <h3>단위와 반올림</h3>
+    <p>1kg은 1,000g, 1L는 1,000mL예요. 무게와 부피는 밀도를 알아야 바꿀 수 있어 따로 비교해요. 단가와 절약률은 반올림 전 값으로 비교하고 소수 둘째 자리까지 표시해요.</p>
+    <p>계산은 이 화면에서만 해요. 입력값과 결과는 서버로 보내지 않아요.</p>
+  </article>
+  <footer><a href="/tools/">도구 모음</a> · <a href="/privacy.html">개인정보처리방침</a></footer>
+</main>
+</body>
+</html>

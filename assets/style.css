@@ -302,6 +302,33 @@ main { padding-top: 28px; padding-bottom: 56px; }
 .post-body thead th { background: var(--accent-soft); }
 .post-body th, .post-body td { border: 1px solid var(--line); padding: 9px 12px; text-align: left; }
 .post-body th { font-weight: 700; }
+/* 본문의 일반 2열 표만 줄바꿈한다. 병합 셀과 별도 서식 표는 기존 스크롤을 유지한다. */
+.post-body > table:not([class]):has(> :is(thead, tbody) > tr > :nth-child(2)):not(:has(tr > :nth-child(3), [colspan], [rowspan], table)) {
+  display: table;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0;
+  white-space: normal;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  color: var(--ink);
+  background: var(--surface);
+  border-color: color-mix(in srgb, var(--ink) 30%, var(--surface));
+
+  & :is(th, td) {
+    width: auto;
+    padding: 10px clamp(8px, 2vw, 14px);
+    border: 0;
+    vertical-align: top;
+    line-height: 1.6;
+  }
+  & :is(th, td):first-child { width: 36%; }
+  & :is(th, td) + :is(th, td) { border-left: 1px solid var(--line); }
+  & :is(tbody, tfoot) :is(th, td) { border-top: 1px solid var(--line); }
+  & thead th { color: var(--ink); }
+  & thead tr:first-child th:first-child { border-top-left-radius: 9px; }
+  & thead tr:first-child th:last-child { border-top-right-radius: 9px; }
+}
 .post-body em { color: var(--ink-muted); }
 /* 본문 인라인 색상(#666 출처 고지 등)이 다크 모드에서 묻히지 않도록 */
 .post-body p[style*="color:#666"] { color: var(--ink-muted) !important; }

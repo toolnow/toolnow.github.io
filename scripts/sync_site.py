@@ -123,6 +123,7 @@ EXCLUDED_FROM_NAV_CHECK = {
 
 STANDALONE_NAV_FILES = [
     "tools/index.html",
+    "tools/unit-price-calculator/index.html",
     "tools/age.html",
     "tools/annual-leave-pay-calculator/index.html",
     "tools/car-tax.html",
@@ -173,6 +174,7 @@ ORIGINAL_SITEMAP_URLS = [
     f"{SITE_URL}/kr/posts/2026-12-11-rent-tax-credit-1400/",
     f"{SITE_URL}/en/posts/2026-12-11-rent-tax-credit-1400/",
     f"{SITE_URL}/tools/",
+    f"{SITE_URL}/tools/unit-price-calculator/",
     f"{SITE_URL}/tools/car-tax.html",
     f"{SITE_URL}/tools/qr.html",
     f"{SITE_URL}/tools/severance-pay-calculator/",
@@ -362,6 +364,12 @@ def blog_nav(lang: str) -> list[tuple[str, str, str]]:
         return TOP_NAV_EN
     ranking = [(f"/{RANKING_DIR}/", RANKING_NAME, "ranking")] if parse_rankings() else []
     return TOP_NAV_KO[:2] + ranking + TOP_NAV_KO[2:]
+
+
+UNIT_PRICE_LINK = (
+    '<p class="unit-link"><a href="/tools/unit-price-calculator/">'
+    '<span>묶음이 더 쌀까?</span> <strong>단가 비교 계산기 →</strong></a></p>\n'
+)
 
 
 def render_ranking_link() -> str:
@@ -1258,7 +1266,8 @@ def build() -> None:
             if '<section class="block">' not in updated:
                 raise ValueError("Could not place the /onlyme/ link in index.html")
             updated = re.sub(r'<p class="ranking-link">.*?</p>\n', "", updated, flags=re.S)
-            updated = updated.replace('<section class="block">', ONLYME_LINK + render_ranking_link() + '<section class="block">', 1)
+            updated = re.sub(r'<p class="unit-link">.*?</p>\n', "", updated, flags=re.S)
+            updated = updated.replace('<section class="block">', ONLYME_LINK + render_ranking_link() + UNIT_PRICE_LINK + '<section class="block">', 1)
             updated = sync_home_posts(updated)
         elif rel == "kr/index.html":
             nav_html = "\n" + render_topic_nav(topics, "all")
@@ -1475,6 +1484,8 @@ def check() -> int:
                     errors.append(f"[RANKING] {rel}: affiliate link without rel=sponsored nofollow noopener")
 
         if rel == "index.html":
+            if text.count(UNIT_PRICE_LINK) != 1:
+                errors.append("[HOME] index.html: check unit price link. Run: python3 scripts/sync_site.py")
             if sync_home_posts(text) != text:
                 errors.append("[HOME] index.html: latest posts are out of date. Run: python3 scripts/sync_site.py")
             for name in [n for n, _ in CARD_ART] + [CARD_ART_DEFAULT]:

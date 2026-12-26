@@ -1,0 +1,106 @@
+:root {
+  color-scheme: light dark;
+  --paper:#fbfaf7; --ink:#24211e; --muted:#625d56; --card:#fff;
+  --line:#e6e2da; --edge:#ada79c; --red:#ad382b; --wash:#f6ece9;
+  --green:#15634d; --soft:#e7f2ed;
+}
+@media (prefers-color-scheme:dark) {
+  :root {
+    --paper:#12110f; --ink:#eeeae3; --muted:#c1bbb2; --card:#1e1d1b;
+    --line:#393732; --edge:#827e76; --red:#ff9686; --wash:#412723;
+    --green:#88d6b9; --soft:#1a302b;
+  }
+}
+* { box-sizing:border-box }
+body {
+  margin:0; background:var(--paper); color:var(--ink); word-break:keep-all;
+  overflow-wrap:anywhere; font:15px/1.55 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",
+    "Pretendard","Malgun Gothic","Noto Sans KR","Helvetica Neue",Arial,sans-serif;
+  font-variant-numeric:tabular-nums;
+}
+main { max-width:980px; margin:auto; padding:0 16px 44px }
+h1,h2,h3,p,fieldset { margin:0 }
+h1,h2,h3 { letter-spacing:-.045em; line-height:1.3 }
+h1 { font-size:clamp(28px,5vw,40px); margin-bottom:4px }
+.intro { padding:28px 0 10px; border-top:5px solid var(--red) }
+.intro p,details p,footer,small,.caption { color:var(--muted) }
+button,input,select,textarea { font:inherit; color:inherit; border:none; min-width:0; background:none }
+button,select,summary,.modes label { cursor:pointer }
+button,summary { min-height:44px; font-weight:700; padding:0 }
+button:hover,summary:hover,a { color:var(--red) }
+:focus-visible { outline:3px solid var(--green); outline-offset:3px }
+main * { scroll-margin-top:110px }
+.sr,.modes input { position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden }
+.desk { display:grid; gap:20px; margin:auto; max-width:550px }
+.intro { max-width:550px; margin:auto }
+form,.receipt { min-width:0 }
+.actions,.caption,.line { display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap }
+.actions { font-size:14px; margin-bottom:6px }
+#example { color:var(--red) }
+.modes { display:flex; padding:4px; background:var(--line); border:0; border-radius:14px }
+.modes label { flex:1 }
+.modes span { display:block; text-align:center; line-height:44px; border-radius:11px; font-weight:700 }
+.modes input:checked + span { background:var(--card); color:var(--red); box-shadow:0 1px 5px #0001 }
+.modes input:focus-visible + span { outline:3px solid var(--green) }
+.pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(12px,3vw,24px); margin-top:16px }
+.pair fieldset { min-width:0; padding:0; border:none }
+legend { padding:0; font-size:17px; font-weight:800 }
+legend b,.line b { display:inline-grid; place-items:center; width:27px; height:27px; border-radius:8px; background:var(--ink); color:var(--paper); font-size:15px }
+.pair label { display:block; margin:10px 0 4px; font-size:14px; font-weight:600 }
+.field { display:flex; align-items:center; gap:4px; background:var(--card); border:1px solid var(--edge); border-radius:10px; padding:0 10px; color:var(--muted) }
+.field:focus-within { outline:2px solid var(--green); border-color:transparent }
+.field:has([aria-invalid=true]) { border-color:var(--red) }
+.field input { width:100%; height:46px; font-size:18px; font-weight:700; text-align:right; padding:0; color:var(--ink); outline:none }
+.field select { flex:0 0 60px; font-size:16px; height:44px; border-left:1px solid var(--line); padding-left:4px; margin-right:-6px; color:var(--ink) }
+details { margin:14px 0; border-block:1px solid var(--line) }
+summary { line-height:46px }
+summary small { margin-left:6px }
+#extras { margin-top:6px }
+details p,#error { font-size:14px; margin:10px 0 }
+#error { color:var(--red) }
+#error:empty,[role=status]:empty { display:none }
+.submit,#copy { width:100%; background:#a73529; color:white; min-height:50px; border-radius:12px; font-size:16px }
+.submit:hover,#copy:hover { background:#842a21 }
+.receipt {
+  align-self:start; padding:22px clamp(16px,4vw,32px); background:var(--card);
+  border:1px solid var(--line); border-top:5px solid var(--ink); border-radius:3px;
+  box-shadow:0 8px 22px #301a0a0a;
+}
+.caption { font-size:14px; font-weight:700 }
+#sample { background:var(--wash); color:var(--red); padding:2px 7px; border-radius:6px; font-size:13px }
+.receipt h2 { font-size:clamp(23px,5vw,30px); margin:12px 0; color:var(--green); text-wrap:balance }
+.row { margin:20px 0 }
+.line strong { font-size:20px; max-width:100% }
+.track { height:12px; background:var(--line); margin:6px 0; border-radius:4px; overflow:hidden }
+.track span { display:block; height:100%; background:var(--muted) }
+.win .track span,.win b { background:var(--green) }
+.win strong { color:var(--green) }
+.row p { color:var(--muted); font-size:14px }
+.note { padding:16px 0 0; border-top:2px dashed var(--line) }
+.target { margin-top:12px; background:var(--soft); padding:12px; color:var(--green); border-radius:8px }
+#copy { margin-top:16px; color:var(--ink); border:1px solid var(--edge); background:var(--card) }
+#copy:hover { background:var(--paper) }
+#edit { color:var(--green); width:100%; margin-top:4px }
+textarea { width:100%; height:150px }
+article,footer { max-width:680px; margin:40px auto 0; padding-top:24px; border-top:1px solid var(--edge) }
+article { line-height:1.8; font-size:16px }
+article p,aside { margin-top:12px }
+h3 { margin-top:24px }
+aside { background:var(--wash); padding:14px 16px; border-radius:12px }
+aside small { display:block; margin-top:4px; font-size:13px }
+.comparison { min-width:0 }
+#hint { font-size:13px; color:var(--muted); margin:-7px 0 10px }
+a { font-weight:700; text-underline-offset:4px }
+@media (min-width:820px) {
+  .intro,.desk { max-width:none }
+  .intro { padding:40px 0 26px }
+  .desk { grid-template-columns:1.1fr 1fr; gap:5% }
+  .submit span { display:none }
+  .submit::after { content:" →" }
+}
+@media (max-width:380px) {
+  main { padding-inline:12px }
+  .field { padding:0 7px }
+  .field input { font-size:16px }
+  .intro p { font-size:14px }
+}
