@@ -177,6 +177,61 @@ def buy_button(item: dict, link: str) -> str:
     )
 
 
+def render_pair(spec: dict, base: list[str]) -> str:
+    """같은 시험 항목과 용량 표기를 쓰는 글만 pair_month로 켠다."""
+    products = {}
+    for key in base:
+        item = spec["items"][key]
+        unit = re.match(r"^[\d.,]+\s*(mL|g)\b", item["size"])
+        if not unit or not re.fullmatch(r"[a-z0-9_-]+", key):
+            raise ValueError(f"{key}: 비교할 제품의 ID와 용량 단위를 확인하세요.")
+        products[key] = {
+            **{field: item[field] for field in ("brand", "name", "size", "price", "price_from")},
+            "measure": unit[1],
+            "unit": f"1{unit[1]}당 {item['unit']}원",
+            **{field: spec["grades"][str(item[field])] for field in ("moist", "keep")},
+            **{field: f"{item[field]:.1f}점" for field in ("absorb", "sticky", "liked")},
+        }
+    data = esc(json.dumps(products, ensure_ascii=False, separators=(",", ":")))
+    options = "".join(f'<option value="{k}">{esc(v["brand"])}</option>' for k, v in products.items())
+    warning = (
+        '<tr hidden class="rk-units"><td colspan="3">g은 무게, mL는 부피입니다. '
+        '단위가 달라 단가만으로 어느 쪽이 더 싼지 알 수 없습니다.</td></tr>'
+    )
+    rows = "".join(
+        f'<tr data-field="{field}"><th scope="row">{label}<small class="rk-same" hidden>같음</small></th><td></td><td></td></tr>'
+        + (warning if field == "unit" else "")
+        for field, label in [
+            ("score", '순위·점수<small>100점 만점</small>'),
+            ("price", "대략의 값"), ("unit", f'시험 단가<small>{esc(spec["pair_month"])}</small>'),
+            ("moist", "보습력"), ("keep", "수분 유지"), ("absorb", "흡수"),
+            ("sticky", "끈적임<small>낮을수록 좋음</small>"), ("liked", "만족도"),
+        ]
+    )
+    return f"""<section class="rk-pair" id="compare" aria-label="두 제품 비교" data-products="{data}" hidden>
+<div class="rk-pair-head"><h3>두 제품 비교</h3><a href="#all-products">전체 표 보기 ↓</a></div>
+<div class="rk-pair-choices">
+<select aria-label="왼쪽 제품" autocomplete="off">{options}</select>
+<button type="button" aria-label="좌우 제품 바꾸기" title="좌우 제품 바꾸기">⇄</button>
+<select aria-label="오른쪽 제품" autocomplete="off">{options}</select>
+</div>
+<p class="rk-pair-status" role="status"></p>
+<p>제품마다 가격 확인 시점이 다를 수 있습니다. 실시간 가격이나 쿠팡 판매가가 아닙니다.</p>
+<table aria-label="선택한 두 제품의 가격과 시험 결과">
+<thead><tr><th scope="col">제품</th><th scope="col"></th><th scope="col"></th></tr></thead>
+<tbody>{rows}</tbody></table>
+<p>한국소비자원 시험표 기준 · 흡수와 만족도는 높을수록 좋습니다. 흡수·끈적임·만족도는 5점 만점입니다.</p>
+<strong>가격 확인 시점</strong>
+<div class="rk-pair-prices"></div>
+<div class="rk-pair-links"><a></a><a></a></div>
+<div class="rk-pair-share">
+<button type="button">비교 링크 복사</button>
+<p>선택한 두 제품과 점수 기준이 함께 공유됩니다. 이 글에는 쿠팡 광고 링크가 있습니다.</p>
+<input type="text" readonly hidden aria-label="직접 복사할 비교 링크">
+<span role="status"></span>
+</div></section>"""
+
+
 def render_article(spec: dict, links: dict[str, str]) -> str:
     items, criteria = spec["items"], spec["criteria"]
     scores = score_all(spec)
@@ -219,8 +274,9 @@ def render_article(spec: dict, links: dict[str, str]) -> str:
     def size_short(item: dict) -> str:
         return f'<span>{esc(item["size"])}</span>'
 
+    table_id = ' id="all-products"' if spec.get("pair_month") else ""
     table = (
-        '<div class="rk-table" role="region" aria-label="다섯 제품 견줌 표" tabindex="0"><table><thead><tr><th scope="col">제품</th>'
+        f'<div{table_id} class="rk-table" role="region" aria-label="다섯 제품 견줌 표" tabindex="0"><table><thead><tr><th scope="col">제품</th>'
         + "".join(f'<th scope="col">{esc(c["label"])}</th>' for c in spec["columns"])
         + "</tr></thead><tbody>"
         + "".join(
@@ -242,12 +298,15 @@ def render_article(spec: dict, links: dict[str, str]) -> str:
             )
         return f'<ul class="rk-bars" aria-label="기준별 점수">{"".join(out)}</ul>'
 
+    def detail_id(key: str) -> str:
+        return f' id="{key}-details" tabindex="-1"' if spec.get("pair_month") else ""
+
     cards = "".join(
         f'<section class="rk-card" id="{k}" data-modes="{modes_attr(k)}">'
         f'<header><span class="rk-no" data-rank>{i}</span><div><h3>{esc(items[k]["name"])} <span>{esc(items[k]["size"])}</span></h3>'
         f'<p class="rk-for">이런 분께: {esc(items[k]["for"])}</p></div></header>'
         f'<p class="rk-cost"><strong>{esc(items[k]["price"])}</strong> {esc(items[k]["price_from"])}</p>'
-        f'<div class="rk-two"><div><h4>좋은 점</h4><ul class="rk-pros">{"".join(f"<li>{esc(x)}</li>" for x in items[k]["pros"])}</ul></div>'
+        f'<div class="rk-two"{detail_id(k)}><div><h4>좋은 점</h4><ul class="rk-pros">{"".join(f"<li>{esc(x)}</li>" for x in items[k]["pros"])}</ul></div>'
         f'<div><h4>아쉬운 점</h4><ul class="rk-cons">{"".join(f"<li>{esc(x)}</li>" for x in items[k]["cons"])}</ul></div></div>'
         f'<div class="rk-why"><p>우리가 매긴 점수 <b data-score>{scores["base"][k]["score"]:.1f}</b>점 <span>(100점 만점)</span></p>{bars(k)}</div>'
         f'<p class="rk-similar"><strong>살 때 이름 확인</strong> {esc(items[k]["similar"])}</p>'
@@ -310,7 +369,12 @@ def render_article(spec: dict, links: dict[str, str]) -> str:
     )
     limits = "".join(f"<li>{esc(x)}</li>" for x in spec["limits"])
 
-    return f"""<p class="rk-ad"><strong>광고</strong> {DISCLOSURE}</p>
+    shortcut = pair = ""
+    if spec.get("pair_month"):
+        shortcut = '<a class="rk-pair-jump" href="#compare" hidden>두 제품 비교하기 ↓</a>'
+        pair = render_pair(spec, base)
+
+    return f"""<p class="rk-ad"><strong>광고</strong> {DISCLOSURE}</p>{shortcut}
 <div class="rk-top">
 <h2>결론부터</h2>
 <div class="rk-toggle" role="group" aria-label="무엇을 더 크게 볼지 고르기" hidden>{toggle}</div>
@@ -319,7 +383,7 @@ def render_article(spec: dict, links: dict[str, str]) -> str:
 </div>
 <div class="post-body">
 <p class="rk-intro">{spec["intro"]} 자료는 <time datetime="{spec["checked"]}">{format_ko_date(spec["checked"])}</time>에 확인했습니다.</p>
-<h2>한눈에 견주기</h2>
+<h2>한눈에 견주기</h2>{pair}
 <p class="rk-swipe">표를 옆으로 밀면 더 보입니다.</p>
 {table}
 <p class="rk-note">{esc(spec["table_note"])}</p>
@@ -375,6 +439,7 @@ def render_page(slug: str, spec: dict, links: dict[str, str], published: str, mo
     title = spec["title"].format(n=len(spec["picks"]))
     page, cover = f"{SITE_URL}/{RANKING_DIR}/{slug}/", f"{SITE_URL}/{RANKING_DIR}/{slug}/cover.jpg"
     hub = f"{SITE_URL}/{RANKING_DIR}/"
+    pair_script = '<script src="/assets/ranking-pair.js"></script>' if spec.get("pair_month") else ""
     full_title, desc = esc(f"{title} — {BRAND}"), esc(spec["description"])
     org = {"@type": "Organization", "name": BRAND}
     article = {
@@ -451,7 +516,7 @@ def render_page(slug: str, spec: dict, links: dict[str, str], published: str, mo
 <p class="back"><a href="/{RANKING_DIR}/">← 상품 순위 전체 보기</a></p>
 </main>
 <footer class="site-footer"></footer>
-{SCRIPT}
+{SCRIPT}{pair_script}
 </body>
 </html>
 """

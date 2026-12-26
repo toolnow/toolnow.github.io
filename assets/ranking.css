@@ -132,3 +132,48 @@
 }
 @media (max-width: 639px) { .ranking .post, .ranking .page-title { margin-top: 4px; } .ranking .crumb { display: none; } }
 @media (prefers-reduced-motion: reduce) { .rk-bar i { transition: none; } }
+
+/* 두 제품 비교 */
+.rk-pair-jump:not([hidden]) { display: block; margin: -10px 0 12px; padding: 10px 0; font-weight: 700; }
+.rk-pair { margin-bottom: 22px; font-size: 15px; line-height: 1.5; word-break: keep-all; overflow-wrap: anywhere; }
+.rk-pair-head { display: flex; align-items: center; justify-content: space-between; }
+.post-body .rk-pair-head h3 { margin: 0; font-size: 19px; }
+.rk-pair-head a { padding: 11px 0; font-weight: 700; }
+.rk-pair-choices, .rk-pair-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.rk-pair-choices { grid-template-columns: minmax(0, 1fr) 44px minmax(0, 1fr); gap: 5px; }
+.rk-pair select, .rk-pair button, .rk-pair input, .rk-pair-links a {
+  width: 100%; min-height: 44px; padding: 8px; border: 1px solid var(--line); border-radius: 10px;
+  background: var(--surface); color: var(--ink); font: inherit;
+}
+.rk-pair select, .rk-pair button, .rk-pair-links a { font-weight: 700; cursor: pointer; }
+.rk-pair-choices button { font-size: 21px; padding: 0; color: var(--link); }
+.rk-pair-choices select { font-size: 16px; padding-inline: 4px; }
+.rk-pair-links a { display: grid; place-items: center; color: var(--link); text-align: center; }
+.rk-pair :focus-visible, .rk-pair-jump:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+.rk-pair p { margin: 6px 0 10px; color: var(--ink-soft); font-size: 14px; }
+.rk-pair .rk-pair-status { color: var(--accent); font-weight: 700; }
+.rk-pair table {
+  display: table; table-layout: fixed; white-space: normal; margin: 10px 0; font-size: 15px;
+  background: var(--surface); font-variant-numeric: tabular-nums;
+}
+.rk-pair th, .rk-pair td { padding: 8px 3px; text-align: center; }
+.rk-pair th:first-child { width: 27%; }
+.rk-pair tbody th { font-size: 14px; background: var(--bg); }
+.rk-pair small:not([hidden]) { display: block; }
+.rk-pair small { color: var(--ink-soft); font-size: 12.5px; font-weight: 500; }
+.rk-pair .rk-same { color: var(--good); font-weight: 700; }
+.rk-pair td[colspan] { padding: 8px 10px; text-align: left; font-size: 14px; background: var(--mid-soft); color: var(--mid); }
+.rk-pair [data-field=score] td { font-weight: 700; }
+.rk-pair-prices b { display: block; color: var(--ink); }
+.rk-pair-share { margin-top: 12px; padding: 12px; border-radius: 12px; background: var(--accent-soft); text-align: center; }
+.rk-pair-share button { background: var(--buy); color: white; border: none; }
+.rk-pair-share p { margin-bottom: 0; }
+.rk-pair-share input { margin-top: 10px; }
+.rk-pair-share span:not(:empty) { display: block; margin-top: 10px; }
+@media (max-width: 374px) {
+  .rk-pair table { font-size: 14px; }
+  .rk-pair th:first-child { width: 29%; }
+  .rk-pair small { font-size: 12px; }
+  .rk-pair-choices select { font-size: 15px; }
+  .rk-pair [data-field=sticky] small { text-wrap: balance; }
+}
