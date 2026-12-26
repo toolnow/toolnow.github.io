@@ -9,76 +9,11 @@
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/nav.css">
 <style>
-:root{--bg:#f7f4ef;--card:#ffffff;--ink:#2c1d26;--ink-soft:#614b58;--line:#e6ddd2;--accent:#5b2e48;--accent-hi:#d95536;--accent-soft:#fdf1ed;--sage:#7d8a6e;--sage-bg:#f4f6f1;--sage-line:#d8dfd0}
-*{box-sizing:border-box}
-html,body{margin:0;padding:0;overflow-x:hidden}
-body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;line-height:1.75;color:var(--ink);background:var(--bg);word-break:keep-all;overflow-wrap:break-word}
-.wrap{max-width:760px;margin:0 auto;padding:24px 18px 56px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px 26px;box-shadow:0 2px 12px rgba(91,46,72,.05)}
-.back-link{margin:0 0 18px;font-size:.9rem}
-.back-link a{color:var(--accent);text-decoration:none;font-weight:600}
-.back-link a:hover{text-decoration:underline}
-
-.hero{display:grid;grid-template-columns:210px 1fr;gap:26px;align-items:center;padding-bottom:26px;margin-bottom:28px;border-bottom:1px solid var(--line)}
-.cover-frame{width:100%;max-width:210px;margin:0 auto;border-radius:10px;overflow:hidden;box-shadow:0 10px 26px rgba(91,46,72,.16);border:1px solid rgba(91,46,72,.14);background:#f7f1e8}
-.cover-frame img{display:block;width:100%;height:auto}
-.eyebrow{display:inline-block;margin:0 0 10px;padding:4px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent-hi);font-size:.78rem;font-weight:700;letter-spacing:.03em}
-.book-title{margin:0 0 10px;font-family:"AppleMyungjo","Batang","Noto Serif KR",Georgia,serif;font-size:1.9rem;line-height:1.25;letter-spacing:-.02em;color:var(--accent)}
-.book-sub{margin:0 0 16px;font-size:.98rem;line-height:1.6;color:var(--ink-soft)}
-.meta-list{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
-.meta-list li{padding:5px 11px;border-radius:8px;background:#faf6f0;border:1px solid var(--line);font-size:.86rem;color:var(--ink)}
-.meta-list strong{color:var(--accent)}
-.one-line{margin:14px 0 0;font-size:.9rem;color:var(--ink-soft);padding-left:12px;border-left:3px solid #f26b4a}
-
-.section{margin:32px 0 0}
-.section-head{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:6px;margin:0 0 14px;padding-bottom:8px;border-bottom:2px solid var(--accent)}
-.section-head h2{margin:0;font-size:1.22rem;color:var(--accent)}
-.section-head .tag{font-size:.82rem;font-weight:600;color:var(--accent-hi)}
-
-.toc-box{background:#fbf8f3;border:1px solid var(--line);border-radius:12px;padding:20px 22px}
-.toc-bookend{margin:0 0 12px;font-size:.94rem;font-weight:700;color:var(--accent)}
-.toc-bookend.end{margin:16px 0 0;padding-top:12px;border-top:1px dashed var(--line)}
-.toc-part{margin:14px 0 0}
-.toc-part:first-of-type{margin-top:8px}
-.toc-part h3{margin:0 0 6px;font-size:.96rem;color:var(--accent);display:flex;align-items:center;gap:6px}
-.toc-part h3::before{content:"";display:inline-block;width:6px;height:14px;border-radius:2px;background:#f26b4a;flex:0 0 auto}
-.toc-part ol,.toc-part ul{margin:0;padding-left:22px;font-size:.92rem;color:#4a3943}
-.toc-part li{margin:3px 0}
-.toc-part li.is-sample{font-weight:700;color:var(--accent-hi)}
-.sample-pill{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;background:#fde6df;color:#c24124;font-size:.74rem;font-weight:700;vertical-align:middle}
-
-.manuscript h3{margin:0 0 16px;font-family:"AppleMyungjo","Batang","Noto Serif KR",Georgia,serif;font-size:1.26rem;line-height:1.45;color:var(--accent)}
-.manuscript p{margin:0 0 16px;font-size:.99rem;line-height:1.85;color:#2c1d26}
-.steps-list{margin:6px 0 18px;padding:14px 18px 14px 36px;background:#fbf8f3;border-left:3px solid #f26b4a;border-radius:0 10px 10px 0;font-size:.96rem;line-height:1.75;color:#2c1d26}
-.steps-list li{margin:6px 0}
-.checklist{margin:24px 0 0;background:var(--sage-bg);border:1px solid var(--sage-line);border-radius:12px;padding:18px 20px}
-.checklist h4{margin:0 0 10px;font-size:.98rem;color:var(--accent)}
-.checklist ul{margin:0;padding:0;list-style:none;font-size:.93rem;color:#33282f}
-.checklist li{margin:7px 0;line-height:1.6}
-
-.validation-box{margin:34px 0 0;padding:20px 22px;border-radius:12px;background:var(--accent);color:#f7f1e8;text-align:center}
-.validation-box p{margin:0;font-size:.98rem;line-height:1.65;font-weight:600}
-.validation-box .note{margin:8px 0 0;font-size:.88rem;font-weight:400;opacity:.95}
-.validation-box .cta-wrap{margin:14px 0 0;font-weight:700}
-.validation-box .validation-link{display:inline-block;padding:10px 18px;border-radius:999px;background:#27e1c1;color:#0f1b2d;font-size:.92rem;font-weight:700;text-decoration:none;transition:opacity .15s ease}
-.validation-box .validation-link:hover,.validation-box .validation-link:focus-visible{opacity:.9;text-decoration:underline}
-.validation-box .sub{margin:14px 0 0;font-size:.82rem;font-weight:400;color:rgba(247,241,232,.8)}
-
-@media (max-width:600px){
-  .wrap{padding:14px 12px 44px}
-  .card{padding:20px 16px;border-radius:14px}
-  .hero{grid-template-columns:1fr;gap:18px;text-align:left}
-  .cover-frame{max-width:220px}
-  .book-title{font-size:1.6rem}
-  .book-sub{font-size:.93rem}
-  .toc-box{padding:16px 15px}
-  .manuscript h3{font-size:1.12rem}
-  .manuscript p{font-size:.96rem;line-height:1.8}
-  .steps-list{padding:12px 14px 12px 30px;font-size:.93rem}
-  .checklist{padding:16px 15px}
-  .validation-box{padding:18px 16px}
-}
+:root{--bg:#f7f4ef;--card:#ffffff;--ink:#2c1d26;--ink-soft:#614b58;--line:#e6ddd2;--accent:#5b2e48;--night:#ffbdad;--mark:#f26b4a}
+.book-title,.manuscript h3{font-family:"AppleMyungjo","Batang","Noto Serif KR",Georgia,serif}
+.checklist{--tint:#f4f6f1}
 </style>
+<link rel="stylesheet" href="/assets/ebook.css">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-NJL173HHPY"></script>
 <script>
@@ -113,24 +48,21 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun 
         <img src="cover.png" width="1200" height="1800" alt="호감 사는 말 습관 표지">
       </div>
       <div>
-        <p class="eyebrow">무료 샘플 공개 · 실전 관계 가이드</p>
+        <p class="eyebrow">출간 전 · 결제 없음</p>
         <h1 class="book-title">호감 사는 말 습관</h1>
-        <p class="book-sub">직장·일상·연애에서 바로 써먹는 말투</p>
+        <p class="book-sub">부탁을 거절할 때 한 문장으로 이유를 전합니다.</p>
+      </div>
+    </header>
+
+    <a class="read-link" href="#sample">3부 1장 무료로 읽기 ↓</a>
+    <details>
+      <summary id="toc-title">전체 목차와 책 정보</summary>
+      <div class="toc-box">
         <ul class="meta-list">
           <li><strong>예상 가격</strong> 3,900원</li>
           <li><strong>예상 분량</strong> 42~48쪽</li>
           <li><strong>구성</strong> 6부 + 부록 3종</li>
         </ul>
-        <p class="one-line">호감은 화려한 화술이 아니라 '안전함'에서 시작한다. 첫 3분의 대화부터 거절의 문장까지, 바로 써먹는 행동 단위로 풀어낸다.</p>
-      </div>
-    </header>
-
-    <section class="section" aria-labelledby="toc-title">
-      <div class="section-head">
-        <h2 id="toc-title">전체 목차</h2>
-        <span class="tag">프롤로그 ~ 에필로그 · 부록 3종</span>
-      </div>
-      <div class="toc-box">
         <p class="toc-bookend">프롤로그 — 호감은 매력이 아니라 안전함에서 시작된다</p>
 
         <div class="toc-part">
@@ -203,13 +135,10 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun 
 
         <p class="toc-bookend end">에필로그 — 좋은 사람이 아니라 편안한 사람이 되기</p>
       </div>
-    </section>
+    </details>
 
-    <section class="section manuscript" aria-labelledby="sample-title">
-      <div class="section-head">
-        <h2 id="sample-title">샘플 원고</h2>
-        <span class="tag">완성형 1편 미리보기</span>
-      </div>
+    <section class="manuscript" id="sample" tabindex="-1" aria-labelledby="sample-title">
+      <h2 id="sample-title">무료 샘플 원고</h2>
 
       <h3>3부 1장. 호의와 참견은 한 끗 차이</h3>
 
@@ -245,12 +174,11 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun 
       </div>
     </section>
 
-    <aside class="validation-box" aria-label="출간 전 수요 검증 안내">
-      <p>이 책이 나오면 읽고 싶은지 댓글로 알려 주세요.</p>
-      <p class="note">완성본이 나오면 알려 드릴까요? 스레드 글에 「호감」이라고 댓글을 남겨 주세요.</p>
-      <p class="cta-wrap"><a class="validation-link" href="https://www.threads.com/@2000.mil.ever/post/DhP2i61GPr6" target="_blank" rel="noopener noreferrer">스레드 게시글에서 댓글 남기기 →</a></p>
-      <p class="sub">출간 전 수요 검증용 샘플 페이지이며, 현재 결제·판매 페이지가 아닙니다.</p>
+    <aside class="validation-box" aria-label="독자 의견">
+      <p>이 책의 나머지 내용도 궁금하다면 스레드에 <strong>「호감」</strong>라고 댓글을 남겨 주세요.</p>
+      <a class="validation-link" href="https://www.threads.com/@2000.mil.ever/post/DhP2i61GPr6" target="_blank" rel="noopener noreferrer">스레드에 댓글 남기기 ↗</a>
     </aside>
+    <p class="back-link"><a href="/ebook/">← 전자책 목록으로 돌아가기</a></p>
   </article>
 </main>
 </body>

@@ -28,7 +28,7 @@ ADSENSE_PUB = "ca-pub-2694553387439067"
 
 COVER_CANDIDATES = ("cover.png", "cover.webp", "cover.jpg", "cover.jpeg")
 DEFAULT_BADGE = "무료 샘플 공개 · 정식 출간 준비 중"
-DEFAULT_CTA = "무료 샘플 읽기"
+DEFAULT_CTA = "무료로 읽기"
 OVERRIDE_KEYS = ("badge", "title", "description", "meta", "cta", "cover", "hidden")
 
 
@@ -229,6 +229,7 @@ def parse_ebook_sample(sample_dir: Path) -> dict:
         "title": title,
         "badge": badge,
         "description": description,
+        "reading_tip": parser.book_sub,
         "meta": parser.meta_items,
         "cta": DEFAULT_CTA,
         "cover": cover,
@@ -296,43 +297,26 @@ def find_noindex_ebook_urls() -> list[str]:
 def render_ebook_card(item: dict) -> str:
     url = html.escape(item["url"], quote=True)
     title_esc = html.escape(item["title"])
-    title_attr = html.escape(item["title"], quote=True)
-    badge_esc = html.escape(item["badge"])
-    desc_esc = html.escape(item["description"])
+    desc_esc = html.escape(item.get("reading_tip") or item["description"])
     cta_esc = html.escape(item["cta"])
-
-    meta_html = ""
-    if item.get("meta"):
-        chips = "".join(f"<li>{html.escape(m)}</li>" for m in item["meta"])
-        meta_html = f'\n    <ul class="ebook-meta">{chips}</ul>'
-
-    cover = item.get("cover")
-    if cover:
-        cover_attr = html.escape(cover, quote=True)
+    cover_html = ""
+    if item.get("cover"):
+        cover = html.escape(item["cover"], quote=True)
         w = html.escape(str(item.get("cover_width", "1200")), quote=True)
         h = html.escape(str(item.get("cover_height", "1800")), quote=True)
-        return (
-            '<article class="ebook-card ebook-card--with-cover">\n'
-            f'  <a class="ebook-cover" href="{url}">'
-            f'<img src="{cover_attr}" alt="{title_attr} 표지" width="{w}" height="{h}" loading="lazy"></a>\n'
-            '  <div class="ebook-body">\n'
-            f'    <span class="status-badge">{badge_esc}</span>\n'
-            f'    <h2><a href="{url}">{title_esc}</a></h2>\n'
-            f'    <p class="ebook-desc">{desc_esc}</p>{meta_html}\n'
-            f'    <p class="ebook-actions"><a class="btn" href="{url}">{cta_esc}</a></p>\n'
-            "  </div>\n"
-            "</article>"
-        )
+        cover_html = f'<img class="ebook-cover" src="{cover}" alt="" width="{w}" height="{h}">'
 
     return (
         '<article class="ebook-card">\n'
-        '  <div class="ebook-body">\n'
-        f'    <span class="status-badge">{badge_esc}</span>\n'
-        f'    <h2><a href="{url}">{title_esc}</a></h2>\n'
-        f'    <p class="ebook-desc">{desc_esc}</p>{meta_html}\n'
-        f'    <p class="ebook-actions"><a class="btn" href="{url}">{cta_esc}</a></p>\n'
-        "  </div>\n"
-        "</article>"
+        f'  <a href="{url}">\n'
+        f'    {cover_html}\n'
+        '    <div class="ebook-body">\n'
+        f'      <h2>{title_esc}</h2>\n'
+        f'      <p>{desc_esc}</p>\n'
+        f'      <span class="ebook-action">{cta_esc} <span aria-hidden="true">→</span></span>\n'
+        '    </div>\n'
+        '  </a>\n'
+        '</article>'
     )
 
 
@@ -347,10 +331,7 @@ def render_ebook_index(ebooks: list[dict], header_html: str, footer_html: str) -
             f"전자책 정식 출간 준비 중. 현재 무료 샘플 {count}편을 공개하고 있으며 "
             f"유료 판매 중인 상품은 없습니다."
         )
-        lede = (
-            f"생활·실무·AI 주제를 바로 따라 할 수 있게 정리한 전자책을 준비하고 있습니다. "
-            f"현재 무료 샘플 {count}편을 공개하고 있으며, 유료 판매 중인 상품은 없습니다."
-        )
+        lede = "출간 전 샘플을 결제 없이 읽어 보세요."
     else:
         meta_desc = "생활·실무·AI 주제를 바로 따라 할 수 있게 정리한 전자책을 준비 중입니다. 현재 판매 중인 상품은 없습니다."
         og_desc = "전자책 정식 출간 준비 중. 현재 유료 판매 중인 상품은 없습니다."
@@ -419,21 +400,17 @@ def render_ebook_index(ebooks: list[dict], header_html: str, footer_html: str) -
 </script>
 {COUNT_TAG}
 </head>
-<body>
+<body class="ebook-index">
 <a class="skip" href="#main">본문 바로가기 / Skip to content</a>
 {header_html}
-<main id="main" class="wrap">
+<main id="main" class="wrap bookshelf">
 <nav class="crumb"><a href="/">홈</a> › 전자책</nav>
-<h1 class="page-title">전자책</h1>
+<h1 class="page-title">전자책 무료 샘플</h1>
 <p class="lede">{html.escape(lede)}</p>
 
 {list_html}
 
-<section class="notice-box">
-  <h2>출간 안내</h2>
-  <p>현재 출간 준비 중인 상태이며, 결제나 판매 페이지가 아닙니다. 출간 일정과 구성이 확정되면 이 페이지에서 안내하겠습니다.</p>
-  <p>다루었으면 하는 주제나 의견은 <a href="/contact.html">문의 페이지</a>로 보내 주세요.</p>
-</section>
+<p class="ebook-contact"><a href="/contact.html">읽고 싶은 주제 제안하기 →</a></p>
 </main>
 {footer_html}
 </body>
