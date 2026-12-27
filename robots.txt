@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://toolnow.github.io/sitemap.xml
+Sitemap: https://toolnow.github.io/sitemap-1.xml
